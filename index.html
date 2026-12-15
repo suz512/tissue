@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tissue Issue — Roll Paper</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css?v=20261214s5" />
+</head>
+<body>
+  <!-- 상단 -->
+  <header class="top">
+    <div class="brand">
+      <span>Tissue Issue</span>
+      <span>Roll Paper</span>
+    </div>
+    <div class="counter" aria-live="polite">
+      <small>Torn</small>
+      <b id="tornCount">00</b>
+    </div>
+  </header>
+
+  <footer class="foot" id="foot"></footer>
+
+  <!-- 두루마리 -->
+  <section class="stage" aria-label="오늘의 이슈 두루마리">
+    <div class="rig" id="rig"></div>
+  </section>
+
+  <!-- 테스트용 초기화 -->
+  <button class="reset-btn" id="resetBtn">Reset</button>
+
+  <!-- 보관함 -->
+  <button class="archive" id="archiveBtn" aria-label="보관함 열기">
+    <span class="stack folder" id="archiveStack" aria-hidden="true">
+      <svg class="f-back" viewBox="0 0 180 140" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="fBackG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="s0" />
+            <stop offset="1" class="s1" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#fBackG)" d="M12 0H60C67 0 71 2 76 6L82 11C86 14 90 15 96 15H168A12 12 0 0 1 180 27V128A12 12 0 0 1 168 140H12A12 12 0 0 1 0 128V12A12 12 0 0 1 12 0Z" />
+      </svg>
+      <span class="f-paper p1"></span>
+      <span class="f-paper p2"></span>
+      <span class="f-front"></span>
+    </span>
+    <span class="archive-label">보관함 <em id="archiveCount">0</em></span>
+  </button>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>보관함</h2>
+      <button class="icon-btn" id="drawerClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="drawer-list" id="drawerList"></div>
+  </aside>
+  <div class="drawer-veil" id="drawerVeil"></div>
+
+  <!-- 읽기 화면 -->
+  <div class="reader" id="reader" aria-hidden="true">
+    <div class="card-wrap" id="cardWrap" role="dialog" aria-modal="true">
+      <article class="card" id="card"></article>
+    </div>
+    <button class="nav-btn prev" id="prevBtn" aria-label="이전 콘텐츠"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6" /></svg></button>
+    <button class="nav-btn next" id="nextBtn" aria-label="다음 콘텐츠"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" /></svg></button>
+  </div>
+  <!-- 배경 베일은 보관함 아래 레이어 (카드는 보관함 위) -->
+  <div class="veil" id="readerVeil"></div>
+  <!-- 다시 읽기: 양옆의 작은 카드 (베일 위, 보관함 아래) -->
+  <div class="peeks" id="peeks" aria-hidden="true"></div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <script src="data.js?v=202612151352"></script>
+  <script src="app.js?v=20261214s17"></script>
+</body>
+</html>
