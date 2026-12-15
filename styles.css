@@ -101,11 +101,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .page-card { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
 .page-card .icon-btn { visibility: hidden; }
+/* 닫기 버튼이 없는 롤·축소 카드는 날짜를 오른쪽 끝에 맞춤 */
+.page-card .meta, .sheet-inner .meta { padding-right: 0; }
 .page-card .card-scroll { overflow: hidden; }
 /* 롤 위 한 칸: 제목 2줄, 첫 문단 3줄로 고정해서 리드 끝에서 딱 잘리게 */
 .page-card .lead { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .page-card .lead { -webkit-line-clamp: 3; height: calc(1.75em * 3); }
 .page-card .rule { visibility: hidden; }
+/* 롤 위에서는 머리 아래 실선을 숨겨 점선(절취선)과 헷갈리지 않게 */
+.page-card .card-head { border-bottom-color: transparent; }
 .r-shade {
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(40, 56, 92, 0.07) 0%, rgba(40, 56, 92, 0.03) 12%, rgba(40, 56, 92, 0) 30%, rgba(40, 56, 92, 0) 70%, rgba(40, 56, 92, 0.03) 88%, rgba(40, 56, 92, 0.07) 100%);
@@ -138,12 +142,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .r-hang.off { pointer-events: none; box-shadow: none; }
 .r-hang { -webkit-touch-callout: none; }
-.r-hang.grabbed { box-shadow: inset -1px 0 0 #d6dce6, 0 0 0 1px rgba(40, 56, 92, 0.06); }
 .roll-hint {
-  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
   transform: translate(-50%, 8px);
   padding: 9px 16px; border-radius: 999px;
-  background: rgba(30, 34, 44, 0.86); color: #fff;
+  background: rgba(214, 234, 250, 0.82); color: #4a7398;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(120, 170, 215, 0.25);
   font-size: 13px; white-space: nowrap;
   opacity: 0; pointer-events: none; z-index: 50;
   transition: opacity .25s ease, transform .25s ease;
@@ -167,7 +172,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .archive {
   position: fixed;
   right: clamp(20px, 4vw, 56px);
-  bottom: clamp(20px, 4vh, 40px);
+  bottom: clamp(32px, 6vh, 60px);
   z-index: 21;
   display: flex; flex-direction: column; align-items: center; gap: 12px;
 }
@@ -247,8 +252,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   pointer-events: none;
 }
 .f-in.out { opacity: 0; }
-.archive-label { font-size: 12px; letter-spacing: -0.02em; color: var(--ink-2); }
-.archive-label em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--sub); margin-left: 2px; }
 .archive.bump .stack { transform-origin: 50% 100%; animation: bump 0.5s ease-out; }
 
 /* 카드를 끌어오면 우하단 고정으로 커지며 뒤에 컬러 빛 */
@@ -273,7 +276,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   pointer-events: none;
 }
 .archive.ready::before { opacity: 0.7; animation: glowPulse 1.4s ease-in-out infinite; }
-.archive.ready .archive-label { color: var(--ink); }
 @keyframes glowPulse { 50% { transform: scale(1.05); filter: blur(7px); } }
 /* 쏙 들어갈 때 쫀득하게 눌렸다 튀어오름 */
 @keyframes bump {
@@ -374,6 +376,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .reader.on.reread .nav-btn { display: grid; animation: navIn 0.45s 0.55s cubic-bezier(.2,.9,.3,1.2) backwards; }
 @keyframes navIn { from { opacity: 0; transform: scale(0.6); } }
 .reader.leaving .nav-btn { opacity: 0; pointer-events: none; }
+/* 모바일은 화살표 없이 옆으로 스와이프 */
+@media (hover: none), (pointer: coarse) {
+  .reader.on.reread .nav-btn { display: none; }
+}
 
 .card-wrap {
   position: relative;
@@ -492,7 +498,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: clamp(20px, 4vh, 40px);
+  bottom: clamp(32px, 6vh, 60px);
   z-index: 7;
   padding: 10px 16px; border-radius: 999px;
   border: 1px solid var(--line);
@@ -537,7 +543,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .card-body blockquote { font-size: 18px; }
   .card-body .takeaway li { font-size: 14px; }
   .top { top: 16px; }
-  .archive, .reset-btn { bottom: 14px; }
+  .archive, .reset-btn { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
   .stack { width: 52px; height: 40px; }
-  .archive-label { font-size: 11px; }
 }

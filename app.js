@@ -115,14 +115,15 @@
 
   // 읽기 카드 크기 (CSS 변수로도 공유)
   // 펼친 카드가 보관함과 가로로 겹치면(모바일) 위로 붙이고, 보관함 바로 위에서 끝나게 함
+  const CARD_ARCHIVE_GAP = 20;
   const cardSize = () => {
     const w = Math.round(Math.min(640, innerWidth * 0.92));
     let h = Math.round(Math.min(innerHeight * 0.88, 940)), top = null;
     const ar = document.getElementById("archiveBtn");
     if (ar && innerWidth / 2 + w / 2 > ar.offsetLeft - 16) {
       top = Math.max(12, Math.round((innerWidth - w) / 2)); // 위 여백 = 양옆 여백
-      const gap = innerWidth < 640 ? 36 : 16; // 펼친 카드 아래 끝 ~ 보관함 여백 (모바일은 넉넉히)
-      h = Math.max(320, Math.floor(ar.offsetTop - gap - top));
+      // 펼친 카드 아래 끝 ~ 보관함 폴더 그래픽 위 끝: 어느 기기든 같은 고정 여백
+      h = Math.max(320, Math.floor(ar.offsetTop - CARD_ARCHIVE_GAP - top));
     }
     return { w, h, top };
   };
@@ -149,6 +150,8 @@
    */
   const rig = $("#rig");
   const SLICES = 22;
+  // 늘어진 휴지를 원통 위로 살짝 겹쳐 올려, 원통과 만나는 정중앙에 틈(흰 줄)이 안 생기게
+  const SEAM = 2;
   let G = null; // 기하 정보
   let pages = []; // 남은 페이지 (0 = 늘어진 장)
   let H = 0; // 늘어진 길이(px)
@@ -228,7 +231,7 @@
     rig.innerHTML = `
       <div class="r-body" style="width:${(rx + L).toFixed(1)}px;height:${(2 * R).toFixed(1)}px;border-radius:${rad}"></div>
       <div class="r-surf" style="width:${(rx + L).toFixed(1)}px;height:${(2 * R).toFixed(1)}px;border-radius:${rad}">${sl}<div class="r-shade"></div></div>
-      <div class="r-hang" style="top:${R.toFixed(1)}px;width:${L.toFixed(1)}px"><div class="strip">${strip}</div></div>
+      <div class="r-hang" style="top:${(R - SEAM).toFixed(1)}px;width:${L.toFixed(1)}px"><div class="strip">${strip}</div></div>
       <div class="r-cap" style="left:${L.toFixed(1)}px;width:${(2 * rx).toFixed(1)}px;height:${(2 * R).toFixed(1)}px"><i class="core"><i class="hole"></i></i></div>
       <div class="r-note" style="top:${(R * 0.86).toFixed(1)}px;width:${(L - rx * 0.4).toFixed(1)}px;font-size:${Math.max(12, S * 0.03).toFixed(1)}px"></div>`;
     hangEl = rig.querySelector(".r-hang");
@@ -245,9 +248,9 @@
     H = Math.max(0, h);
     const { R, P } = G;
     const nP = pages.length * P;
-    hangEl.style.height = `${H.toFixed(2)}px`;
+    hangEl.style.height = `${(H + SEAM).toFixed(2)}px`;
     hangEl.classList.toggle("off", !pages.length);
-    hangStrip.style.transform = `translateY(${(H - nP).toFixed(2)}px)`;
+    hangStrip.style.transform = `translateY(${(H - nP + SEAM).toFixed(2)}px)`;
     const sP = nP;
     for (const s of slices) {
       const vTop = H + R * s.tTop;
@@ -309,9 +312,27 @@
   const stretchOf = (dy) => STRETCH_MAX * (1 - Math.exp(-Math.max(0, dy) / STRETCH_K));
   function bindHang() {
     let d = null;
+    /* 늘어나고 끊기는 곳은 언제나 맨 아래 칸 위의 점선(절취선).
+     * 한 칸보다 많이 풀려 있으면 점선이 늘어진 휴지 중간에 있으니, 그 아래 칸만 점선에서 늘어남 */
+    const midCut = () => H - G.P > 0.5;
+    const page0 = () => hangStrip.querySelector('.page[data-j="0"]');
+    const stretchEl = () => (midCut() ? page0() : hangEl);
+    const openClip = (on) => {
+      // 아래 칸이 기울며 늘어나도 옆·아래가 잘리지 않게 (윗변만 원통에서 가림)
+      hangEl.style.overflow = on ? "visible" : "";
+      hangEl.style.clipPath = on ? "inset(0px -400px -400px -400px)" : "";
+    };
+    const resetStretch = (ms = 0) => {
+      const p = page0();
+      for (const el of [hangEl, p]) {
+        if (!el) continue;
+        el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.2,1.6,.4,1)` : "none";
+        el.style.transform = "";
+      }
+      if (ms) setTimeout(() => { if (!d) openClip(false); }, ms); else openClip(false);
+    };
     const relax = () => {
-      hangEl.style.transition = "transform .45s cubic-bezier(.2,1.6,.4,1)";
-      hangEl.style.transform = "";
+      resetStretch(450);
       animateH(restH, 420, (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2));
     };
     /* 터치 조작 (헷갈리지 않게 두 가지로만)
@@ -371,13 +392,25 @@
     const grab = () => {
       if (!d || d.mode) return;
       d.mode = "pull";
-      setH(restH);
-      d.need = Math.max(0, G.P - restH);
       d.x0 = d.lx; d.y0 = d.ly; // 잡힌 자리부터 당김 계산
+      d.need = 0;
       hangEl.classList.add("grabbed");
-      hangEl.style.transition = "transform .16s cubic-bezier(.2,.9,.3,1.4)";
-      hangEl.style.transform = "scale(0.985, 1.02)";
-      setTimeout(() => { if (d?.mode === "pull") hangEl.style.transition = "none"; }, 160);
+      if (H < G.P - 0.5) {
+        // 잡히면 절취선이 원통 끝에 닿을 때까지 휴지가 톡 딸려 나옴 (종이 모양은 그대로)
+        d.base = G.P;
+        animateH(G.P, 200, (t) => 1 - Math.pow(1 - t, 3));
+      } else {
+        d.base = H;
+        if (midCut()) {
+          // 절취선이 늘어진 휴지 중간에 있으면 그 아래 칸만 살짝 당겨짐
+          const el = page0();
+          openClip(true);
+          el.style.transformOrigin = "50% 0";
+          el.style.transition = "transform .16s cubic-bezier(.2,.9,.3,1.4)";
+          el.style.transform = `scale(1, ${(1 + 8 / G.P).toFixed(4)})`;
+          setTimeout(() => { if (d?.mode === "pull") el.style.transition = "none"; }, 160);
+        }
+      }
       navigator.vibrate?.(12);
     };
     hangEl.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -417,10 +450,12 @@
       // 1) 절취선까지는 손을 그대로 따라 풀려 나옴
       const peeled = Math.min(d.need, pull);
       const over = pull - peeled;
-      setH(restH + peeled);
+      if (d.base != null) cancelAnimationFrame(pullAnim);
+      setH((d.base ?? restH) + peeled);
       // 2) 절취선이 팽팽해진 뒤부터 늘어남
       const ext = stretchOf(over);
-      const sy = 1 + ext / Math.max(H, 1);
+      const el = stretchEl();
+      const sy = 1 + ext / Math.max(el === hangEl ? H : G.P, 1);
       const sx = 1 - (ext / STRETCH_MAX) * 0.025;
       const rot = -dx * 0.06 * (0.3 + 0.7 * (ext / STRETCH_MAX));
       if (over > BREAK) {
@@ -428,12 +463,20 @@
         clearTimeout(d.hold);
         hangEl.classList.remove("grabbed");
         d = null;
+        resetStretch();
         tear(dir, { rot, sx, sy, dx, dy });
         return;
       }
       // 당기는 쪽 윗모서리는 붙어 있고 반대쪽부터 벌어짐
       const cx = ((dx >= 0 ? 1 : -1) * G.L) / 2;
-      hangEl.style.transform = `translate(${cx.toFixed(1)}px, 0px) rotate(${rot.toFixed(2)}deg) translate(${(-cx).toFixed(1)}px, 0px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+      if (el !== hangEl) {
+        openClip(true);
+        el.style.transformOrigin = "50% 0";
+        el.style.transition = "none";
+      }
+      // 원통 위로 겹쳐 둔 윗부분(절취선 위 종이)은 같이 늘어나지 않게 잘라냄
+      if (el === hangEl) hangEl.style.clipPath = ext > 0.1 ? `inset(${SEAM}px 0px 0px 0px)` : "";
+      el.style.transform = `translate(${cx.toFixed(1)}px, 0px) rotate(${rot.toFixed(2)}deg) translate(${(-cx).toFixed(1)}px, 0px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
     });
     const end = (cancel) => {
       if (!d) return;
@@ -469,8 +512,8 @@
     const carry = hangScroll()?.scrollTop || 0;
     // 늘어진 한 칸(페이지 0) 그대로 떼어냄
     const tilt = snap ? "" : hangEl.style.transform || "";
-    const rect = { left: rig.getBoundingClientRect().left, top: hangEl.offsetTop + rig.getBoundingClientRect().top + (H - G.P), width: G.L, height: G.P };
-    const y0 = G.P - H; // 절취선(늘어진 부분 윗변)의 떨어지는 장 기준 위치
+    const rect = { left: rig.getBoundingClientRect().left, top: hangEl.offsetTop + SEAM + rig.getBoundingClientRect().top + (H - G.P), width: G.L, height: G.P };
+    const y0 = Math.max(0, G.P - H); // 절취선(떨어지는 장의 윗변)에서 늘어났다가 끊김
     hangEl.style.transition = "none";
     hangEl.style.transform = "";
 
@@ -920,7 +963,7 @@
     };
 
     cardWrap.addEventListener("pointerdown", (e) => {
-      if (busy || e.button > 0 || e.target.closest(".hero")) return;
+      if (busy || e.button > 0 || (e.target.closest(".hero") && mode !== "reread")) return;
       justDragged = false;
       const r = cardWrap.getBoundingClientRect();
       const t = stack();
@@ -941,6 +984,19 @@
       if (!s || e.pointerId !== s.id) return;
       const dx = e.clientX - s.x0, dy = e.clientY - s.y0;
       s.lx = e.clientX; s.ly0 = e.clientY;
+
+      if (s.swipe) {
+        const sx = e.clientX - s.x0;
+        // 끝 카드면 고무줄처럼 덜 따라옴
+        const has = BY_ID[reList[reIdx - Math.sign(sx)]];
+        const x = has ? sx : sx * 0.3;
+        cardWrap.style.transform = `translateX(${x.toFixed(1)}px) rotate(${(x * 0.01).toFixed(2)}deg)`;
+        const now = performance.now();
+        s.hist.push({ x: e.clientX, y: e.clientY, t: now });
+        while (s.hist.length > 2 && now - s.hist[0].t > 90) s.hist.shift();
+        s.sx = sx;
+        return;
+      }
 
       if (s.free) {
         // 자유 이동: 보관함에 가까워질수록 작아짐
@@ -969,6 +1025,13 @@
           s.active = true;
           cardWrap.setPointerCapture(e.pointerId);
           cardWrap.style.transition = "none";
+        } else if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) && mode === "reread" && reList.length > 1) {
+          // 다시 읽기: 옆으로 밀면 이전·다음 카드로 넘기기
+          clearTimeout(s.hold);
+          s.active = s.swipe = true;
+          s.x0 = e.clientX - Math.sign(dx) * 10; // 문턱만큼 튀지 않게
+          try { cardWrap.setPointerCapture(e.pointerId); } catch {}
+          cardWrap.style.transition = "none";
         } else if (Math.abs(dx) > 10 || (dy < -10 && e.pointerType === "mouse")) {
           // 옆이나 위로 바로 끌면 기다리지 않고 바로 들어서 자유 이동
           clearTimeout(s.hold);
@@ -991,7 +1054,22 @@
     const up = (cancel) => {
       if (!s) return;
       clearTimeout(s.hold);
-      const { active, free, ready, v, hist, last, ax, ay } = s;
+      const { active, free, ready, v, hist, last, ax, ay, swipe, sx = 0 } = s;
+      if (swipe) {
+        s = null;
+        justDragged = true;
+        setTimeout(() => (justDragged = false), 0);
+        const a = hist[0], b = hist[hist.length - 1];
+        const vx = a && b && performance.now() - b.t < 120 ? (b.x - a.x) / Math.max(16, b.t - a.t) : 0;
+        const dir = -Math.sign(Math.abs(vx) > 0.4 ? vx : sx);
+        const go = !cancel && dir && (Math.abs(sx) > cardSize().w * 0.18 || Math.abs(vx) > 0.4) && BY_ID[reList[reIdx + dir]];
+        if (go) {
+          cardWrap.style.transition = "none";
+          cardWrap.style.transform = "";
+          goPeek(dir);
+        } else springBack();
+        return;
+      }
       // 던지기 속도 (최근 90ms)
       let fling = null;
       if (free && hist.length > 1 && last) {
@@ -1052,8 +1130,9 @@
   }
 
   function renderArchive() {
-    const list = store.archive.filter((x) => BY_ID[x.id]);
-    $("#archiveCount").textContent = list.length;
+    // 보관함 개수는 화면에 표시하지 않고 읽어주기용 이름에만 담음
+    const n = store.archive.filter((x) => BY_ID[x.id]).length;
+    $("#archiveBtn").setAttribute("aria-label", `보관함 열기 (${n}개)`);
   }
 
   function renderDrawer() {
