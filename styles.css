@@ -48,27 +48,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   top: clamp(24px, 4.5vh, 48px);
   left: clamp(20px, 4vw, 56px);
   right: clamp(20px, 4vw, 56px);
-  display: flex; justify-content: space-between; align-items: flex-start;
+  display: flex; justify-content: space-between; align-items: baseline;
   z-index: 5; pointer-events: none;
 }
 .brand { display: flex; flex-direction: column; font-size: clamp(14px, 1.4vw, 19px); font-weight: 500; line-height: 1.3; }
-.counter { display: flex; align-items: baseline; gap: 10px; }
-.counter small { font-size: clamp(12px, 1.2vw, 16px); letter-spacing: -0.02em; }
-.counter b {
-  font-size: clamp(40px, 4.6vw, 64px);
-  font-weight: 400; line-height: 1;
-  font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
-}
 .foot {
-  position: fixed;
-  left: clamp(20px, 4vw, 56px);
-  bottom: clamp(20px, 4vh, 40px);
-  font-size: clamp(13px, 1.2vw, 16px);
+  font-size: clamp(12px, 1.1vw, 15px); line-height: 1.3; letter-spacing: -0.04em;
   font-weight: 500;
-  z-index: 1;
   font-variant-numeric: tabular-nums;
 }
-.foot em { font-style: normal; color: var(--sub); margin-left: 0.6em; }
+.foot em { font-style: normal; color: var(--sub); margin-left: 0.4em; }
 
 /* ───────── 미니 시트 (읽기 화면을 그대로 축소) ───────── */
 .sheet { position: relative; overflow: hidden; background: var(--roll-paper); }
@@ -98,6 +87,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: linear-gradient(180deg, #e5e9f0 0%, #f5f7fa 9%, #ffffff 20%, #ffffff 52%, #f5f7fa 66%, #e1e5ed 100%);
 }
 .r-surf { position: absolute; left: 0; top: 0; overflow: hidden; }
+/* 터치 화면: 두루마리 몸통을 쓸어서 풀고 말기 */
+@media not ((hover: hover) and (pointer: fine)) {
+  .rig:not(.empty) .r-surf { pointer-events: auto; touch-action: none; }
+}
 .r-slice { position: absolute; left: 0; overflow: hidden; }
 .strip { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .page { position: absolute; left: 0; overflow: hidden; background: var(--roll-paper); }
@@ -109,6 +102,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .page-card { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
 .page-card .icon-btn { visibility: hidden; }
 .page-card .card-scroll { overflow: hidden; }
+/* 롤 위 한 칸: 제목 2줄, 첫 문단 3줄로 고정해서 리드 끝에서 딱 잘리게 */
+.page-card .lead { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.page-card .lead { -webkit-line-clamp: 3; height: calc(1.75em * 3); }
+.page-card .rule { visibility: hidden; }
 .r-shade {
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(40, 56, 92, 0.07) 0%, rgba(40, 56, 92, 0.03) 12%, rgba(40, 56, 92, 0) 30%, rgba(40, 56, 92, 0) 70%, rgba(40, 56, 92, 0.03) 88%, rgba(40, 56, 92, 0.07) 100%);
@@ -140,6 +137,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   box-shadow: inset -1px 0 0 #d6dce6;
 }
 .r-hang.off { pointer-events: none; box-shadow: none; }
+.r-hang { -webkit-touch-callout: none; }
+.r-hang.grabbed { box-shadow: inset -1px 0 0 #d6dce6, 0 0 0 1px rgba(40, 56, 92, 0.06); }
+.roll-hint {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+  transform: translate(-50%, 8px);
+  padding: 9px 16px; border-radius: 999px;
+  background: rgba(30, 34, 44, 0.86); color: #fff;
+  font-size: 13px; white-space: nowrap;
+  opacity: 0; pointer-events: none; z-index: 50;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.roll-hint.on { opacity: 1; transform: translate(-50%, 0); }
 .r-note {
   position: absolute; left: 0;
   text-align: center;
@@ -310,6 +319,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* 레이어: 배경 베일(20) < 보관함(21) < 카드(22) */
 .reader { position: fixed; inset: 0; z-index: 22; display: grid; place-items: center; pointer-events: none; visibility: hidden; }
 .reader.on { visibility: visible; }
+.card-top .reader { align-items: start; padding-top: var(--ctop); }
 .reader.on .card-wrap { pointer-events: auto; }
 .veil {
   position: fixed; inset: 0; z-index: 20;
@@ -333,6 +343,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   filter: drop-shadow(14px 14px 18px rgba(110, 125, 165, 0.22));
   will-change: transform;
 }
+.card-top .peek { top: var(--ctop); margin-top: 0; }
 .reader.on:not(.leaving) ~ .peeks .peek { pointer-events: auto; }
 .peek > .card { position: absolute; inset: 0; overflow: hidden; }
 .peek > .card * { pointer-events: none; }
@@ -398,8 +409,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: 32px;
   font-weight: 700; line-height: 1.32; letter-spacing: -0.05em; word-break: keep-all;
 }
+.tseg { display: inline-block; } /* 제목의 쉼표 단위 덩어리는 한 줄에 */
 .card-body .hero {
-  position: relative; margin: 36px 0 0; aspect-ratio: 16 / 9; overflow: hidden;
+  position: relative; margin: 36px 0 0; height: 302px; overflow: hidden;
   background: #f2f2f5;
 }
 .card-body .hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -473,7 +485,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .done-btn:hover { transform: translateY(3px); background: #000; }
 .done-btn .arrow { display: inline-block; animation: floatSide 1.6s ease-in-out infinite; }
 @keyframes floatSide { 50% { transform: translateY(4px); } }
-.finish-hint { margin-top: 16px; font-size: 13px; color: var(--sub); }
+.finish-hint { margin-top: 28px; font-size: 13px; line-height: 1.6; color: var(--sub); }
 
 /* 테스트용 초기화 버튼 */
 .reset-btn {
@@ -507,3 +519,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* 스크롤바 숨김 */
 * { scrollbar-width: none; -ms-overflow-style: none; }
 *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* 좁은 화면: 이미지 높이를 폭에 맞춰 16:9로 */
+@media (max-width: 695px) {
+  .card-body .hero { height: auto; aspect-ratio: 16 / 9; }
+}
+
+/* 모바일: 롤 위치와 글자 크기 */
+@media (max-width: 639px) {
+  .stage { padding-bottom: 6vh; }
+  .card-body { padding-top: 28px; }
+  .card-body h1 { font-size: 22px; }
+  .card-body .hero { margin-top: 24px; }
+  .card-body .lead { margin-top: 24px; font-size: 15px; }
+  .card-body p, .card-body .item h4 { font-size: 15px; }
+  .card-body h3 { font-size: 18px; }
+  .card-body blockquote { font-size: 18px; }
+  .card-body .takeaway li { font-size: 14px; }
+  .top { top: 16px; }
+  .archive, .reset-btn { bottom: 14px; }
+  .stack { width: 52px; height: 40px; }
+  .archive-label { font-size: 11px; }
+}

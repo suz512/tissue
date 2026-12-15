@@ -71,6 +71,9 @@
     return `${y}.${m}.${d}`;
   }
 
+  // 제목을 쉼표 기준 의미 덩어리로 묶어, 줄바꿈이 덩어리 사이에서 일어나게 함
+  const titleHTML = (t) => t.split(/(?<=,)\s+/).map((x) => `<span class="tseg">${x}</span>`).join(" ");
+
   function cardMarkup(a, m = "new", mini = false) {
     const c = CAT[a.cat];
     // 문단 옆 출처 아이콘 (b.s = sources 인덱스 배열)
@@ -94,7 +97,7 @@
       </div>
       <div class="card-scroll">
         <div class="card-body">
-          <h1>${a.title}</h1>
+          <h1>${titleHTML(a.title)}</h1>
           <figure class="hero${a.image ? "" : " empty"}" style="--c:${c.color}">
             ${a.image ? `<img src="${a.image}" alt="${a.imageAlt || ""}" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.remove()" />` : `<span>${c.en}</span>`}
             ${a.imageCredit ? `<figcaption>${a.imageCredit}</figcaption>` : ""}
@@ -105,19 +108,29 @@
         </div>
         ${mini ? "" : `<div class="finish">
           <button class="done-btn" data-act="done">${m === "new" ? "다 읽었어요 보관함에 넣기" : "보관함에 다시 넣기"} <span class="arrow">↓</span></button>
-          <p class="finish-hint">카드를 잡고 아래로 끌거나 꾸욱 눌러 보관함으로 옮겨 넣을 수 있어요</p>
+          <p class="finish-hint">카드를 잡고 아래로 끌거나 꾸욱 눌러<br />보관함으로 옮겨 넣을 수 있어요</p>
         </div>`}
       </div>`;
   }
 
   // 읽기 카드 크기 (CSS 변수로도 공유)
-  const cardSize = () => ({
-    w: Math.round(Math.min(640, innerWidth * 0.92)),
-    h: Math.round(Math.min(innerHeight * 0.88, 940)),
-  });
+  // 펼친 카드가 보관함과 가로로 겹치면(모바일) 위로 붙이고, 보관함 바로 위에서 끝나게 함
+  const cardSize = () => {
+    const w = Math.round(Math.min(640, innerWidth * 0.92));
+    let h = Math.round(Math.min(innerHeight * 0.88, 940)), top = null;
+    const ar = document.getElementById("archiveBtn");
+    if (ar && innerWidth / 2 + w / 2 > ar.offsetLeft - 16) {
+      top = Math.max(12, Math.round((innerWidth - w) / 2)); // 위 여백 = 양옆 여백
+      const gap = innerWidth < 640 ? 36 : 16; // 펼친 카드 아래 끝 ~ 보관함 여백 (모바일은 넉넉히)
+      h = Math.max(320, Math.floor(ar.offsetTop - gap - top));
+    }
+    return { w, h, top };
+  };
   function applyCardSize() {
-    const { w, h } = cardSize();
+    const { w, h, top } = cardSize();
     document.documentElement.style.setProperty("--cw", `${w}px`);
+    document.documentElement.style.setProperty("--ctop", top == null ? "" : `${top}px`);
+    document.documentElement.classList.toggle("card-top", top != null);
     document.documentElement.style.setProperty("--ch", `${h}px`);
   }
 
@@ -146,16 +159,36 @@
 
   const remaining = () => unread().filter((a) => a !== current);
 
+  // 한 칸이 잘리는 위치(읽기 화면 px): 첫 문단(리드 3줄)이 끝난 바로 아래
+  const CUT_PAD = 36;
+  function measureCut(cw, ch) {
+    const probe = document.createElement("div");
+    probe.className = "page-card card";
+    probe.style.cssText = `width:${cw}px;height:${ch}px;visibility:hidden;left:-9999px;position:fixed`;
+    document.body.appendChild(probe);
+    // 제목 줄 수가 달라도 모든 칸 높이는 같아야 하므로, 리드가 가장 늦게 끝나는 글 기준
+    let cut = 0;
+    for (const a of articles) {
+      probe.innerHTML = cardMarkup(a, "new", true);
+      cut = Math.max(cut, probe.querySelector(".lead").getBoundingClientRect().bottom - probe.getBoundingClientRect().top);
+    }
+    probe.remove();
+    return Math.ceil(cut + CUT_PAD);
+  }
+
   function geometry() {
     const { w: cw, h: ch } = cardSize();
-    const S = Math.round(Math.min(660, innerWidth * (innerWidth < 640 ? 0.84 : 0.6), (innerHeight * 0.8) / (0.289 + 0.617 * (ch / cw))));
-    const L = Math.round(S * 0.617), rx = Math.round(S * 0.105), R = Math.round(S * 0.289);
-    const P = Math.round(L * (ch / cw) * 0.86); // 한 칸 = 읽기 화면 윗부분
+    const pc = articles.length ? measureCut(cw, ch) : ch * 0.86; // 한 칸 높이 (읽기 화면 px)
+    const S = Math.round(Math.min(660, innerWidth * (innerWidth < 640 ? 1.0 : 0.6), (innerHeight * 0.8) / (0.289 + 0.617 * (pc / 0.86 / cw))));
+    // 모바일은 옆면(rx)을 얇게 하고 줄어든 만큼 종이 면(L)을 넓혀 전체 폭은 그대로
+    const rxK = innerWidth < 640 ? 0.06 : 0.105;
+    const L = Math.round(S * (0.617 + 2 * (0.105 - rxK))), rx = Math.round(S * rxK), R = Math.round(S * 0.289);
+    const P = Math.round(L * (pc / cw)); // 한 칸 = 읽기 화면 윗부분 (리드 끝까지)
     // 첫 칸의 윗변(절취선)이 두루마리 윗부분에 오도록, 첫 칸 일부를 원통에 감아둠
     // HANG_TOP: 원통 위에서 잰 절취선 높이 비율 (0 = 맨 위, 1 = 가운데)
     const HANG_TOP = 0.55;
     const rest = Math.max(P * 0.4, P - R * Math.asin(1 - HANG_TOP));
-    return { S, L, rx, R, P, rest, vis: P / (L * (ch / cw)), k: L / cw, cw, ch };
+    return { S, L, rx, R, P, rest, vis: Math.min(1, P / (L * (ch / cw))), k: L / cw, cw, ch: Math.max(ch, Math.ceil(pc)) };
   }
 
   function pageHTML(a, j, n, full = false) {
@@ -243,6 +276,31 @@
     if (pages.length) { setH(0); animateH(G.rest, 900); }
   }
 
+  // 두루마리 아래 잠깐 뜨는 안내
+  let hintT = 0;
+  function showHint(text) {
+    let el = document.querySelector(".roll-hint");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "roll-hint";
+      el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.add("on");
+    clearTimeout(hintT);
+    hintT = setTimeout(() => el.classList.remove("on"), 1800);
+  }
+
+  // 휠·터치로 정한 목표 길이까지 부드럽게 따라가기
+  function follow() {
+    if (wheelTarget == null) return;
+    const d = wheelTarget - H;
+    if (Math.abs(d) < 0.4) { setH(wheelTarget); wheelTarget = null; return; }
+    setH(H + d * 0.2);
+    pullAnim = requestAnimationFrame(follow);
+  }
+
   /* 잡아당기면 먼저 손을 따라 절취선까지 종이가 딸려 나오고,
    * 절취선이 두루마리에서 떨어지는 지점에 닿으면 그때부터 고무처럼 늘어나다가 한계에서 툭 끊김 */
   const STRETCH_MAX = 46; // 최대로 늘어나는 길이(px)
@@ -256,6 +314,73 @@
       hangEl.style.transform = "";
       animateH(restH, 420, (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2));
     };
+    /* 터치 조작 (헷갈리지 않게 두 가지로만)
+     *  · 쓸기: 휴지 어디든 위아래로 쓸면 손가락을 따라 풀리고 말림 (휠과 같은 동작)
+     *  · 꾸욱 잡고 당기기: 늘어진 휴지를 잠깐 누르고 있으면 '잡힘'(진동) → 아래로 당기면 늘어나다 뜯김
+     *  · 톡 치기(PC는 클릭): 뜯기지 않고 살짝 흔들리며 방법을 알려줌 */
+    const GRAB_MS = 260; // 이만큼 가만히 누르고 있으면 잡힘
+    const lip = () => Math.round(G.R * 0.22); // 다 감아도 잡을 끝자락은 남김
+    const rollTo = (h) => { restH = clamp(h, lip(), pages.length * G.P); setH(restH); };
+    const flingRoll = (v) => {
+      // 손을 뗀 뒤 관성으로 조금 더 풀리거나 감김
+      if (Math.abs(v) < 0.05) return;
+      wheelTarget = restH = clamp(H + v * 180, lip(), pages.length * G.P);
+      cancelAnimationFrame(pullAnim);
+      pullAnim = requestAnimationFrame(follow);
+    };
+    const trackV = (d, y) => {
+      const now = performance.now(), dt = now - d.lt;
+      if (dt > 0) d.v = 0.7 * ((y - d.ly) / dt) + 0.3 * (d.v || 0);
+      d.ly = y; d.lt = now;
+    };
+    const releaseV = (d) => (performance.now() - d.lt < 80 ? d.v : 0);
+    const nudge = (touch) => {
+      // 톡 치면 살짝 당겨졌다 돌아오고, 뜯는 방법 안내
+      hangEl.style.transition = "transform .5s cubic-bezier(.2,1.8,.4,1)";
+      hangEl.style.transform = "scale(1, 1.035)";
+      requestAnimationFrame(() => requestAnimationFrame(() => { hangEl.style.transform = ""; }));
+      showHint(touch ? "꾸욱 누른 채 아래로 당기면 뜯겨요" : "아래로 끌어당기면 뜯겨요");
+    };
+
+    // 두루마리 몸통(원통)은 쓸기만
+    const surf = rig.querySelector(".r-surf");
+    let sd = null;
+    surf.addEventListener("pointerdown", (e) => {
+      if (busy || current || !pages.length || e.pointerType === "mouse") return;
+      e.preventDefault();
+      cancelAnimationFrame(pullAnim);
+      if (wheelTarget != null) { restH = wheelTarget; wheelTarget = null; }
+      surf.setPointerCapture(e.pointerId);
+      sd = { id: e.pointerId, y0: e.clientY, h0: H, ly: e.clientY, lt: performance.now(), v: 0 };
+    });
+    surf.addEventListener("pointermove", (e) => {
+      if (!sd || e.pointerId !== sd.id) return;
+      trackV(sd, e.clientY);
+      rollTo(sd.h0 + (e.clientY - sd.y0));
+    });
+    const surfEnd = (e) => {
+      if (!sd || e.pointerId !== sd.id) return;
+      const v = releaseV(sd);
+      sd = null;
+      flingRoll(v);
+    };
+    surf.addEventListener("pointerup", surfEnd);
+    surf.addEventListener("pointercancel", surfEnd);
+
+    // 늘어진 휴지: 마우스는 바로 잡아 당기기, 터치는 쓸기 / 꾸욱 잡기로 나뉨
+    const grab = () => {
+      if (!d || d.mode) return;
+      d.mode = "pull";
+      setH(restH);
+      d.need = Math.max(0, G.P - restH);
+      d.x0 = d.lx; d.y0 = d.ly; // 잡힌 자리부터 당김 계산
+      hangEl.classList.add("grabbed");
+      hangEl.style.transition = "transform .16s cubic-bezier(.2,.9,.3,1.4)";
+      hangEl.style.transform = "scale(0.985, 1.02)";
+      setTimeout(() => { if (d?.mode === "pull") hangEl.style.transition = "none"; }, 160);
+      navigator.vibrate?.(12);
+    };
+    hangEl.addEventListener("contextmenu", (e) => e.preventDefault());
     hangEl.addEventListener("pointerdown", (e) => {
       if (busy || !pages.length || e.button > 0) return;
       e.preventDefault();
@@ -264,14 +389,30 @@
       hangEl.setPointerCapture(e.pointerId);
       hangEl.style.transition = "none";
       hangEl.style.transformOrigin = "50% 0";
-      if (Math.abs(H - restH) > 0.5) setH(restH);
+      const touch = e.pointerType !== "mouse";
+      if (!touch && Math.abs(H - restH) > 0.5) setH(restH);
       // 절취선이 원통에서 떨어지는 지점(늘어진 부분 윗변)까지 남은 길이
-      d = { y0: e.clientY, x0: e.clientX, moved: 0, need: Math.max(0, G.P - restH) };
+      d = { y0: e.clientY, x0: e.clientX, lx: e.clientX, moved: 0, need: Math.max(0, G.P - restH), touch,
+        mode: touch ? null : "pull", h0: H, ly: e.clientY, lt: performance.now(), v: 0 };
+      if (touch) d.hold = setTimeout(grab, GRAB_MS);
     });
     hangEl.addEventListener("pointermove", (e) => {
       if (!d) return;
       const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
       d.moved = Math.max(d.moved, Math.hypot(dx, dy));
+      if (d.mode == null) {
+        d.lx = e.clientX;
+        trackV(d, e.clientY);
+        if (d.moved < 8) return;
+        // 잡히기 전에 움직이면 쓸기
+        clearTimeout(d.hold);
+        d.mode = "roll";
+      }
+      if (d.mode === "roll") {
+        trackV(d, e.clientY);
+        rollTo(d.h0 + dy);
+        return;
+      }
       const pull = Math.max(0, dy, Math.abs(dx) * 0.8);
       // 1) 절취선까지는 손을 그대로 따라 풀려 나옴
       const peeled = Math.min(d.need, pull);
@@ -284,6 +425,8 @@
       const rot = -dx * 0.06 * (0.3 + 0.7 * (ext / STRETCH_MAX));
       if (over > BREAK) {
         const dir = Math.abs(dx) * 0.8 > dy ? Math.sign(dx) : 0;
+        clearTimeout(d.hold);
+        hangEl.classList.remove("grabbed");
         d = null;
         tear(dir, { rot, sx, sy, dx, dy });
         return;
@@ -294,9 +437,14 @@
     });
     const end = (cancel) => {
       if (!d) return;
+      clearTimeout(d.hold);
+      hangEl.classList.remove("grabbed");
+      const { mode, touch } = d, v = releaseV(d);
       const tap = !cancel && d.moved < 6;
       d = null;
-      if (tap) tear(0);
+      if (mode === "roll") flingRoll(v);
+      else if (mode === "pull" && touch) relax(); // 잡았다 그냥 놓으면 제자리로
+      else if (tap) nudge(touch); // 톡 치거나 클릭: 뜯지 않음
       else relax();
     };
     hangEl.addEventListener("pointerup", () => end(false));
@@ -883,8 +1031,6 @@
   function renderStatus() {
     const total = articles.length;
     const read = readIds().length;
-    const torn = read + (current && mode === "new" ? 1 : 0);
-    $("#tornCount").textContent = pad(torn);
     $("#foot").innerHTML = `${formatDot(today)}<em>${read}/${total} 읽음</em>`;
     const note = rig.querySelector(".r-note");
     if (!note) return;
@@ -914,7 +1060,7 @@
     const list = store.archive.filter((x) => BY_ID[x.id]).slice().reverse();
     const box = $("#drawerList");
     if (!list.length) {
-      box.innerHTML = `<p class="drawer-empty">아직 보관한 이슈가 없어요<br />두루마리에서 한 칸 뜯어 읽고 아래로 내려 보관하세요</p>`;
+      box.innerHTML = `<p class="drawer-empty">아직 보관한 티슈가 없어요<br />한 칸씩 뜯어 읽고 보관함으로 드래그해 보세요</p>`;
       return;
     }
     let html = "", lastDate = "";
@@ -927,7 +1073,7 @@
       }
       html += `<button class="drawer-item" data-id="${a.id}" style="--c:${c.color}">
         <span class="c">${c.ko}</span>
-        <span class="t">${a.title}</span>
+        <span class="t">${titleHTML(a.title)}</span>
         <span class="m">${a.minutes}분</span>
       </button>`;
     }
@@ -1033,13 +1179,6 @@
       const bottom = Math.max(r.bottom, hangEl ? hangEl.getBoundingClientRect().bottom : 0);
       const pad = 16;
       return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= bottom + pad;
-    };
-    const follow = () => {
-      if (wheelTarget == null) return;
-      const d = wheelTarget - H;
-      if (Math.abs(d) < 0.4) { setH(wheelTarget); wheelTarget = null; return; }
-      setH(H + d * 0.2);
-      pullAnim = requestAnimationFrame(follow);
     };
     addEventListener("wheel", (e) => {
       if (busy || current || !G || !pages.length || drawer.classList.contains("on")) return;

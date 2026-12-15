@@ -20,6 +20,17 @@ const ISSUES = [];
 const SCHEDULE = {};
 const errors = [];
 
+// 중복 방지: 다른 날짜에 이미 쓴 출처·이미지 URL이 다시 나오면 막아요. (CURATION.md "중복 방지")
+const norm = (u) => String(u).trim().replace(/#.*$/, "").replace(/\/+$/, "").replace(/^https?:\/\/(www\.)?/, "").toLowerCase();
+const seenSource = new Map(); // url → 처음 쓴 날짜
+const seenImage = new Map();
+const checkSeen = (map, url, date, where, what) => {
+  const key = norm(url);
+  const first = map.get(key);
+  if (first && first !== date) errors.push(`${where}: ${what}가 ${first}에 이미 쓰였어요 (${url})`);
+  if (!first) map.set(key, date);
+};
+
 for (const f of files) {
   const date = f.slice(0, 10);
   let day;
@@ -31,6 +42,12 @@ for (const f of files) {
     if (!KEYS.has(a.cat)) errors.push(`${where}: 알 수 없는 cat "${a.cat}"`);
     for (const k of ["title", "lead", "body"]) if (!a[k]) errors.push(`${where}: ${k} 없음`);
     if (!Array.isArray(a.sources) || !a.sources.length) errors.push(`${where}: sources 없음`);
+    for (const s of a.sources || []) if (s.url && !s.again) checkSeen(seenSource, s.url, date, where, "출처");
+    // 한 매체 기사를 옮기는 게 아니라 여러 곳의 사례를 묶어야 해요. (CURATION.md "글의 구성")
+    const domains = new Set((a.sources || []).map((s) => { try { return new URL(s.url).hostname.replace(/^(www|old|m)\./, ""); } catch { return s.url; } }));
+    if (domains.size < 3) errors.push(`${where}: 출처 매체가 ${domains.size}곳뿐이에요. 서로 다른 매체 3곳 이상에서 사례를 모아요`);
+    const imgs = [a.image, ...(a.body || []).map((b) => b.img)].filter(Boolean);
+    for (const u of imgs) checkSeen(seenImage, u, date, where, "이미지");
     const id = `${date}-${a.cat}-${i + 1}`;
     ISSUES.push({ minutes: 3, ...a, id, date });
     ids.push(id);
