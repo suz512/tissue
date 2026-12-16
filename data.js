@@ -2,33 +2,45 @@
 window.CATEGORIES = [
   {
     "key": "launch",
-    "ko": "IT 출시·업데이트",
-    "en": "Launch & Release",
-    "color": "#3b82f6"
-  },
-  {
-    "key": "graphic",
-    "ko": "그래픽 디자인",
-    "en": "Graphic Design",
-    "color": "#f27bbd"
-  },
-  {
-    "key": "uxui",
-    "ko": "프로덕트 UX/UI",
-    "en": "Product UX/UI",
+    "prefix": "l",
+    "ko": "출시 소식",
+    "en": "New releases",
     "color": "#8b5cf6"
   },
   {
+    "key": "graphic",
+    "prefix": "g",
+    "ko": "그래픽 디자인",
+    "en": "Graphic design",
+    "color": "#ff5fa2"
+  },
+  {
     "key": "marketing",
+    "prefix": "m",
     "ko": "마케팅",
     "en": "Marketing",
-    "color": "#f59e0b"
+    "color": "#ff9d3c"
+  },
+  {
+    "key": "trend",
+    "prefix": "t",
+    "ko": "일상 트렌드",
+    "en": "Everyday trends",
+    "color": "#f2b705"
   },
   {
     "key": "ai",
+    "prefix": "ai",
     "ko": "AI",
-    "en": "AI",
-    "color": "#10b981"
+    "en": "Artificial intelligence",
+    "color": "#3d7bff"
+  },
+  {
+    "key": "product",
+    "prefix": "p",
+    "ko": "프로덕트 디자인",
+    "en": "Product · UX/UI",
+    "color": "#22c48a"
   }
 ];
 window.ISSUES = [
@@ -229,7 +241,7 @@ window.ISSUES = [
   },
   {
     "minutes": 5,
-    "cat": "uxui",
+    "cat": "product",
     "title": "약관 화면부터 디자인 시스템까지, 이번 주 UX 읽을거리",
     "lead": "토스가 약관 화면과 대출 심사 도구를 어떻게 다시 설계했는지 공개했어요. Figma와 NN/g는 AI 시대에 디자인 시스템과 디자이너 역량을 어떻게 관리할지 정리했어요.",
     "image": "https://static.toss.im/disposables/contents/techblog-onseolmu-thumbnail.png",
@@ -321,7 +333,7 @@ window.ISSUES = [
         "url": "https://www.nngroup.com/articles/ai-ux-getting-started/"
       }
     ],
-    "id": "2026-12-15-uxui-3",
+    "id": "2026-12-15-product-3",
     "date": "2026-12-15"
   },
   {
@@ -529,7 +541,7 @@ window.SCHEDULE = {
   "2026-12-15": [
     "2026-12-15-launch-1",
     "2026-12-15-graphic-2",
-    "2026-12-15-uxui-3",
+    "2026-12-15-product-3",
     "2026-12-15-marketing-4",
     "2026-12-15-ai-5"
   ]

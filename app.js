@@ -5,8 +5,8 @@
   const $ = (s) => document.querySelector(s);
   const pad = (n) => String(n).padStart(2, "0");
   const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  // 새 글은 매일 오전 8시에 바뀌어요. 8시 전에는 전날 이슈를 보여줘요.
-  const ROLLOVER_H = 8;
+  // 새 글은 매일 오전 9시에 바뀌어요. 9시 전에는 전날 이슈를 보여줘요.
+  const ROLLOVER_H = 9;
   const issueDate = () => new Date(Date.now() - ROLLOVER_H * 3600000);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -55,8 +55,8 @@
         return pool.length ? pool[dayNo % pool.length] : null;
       }).filter(Boolean);
     }
-    // 오늘의 신규 출시 뉴스는 항상 첫 장
-    articles.sort((x, y) => (y.cat === "launch") - (x.cat === "launch"));
+    // 하루 순서: 출시 소식(항상 첫 장) → 그래픽 → 마케팅 → 일상 트렌드 → AI → 프로덕트
+    articles.sort((x, y) => (CAT[x.cat]?.order ?? 99) - (CAT[y.cat]?.order ?? 99));
   }
   const readIds = () => store.reads[today] || [];
   const unread = () => articles.filter((a) => !readIds().includes(a.id));
@@ -71,8 +71,11 @@
     return `${y}.${m}.${d}`;
   }
 
-  // 제목을 쉼표 기준 의미 덩어리로 묶어, 줄바꿈이 덩어리 사이에서 일어나게 함
-  const titleHTML = (t) => t.split(/(?<=,)\s+/).map((x) => `<span class="tseg">${x}</span>`).join(" ");
+  // 제목을 의미 덩어리로 묶어, 줄바꿈이 덩어리 사이에서만 일어나게 함
+  // 새 글은 "이스타항공이|20년 만에|소문자가 됐어요"처럼 |로 나누고, 예전 글은 쉼표 기준
+  const titleHTML = (t) =>
+    (t.includes("|") ? t.split("|").map((x) => x.trim()) : t.split(/(?<=,)\s+/))
+      .map((x) => `<span class="tseg">${x}</span>`).join(" ");
 
   function cardMarkup(a, m = "new", mini = false) {
     const c = CAT[a.cat];
@@ -91,7 +94,7 @@
       <div class="card-head">
         <div class="meta">
           <span class="cat">${c.en}</span>
-          <span class="meta-r">${formatDot(today)} · ${a.minutes}분</span>
+          <span class="meta-r">${formatDot(a.date || today)} · ${a.minutes}분</span>
         </div>
         ${mini ? "" : `<button class="icon-btn close" data-act="close" aria-label="다시 감기">✕</button>`}
       </div>
@@ -1109,24 +1112,29 @@
   function renderStatus() {
     const total = articles.length;
     const read = readIds().length;
-    $("#foot").innerHTML = `${formatDot(today)}<em>${read}/${total} 읽음</em>`;
+    const done = read >= total;
+    // 다 읽기 전에는 날짜 밑에 카운트다운, 다 읽으면 휴지 몸통에서만 보여줌
+    $("#foot").innerHTML = `${formatDot(today)}<em>${read}/${total} 읽음</em>` +
+      (done ? "" : `<b class="foot-cd" id="topCountdown"></b>`);
+    tickCountdown();
     const note = rig.querySelector(".r-note");
     if (!note) return;
-    if (read >= total && !current) {
-      note.innerHTML = `오늘의 이슈 ${total}장 완독<b id="countdown"></b>오전 8시에 새 tissue가 걸려요`;
+    if (done && !current) {
+      note.innerHTML = `오늘의 이슈 ${total}장 완독<b id="countdown"></b>오전 9시에 새 tissue가 걸려요`;
       tickCountdown();
     } else note.innerHTML = "";
   }
 
   function tickCountdown() {
-    const el = $("#countdown");
-    if (!el) return;
+    const els = [$("#countdown"), $("#topCountdown")].filter(Boolean);
+    if (!els.length) return;
     const now = new Date();
     const next = new Date(now.getFullYear(), now.getMonth(), now.getDate(), ROLLOVER_H);
     if (next <= now) next.setDate(next.getDate() + 1);
     let s = Math.max(0, Math.floor((next - now) / 1000));
     const h = Math.floor(s / 3600); s %= 3600;
-    el.textContent = `${pad(h)}:${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+    const t = `${pad(h)}:${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+    els.forEach((el) => (el.textContent = t));
   }
 
   function renderArchive() {
