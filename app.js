@@ -45,9 +45,9 @@
   const plain = (t = "") => t.replace(/\s*\|\s*/g, " ").replace(/<[^>]+>/g, "");
 
   /* ───────── 인터랙션 기준값 (추후 조정용) ───────── */
-  const MAX_TRASH = 4; // 바닥에 쌓일 수 있는 구겨진 휴지 최대 개수 (3~5 권장)
+  const MAX_TRASH = 5; // 바닥에 쌓일 수 있는 구겨진 휴지 최대 개수
   const SLOP = 10; // 제스처 방향을 정하기 전까지 무시하는 움직임(px)
-  const tearDist = () => clamp(innerWidth * 0.2, 64, 130); // 칸을 옆으로 이만큼 당기면 뜯김
+  const tearDist = () => clamp(innerWidth * 0.12, 56, 90); // 칸을 옆으로 이만큼 당기면 뜯김 (가볍게)
   const dragDist = () => clamp(innerWidth * 0.3, 96, 240); // 카드를 이만큼 끌면 버리기·보관
   const K_BALL_DRAG = 0.42; // 다 구겨졌을 때 손가락 아래 카드 크기
 
@@ -142,10 +142,23 @@
     const icon = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 014.5 9l1-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
     const cite = (b) => mini || !b.s?.length ? "" : b.s.map((i) => a.sources?.[i]).filter(Boolean)
       .map((x) => `<a class="cite" href="${x.url}" target="_blank" rel="noopener noreferrer" data-tip="${x.label.replace(/"/g, "&quot;")}" aria-label="출처: ${x.label.replace(/"/g, "&quot;")}">${icon}</a>`).join("");
-    const blocks = (mini ? a.body.slice(0, 5) : a.body)
-      .map((b) => (b.t ? `<div class="item" style="--c:${c.color}"><h4>${b.t}</h4><p>${b.p}${cite(b)}</p></div>` : b.p ? `<p>${b.p}${cite(b)}</p>` : b.h ? `<h3>${b.h}</h3>` : b.q ? `<blockquote>${b.q}</blockquote>`
-        : b.img ? `<figure class="inline"><img src="${b.img}" alt="${b.alt || ""}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()" />${b.credit ? `<figcaption>${b.credit}</figcaption>` : ""}</figure>` : ""))
-      .join("");
+    const fig = (b) => `<figure class="inline"><img src="${b.img}" alt="${b.alt || ""}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()" />${b.credit ? `<figcaption>${b.credit}</figcaption>` : ""}</figure>`;
+    // 사례(t) 앞의 이미지는 사례와 한 덩어리로: 이미지 → 제목 → 설명
+    // 출시 소식만 소식 나열이라 제목 앞에 점을 찍어요
+    const list = a.cat === "launch";
+    const src = mini ? a.body.slice(0, 5) : a.body;
+    let blocks = "";
+    for (let i = 0; i < src.length; i++) {
+      const b = src[i];
+      if (b.img && src[i + 1]?.t) {
+        const t = src[++i];
+        blocks += `<section class="case${list ? " dot" : ""}" style="--c:${c.color}">${fig(b)}<h4>${t.t}</h4><p>${t.p}${cite(t)}</p></section>`;
+      } else if (b.t) blocks += `<section class="case${list ? " dot" : ""}" style="--c:${c.color}"><h4>${b.t}</h4><p>${b.p}${cite(b)}</p></section>`;
+      else if (b.p) blocks += `<p>${b.p}${cite(b)}</p>`;
+      else if (b.h) blocks += `<h3>${b.h}</h3>`;
+      else if (b.q) blocks += `<blockquote style="--c:${c.color}"><span>${b.q}</span>${b.by ? `<cite>${b.by}</cite>` : ""}</blockquote>`;
+      else if (b.img) blocks += fig(b);
+    }
     const take = !mini && a.takeaway?.length
       ? `<div class="takeaway"><b>Key takeaways</b><ul>${a.takeaway.map((t) => `<li>${t}</li>`).join("")}</ul></div>`
       : "";
@@ -159,7 +172,7 @@
           <span class="cat">${c.en}</span>
           <span class="meta-r">${formatDot(a.date || today)} · ${a.minutes}분</span>
         </div>
-        ${mini ? "" : `<button class="icon-btn close" data-act="close" aria-label="${m === "reread" ? "보관함에 다시 넣기" : "구겨 버리기"}">✕</button>`}
+        ${mini ? "" : `<button class="icon-btn close" data-act="close" aria-label="닫기">✕</button>`}
       </div>
       <div class="card-scroll">
         <div class="card-body">
@@ -174,6 +187,7 @@
         </div>
         ${mini ? "" : `<div class="finish">
           <div class="finish-btns">
+            <button class="toss-btn" data-act="toss" aria-label="구겨 버리기" title="구겨 버리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.8c0-.4.3-.8.8-.8h3.4c.5 0 .8.4.8.8V7M6.5 7l.9 12.2c.1.9.8 1.8 1.8 1.8h5.6c1 0 1.7-.9 1.8-1.8L17.5 7M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button class="done-btn" data-act="done">${keepLabel} <span class="arrow">↓</span></button>
           </div>
           <p class="finish-hint">${hint}</p>
@@ -448,10 +462,10 @@
       if (j === 0) {
         // 맨 아래 칸: 옆으로 당기면 당기는 쪽 윗모서리를 축으로 기울고, 아래로 당기면 늘어나듯 버팀
         const cx = (s * G.L) / 2;
-        tf = `translate(${(dx * 0.22).toFixed(1)}px, ${(ddy * 0.22).toFixed(1)}px) translate(${cx.toFixed(1)}px, 0px) rotate(${(-s * 10 * side * Math.pow(f, 1.3)).toFixed(2)}deg) translate(${(-cx).toFixed(1)}px, 0px) scale(${(1 - 0.02 * f).toFixed(4)}, ${(1 + 0.04 * f).toFixed(4)})`;
+        tf = `translate(${(dx * 0.45).toFixed(1)}px, ${(ddy * 0.4).toFixed(1)}px) translate(${cx.toFixed(1)}px, 0px) rotate(${(-s * 10 * side * Math.pow(f, 1.3)).toFixed(2)}deg) translate(${(-cx).toFixed(1)}px, 0px) scale(${(1 - 0.02 * f).toFixed(4)}, ${(1 + 0.04 * f).toFixed(4)})`;
       } else {
         // 가운데 칸: 위아래 절취선 사이에서 빠져나옴
-        tf = `translate(${(dx * 0.4).toFixed(1)}px, ${(ddy * 0.15).toFixed(1)}px) rotate(${(-s * 2.2 * side * f).toFixed(2)}deg) scale(${(1 - 0.015 * f).toFixed(4)}, ${(1 + 0.025 * f).toFixed(4)})`;
+        tf = `translate(${(dx * 0.6).toFixed(1)}px, ${(ddy * 0.25).toFixed(1)}px) rotate(${(-s * 2.2 * side * f).toFixed(2)}deg) scale(${(1 - 0.015 * f).toFixed(4)}, ${(1 + 0.025 * f).toFixed(4)})`;
       }
       el.style.transform = tf;
       el.style.setProperty("--f", f.toFixed(3));
@@ -787,7 +801,7 @@
     updateBroom();
   }
 
-  // ✕·바깥 누르기: 새 장은 두루마리에 다시 감기, 보관 글은 보관함으로, 펼친 휴지는 다시 구겨 바닥으로
+  // ✕·바깥 누르기·Esc: 이전 상태로. 새 장은 두루마리에 다시 감기, 보관 글은 보관함으로, 펼친 휴지는 다시 구겨 바닥으로
   async function putBack() {
     if (!current || busy) return;
     if (mode === "reread") return finishReading();
@@ -1115,6 +1129,9 @@
   const floorFull = () => floorCount() >= MAX_TRASH;
   // 자리 (공 지름 단위, 왼쪽 끝 기준): 바닥 둘 → 그 사이 위에 하나 얹고 → 옆으로
   const FLOOR_SLOTS = [[0.62, 0], [1.68, 0], [1.15, 1], [2.74, 0], [2.21, 1], [3.8, 0]];
+  // 넓은 화면(900px 이상)에선 쌓지 않고 바닥에 한 줄로 나란히
+  const FLOOR_ROW = [0.62, 1.68, 2.74, 3.8, 4.86, 5.92].map((u) => [u, 0]);
+  const floorSlot = (entry) => { const S = innerWidth >= 900 ? FLOOR_ROW : FLOOR_SLOTS; return S[entry.slot % S.length]; };
   function freeSlot() {
     const used = new Set(store.tossed.map((x) => x.slot));
     let i = 0;
@@ -1125,7 +1142,7 @@
   function floorPos(entry, d) {
     const base = ballBase();
     const r = rng((entry.seed ^ 0x9e3779b9) >>> 0);
-    const [u, lv] = FLOOR_SLOTS[entry.slot % FLOOR_SLOTS.length];
+    const [u, lv] = floorSlot(entry);
     const left = Math.max(12, innerWidth - (archiveBtn.offsetLeft + archiveBtn.offsetWidth));
     return { x: left + (u + (r() - 0.5) * 0.16) * base, y: groundY() - d / 2 - lv * base * 0.78 + r() * 2 };
   }
@@ -1138,7 +1155,7 @@
     balls.get(key)?.el.remove();
     const a = BY_ID[entry.id];
     const el = document.createElement("button");
-    el.className = "ball";
+    el.className = floorSlot(entry)[1] > 0 ? "ball up" : "ball"; // 위에 얹힌 휴지는 아래 휴지보다 앞에 (그림자가 가려지지 않게)
     el.setAttribute("aria-label", `구겨진 휴지 다시 펴기: ${plain(a.title)}`);
     el.innerHTML = `<span class="ball-r">${ballSVG(entry.seed, CAT[a.cat].color)}</span><span class="ball-light"></span>`;
     const d = Math.round(ballBase() * (0.9 + ((entry.seed >>> 4) % 17) / 100));
@@ -1330,7 +1347,7 @@
     const n = floorCount();
     broom.classList.toggle("off", n === 0);
     broom.setAttribute("aria-disabled", String(n === 0));
-    broom.classList.toggle("itch", n > 0 && n >= MAX_TRASH - 1); // 가득 차기 직전부터 들썩이며 청소 유도
+    broom.classList.toggle("itch", n >= MAX_TRASH); // 가득 차면 들썩이며 청소 유도
     broom.classList.toggle("full", n >= MAX_TRASH);
     broom.setAttribute("aria-label", n ? `구겨진 휴지 ${n}개 치우기` : "치울 휴지가 없어요");
   }
@@ -1479,7 +1496,18 @@
       if (justDragged) { e.preventDefault(); e.stopPropagation(); justDragged = false; }
     }, true);
     // 끌기로 정해진 터치는 끝날 때까지 스크롤·길게 누르기 메뉴 막기
-    cardWrap.addEventListener("touchmove", (e) => { if (s?.decided) e.preventDefault(); }, { passive: false });
+    // 터치는 브라우저가 스크롤을 시작하기 전에(첫 몇 px) 끌기로 가져와야 함
+    const CLAIM = 6;
+    const claimOf = (dx, dy) => {
+      const ax = Math.abs(dx), ay = Math.abs(dy);
+      if (ax < CLAIM && ay < CLAIM) return null;
+      return ax > ay * 0.55; // 대각선(좌하단·우하단)도 끌기로
+    };
+    cardWrap.addEventListener("touchmove", (e) => {
+      const t = e.touches[0];
+      if (s && !s.decided && s.claim == null && t) s.claim = claimOf(t.clientX - s.x0, t.clientY - s.y0);
+      if (s?.decided || s?.claim) e.preventDefault();
+    }, { passive: false });
     cardWrap.addEventListener("contextmenu", (e) => { if (s?.decided) e.preventDefault(); });
 
     // 잡은 지점이 손가락 아래 그대로 있게 크기를 줄임
@@ -1530,13 +1558,13 @@
       let dx = e.clientX - s.x0;
       const dy = e.clientY - s.y0;
       if (!s.decided) {
-        const ax = Math.abs(dx), ay = Math.abs(dy);
-        if (ax < SLOP && ay < SLOP) return;
+        if (s.claim == null) s.claim = claimOf(dx, dy);
+        if (s.claim == null) return;
         // 세로가 앞서면 스크롤에 맡기고 이 터치는 끝까지 무시
-        if (!(ax >= SLOP && ax > ay * 0.8)) { s = null; return; }
+        if (!s.claim) { s = null; return; }
         s.decided = mode === "reread" ? (reList.length > 1 ? "swipe" : null) : "drag";
         if (!s.decided) { s = null; return; }
-        s.x0 += Math.sign(dx) * SLOP; // 문턱만큼 튀지 않게
+        s.x0 += Math.sign(dx) * Math.min(Math.abs(dx), CLAIM); // 문턱만큼 튀지 않게
         dx = e.clientX - s.x0;
         try { cardWrap.setPointerCapture(e.pointerId); } catch {}
         cardWrap.style.transition = "none";
@@ -1598,7 +1626,7 @@
     const act = e.target.closest("[data-act]")?.dataset.act;
     if (act === "done") finishReading(null, mode === "new");
     else if (act === "toss") tossCurrent();
-    else if (act === "close") mode === "reread" ? putBack() : tossCurrent(); // ✕: 구겨서 바닥에 버림
+    else if (act === "close") putBack(); // ✕: 언제나 이전 상태로 (배경 누르기·Esc와 같음)
   });
   $("#readerVeil").addEventListener("click", putBack);
 
@@ -1717,7 +1745,7 @@
     if (e.target.closest?.("input, textarea")) return;
     if (e.key === "Escape") {
       if (drawer.classList.contains("on")) closeDrawer();
-      else if (current) mode === "reread" ? putBack() : tossCurrent();
+      else if (current) putBack();
     } else if (current && mode === "reread" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
       e.preventDefault();
       goPeek(e.key === "ArrowRight" ? 1 : -1);
@@ -1789,16 +1817,27 @@
     }, { passive: false });
   })();
 
-  /* ───────── 가만히 두면: 맨 아래 칸이 바람에 살짝 나부낌 ───────── */
+  /* ───────── 가만히 두면: 휴지가 아래로 두 번 살짝 늘어나며 "뜯어 보라"고 부름 ───────── */
   (() => {
-    let t = 0;
+    const IDLE_MS = 6000, AGAIN_MS = 9000, DROP = 7;
+    // 쭉-쭉: 두 번 늘어나는 걸 한 호흡으로. 사이에 다 돌아오지 않고 이어서 한 번 더 당김
+    const pulls = (t) => 0.75 * (0.5 - 0.5 * Math.cos(4 * Math.PI * t)) + 0.25 * Math.sin(Math.PI * t);
+    let t = 0, run = 0;
+    const nudge = async () => {
+      // 바닥이 가득 차 빗자루질이 먼저일 땐 휴지는 가만히
+      if (busy || current || sweeping || floorFull() || !G || !pages.length || drawer.classList.contains("on") || wheelTarget != null) return schedule(AGAIN_MS);
+      const id = ++run, base = restH, to = Math.min(base + DROP, pages.length * G.P);
+      await animateH(to, 900, pulls);
+      if (id !== run) return;
+      schedule(AGAIN_MS);
+    };
+    const schedule = (ms) => { clearTimeout(t); t = setTimeout(nudge, ms); };
     const poke = () => {
-      rig.classList.remove("idle");
-      clearTimeout(t);
-      t = setTimeout(() => rig.classList.add("idle"), 3500);
+      if (run) { run++; } // 움직이는 중이면 중단 (손대는 쪽 제스처가 H를 이어받음)
+      schedule(IDLE_MS);
     };
     for (const ev of ["pointerdown", "pointermove", "wheel", "keydown", "touchstart"]) addEventListener(ev, poke, { capture: true, passive: true });
-    poke();
+    schedule(IDLE_MS);
   })();
 
   // 창 크기 바뀌면 축소 시트·바닥 휴지·빗자루 다시 배치

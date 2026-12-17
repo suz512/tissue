@@ -109,19 +109,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .page.sel::after, .page.sel-up::after, .page.hov::after, .page.hov-up::after { border-bottom-color: #b9c0cd; }
 .r-hang .page.tearing { z-index: 2; }
 .r-hang .page.tearing::after { border-bottom-color: #a9b1bf; }
-/* 가만히 두면 맨 아래 칸이 바람에 천처럼 살짝 나부낌 */
-.rig.idle .r-hang .page[data-j="0"]:not(.tearing):not(.sel):not(.hov) {
-  transform-origin: 50% 0;
-  animation: breeze 5.2s ease-in-out infinite;
-}
-@keyframes breeze {
-  0%, 100% { transform: perspective(900px) rotateX(0deg) skewX(0deg); }
-  22% { transform: perspective(900px) rotateX(5deg) skewX(0.5deg); }
-  45% { transform: perspective(900px) rotateX(1.5deg) skewX(-0.35deg); }
-  68% { transform: perspective(900px) rotateX(3.5deg) skewX(0.25deg); }
-  86% { transform: perspective(900px) rotateX(0.8deg) skewX(-0.1deg); }
-}
-@media (prefers-reduced-motion: reduce) { .rig.idle .r-hang .page { animation: none !important; } }
 /* 꾹 눌러 잡았을 때: 살짝 들리는 느낌 */
 .r-hang .page.grab { filter: drop-shadow(0 4px 8px rgba(40, 56, 92, 0.16)); }
 .page-card { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
@@ -163,9 +150,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   pointer-events: auto;
   touch-action: none;
   user-select: none; -webkit-user-select: none;
-  box-shadow: inset -1px 0 0 #d6dce6;
 }
-.r-hang.off { pointer-events: none; box-shadow: none; }
+/* 오른쪽 옆선은 칸마다 달아서, 칸을 당겨 빼도 선이 제자리에 남지 않게 */
+.r-hang .page { box-shadow: inset -1px 0 0 #d6dce6; }
+.r-hang.off { pointer-events: none; }
+.r-hang.off .page { box-shadow: none; }
 .r-hang { -webkit-touch-callout: none; }
 .r-note {
   position: absolute; left: 0;
@@ -442,13 +431,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* credit이 밝은 사진 위에서도 읽히게 아래쪽만 아주 옅게 어둡게 */
 .card-body .hero:has(figcaption):not(.empty)::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; pointer-events: none;
-  background: linear-gradient(transparent, rgba(17, 17, 19, 0.14));
+  background: linear-gradient(transparent, rgba(17, 17, 19, 0.22));
 }
 .card-body .hero figcaption {
   position: absolute; right: 12px; bottom: 9px; z-index: 1;
   max-width: calc(100% - 24px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
   font-size: 11px; color: #fff; letter-spacing: -0.01em;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 /* 이미지가 없을 때: 카테고리 색 그라데이션 + 카테고리명 */
 .card-body .hero.empty {
@@ -481,28 +470,43 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 /* 소제목은 아래 내용에 붙여서 묶음이 보이게 */
 .card-body h3 + p { margin-top: 16px; }
-.card-body h3 + .item, .card-body h3 + figure.inline { margin-top: 24px; }
+.card-body h3 + .case, .card-body h3 + figure.inline { margin-top: 28px; }
 /* 구분선 바로 다음은 위 여백을 줄여요 */
 .card-body .rule + h3 { margin-top: 48px; }
 
-.card-body .item { margin-top: 32px; padding-left: 18px; position: relative; font-size: 16.5px; }
-/* 점은 항목 이름 첫 줄 가운데에 (줄높이 1.6의 절반) */
-.card-body .item::before { content: ""; position: absolute; left: 1px; top: 0.8em; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--c); }
-.card-body .item h4 { font-size: 1em; font-weight: 700; line-height: 1.6; letter-spacing: -0.03em; color: var(--ink); word-break: keep-all; text-wrap: balance; }
-.card-body .item p { margin-top: 6px; }
-.card-body figure.inline + .item { margin-top: 28px; }
+/* 사례 한 덩어리: 이미지 → 제목 → 설명 (점 없이) */
+.card-body .case { margin-top: 64px; font-size: 16.5px; }
+.card-body .rule + .case { margin-top: 44px; }
+.card-body .case > figure.inline { margin: 0 0 32px; }
+.card-body .case h4 { font-size: 19px; font-weight: 700; line-height: 1.5; letter-spacing: -0.04em; color: var(--ink); word-break: keep-all; text-wrap: balance; }
+.card-body .case p { margin-top: 10px; }
+/* 출시 소식만 소식 나열: 제목 앞에 점 */
+.card-body .case.dot { margin-top: 52px; }
+.card-body .case.dot h4 { position: relative; padding-left: 16px; font-size: 1em; line-height: 1.6; letter-spacing: -0.03em; }
+.card-body .case.dot h4::before { content: ""; position: absolute; left: 1px; top: 0.8em; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--c); }
+.card-body .case.dot p { margin-top: 6px; padding-left: 16px; }
+.card-body h3 + .case.dot { margin-top: 24px; }
 
-.card-body blockquote {
-  margin: 60px 0 0; padding: 2px 0 2px 20px;
-  border-left: 2px solid var(--c, var(--ink));
-  font-size: 21px; font-weight: 600; line-height: 1.55; letter-spacing: -0.04em; color: var(--ink); word-break: keep-all;
-  text-wrap: balance;
-}
-.card-body blockquote + p { margin-top: 40px; }
+/* 인용구 */
+.card-body blockquote { margin: 64px 0 0; padding: 0; word-break: keep-all; }
+.card-body blockquote::before { content: "\201C"; display: block; height: 30px; margin-bottom: 12px; font: 700 52px/1 Georgia, serif; color: var(--c, var(--ink)); }
+.card-body blockquote span { display: block; max-width: 400px; font-size: 22px; font-weight: 700; line-height: 1.5; letter-spacing: -0.045em; color: var(--ink); text-wrap: balance; }
+.card-body blockquote cite { display: block; margin-top: 12px; font-size: 13px; font-style: normal; letter-spacing: -0.01em; color: var(--sub); }
+.card-body blockquote + p { margin-top: 24px; }
 
-.card-body figure.inline { margin: 40px 0 0; }
+.card-body figure.inline { position: relative; margin: 40px 0 0; }
 .card-body figure.inline img { display: block; width: 100%; height: auto; background: #f2f2f4; -webkit-user-drag: none; }
-.card-body figure.inline figcaption { margin-top: 10px; font-size: 12px; line-height: 1.5; letter-spacing: -0.01em; color: var(--sub); }
+/* 출처는 대표 이미지처럼 이미지 안 오른쪽 아래에 */
+.card-body figure.inline:has(figcaption)::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; pointer-events: none;
+  background: linear-gradient(transparent, rgba(17, 17, 19, 0.22));
+}
+.card-body figure.inline figcaption {
+  position: absolute; right: 12px; bottom: 9px; z-index: 1;
+  max-width: calc(100% - 24px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: 11px; line-height: 1.4; color: #fff; letter-spacing: -0.01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
 .card-body figure.inline + p { margin-top: 28px; }
 
 /* Key takeaways */
@@ -546,9 +550,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: transform 0.3s var(--ease), background 0.2s;
 }
 .done-btn:hover { transform: translateY(3px); background: #000; }
+/* 카드가 열릴 때 버튼에 포커스가 가도 테두리는 안 보이게 */
+.done-btn:focus, .done-btn:focus-visible { outline: none; }
 .done-btn .arrow { display: inline-block; animation: floatSide 1.6s ease-in-out infinite; }
 @keyframes floatSide { 50% { transform: translateY(4px); } }
 .finish-btns { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
+/* 보관 버튼 옆 휴지통: 구겨 버리기 */
+.toss-btn {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #eef0f4; color: #6b7280;
+  transition: background 0.2s, color 0.2s, transform 0.3s var(--ease);
+}
+.toss-btn svg { width: 21px; height: 21px; }
+.toss-btn:hover { background: #e6e8ed; color: var(--ink); transform: translateY(3px); }
+.toss-btn:focus, .toss-btn:focus-visible { outline: none; }
 .finish-hint { margin-top: 28px; font-size: 13px; line-height: 1.6; color: var(--sub); }
 
 /* 테스트용 초기화 버튼 */
@@ -590,16 +606,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .card-body h1 { font-size: 26px; }
   .card-body .hero { margin-top: 24px; }
   .card-body .lead { margin-top: 22px; font-size: 16px; }
-  .card-body p, .card-body .item { font-size: 16px; }
+  .card-body p, .card-body .case { font-size: 16px; }
+  .card-body .case h4 { font-size: 17.5px; }
+  .card-body .case { margin-top: 52px; }
   .card-body h3 { font-size: 19px; margin-top: 60px; }
-  .card-body blockquote { font-size: 19px; margin-top: 52px; padding-left: 16px; }
+  .card-body blockquote { margin-top: 52px; }
+  .card-body blockquote span { font-size: 19.5px; }
   .card-body .takeaway { margin-top: 64px; padding: 26px 22px 24px; }
   .card-body .takeaway li { font-size: 14.5px; }
   .top { top: 16px; }
   .archive, .reset-btn { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
   .stack { width: 52px; height: 40px; }
-  /* 좁은 화면: 보관 버튼 아래 버리기 */
-  .finish-btns { flex-direction: column-reverse; gap: 6px; }
 }
 
 /* ───────── 구겨진 휴지 ───────── */
@@ -613,6 +630,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   /* 두루마리와 같은 방향(좌상단 빛)의 그림자 */
   filter: drop-shadow(3px 4px 3px rgba(110, 125, 165, 0.32));
 }
+.ball.up { z-index: 7; filter: drop-shadow(2px 8px 14px rgba(110, 125, 165, 0.14)); }
+/* 위에 얹힌 휴지는 바닥에 닿아 있지 않으니 바닥 그림자 없음 */
+.ball.up::after { display: none; }
 .ball.air { z-index: 23; pointer-events: none; }
 .ball-r { position: absolute; inset: 0; display: block; transition: scale 0.2s var(--ease); }
 .ball-r svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -655,34 +675,39 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: block; width: 22px; height: 44px;
   transform-origin: 50% 100%; transform: rotate(-14deg);
   transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3), filter 0.3s;
-  filter: drop-shadow(3px 3px 3px rgba(110, 125, 165, 0.32));
+  filter: drop-shadow(2px 4px 7px rgba(110, 125, 165, 0.18));
 }
 .broom-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
 @media (hover: hover) and (pointer: fine) { .broom:not(.off):hover .broom-art { transform: rotate(-2deg); } }
 .broom:not(.off):active .broom-art { scale: 0.92; }
 /* 치울 휴지가 없으면 흐리게 */
 .broom.off { opacity: 0.38; }
-.broom.off .broom-art { filter: grayscale(1) drop-shadow(2px 2px 2px rgba(110, 125, 165, 0.25)); }
-/* 뒤에 은은한 빛: 가득 찼거나 청소를 부를 때 */
-.broom::before {
-  content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(120, 126, 138, 0.3), transparent);
-  opacity: 0; transition: opacity 0.3s;
-}
-.broom.full::before { opacity: 0.6; }
+.broom.off .broom-art { filter: grayscale(1) drop-shadow(2px 4px 7px rgba(110, 125, 165, 0.14)); }
+/* 솔: 평소엔 무채색, 쓸어야 할 때·쓰는 중엔 연한 파랑 */
+.broom .bb0, .broom .bb1 { transition: stop-color 0.4s ease; }
+.broom .bb0 { stop-color: #e4e6ea; }
+.broom .bb1 { stop-color: #9a9ea6; }
+.broom:is(.full, .call, .sweeping) .bb0 { stop-color: #e3f2fd; }
+.broom:is(.full, .call, .sweeping) .bb1 { stop-color: #8ec5ef; }
+/* 쓸어야 할 때(가득 참·청소 부름): 넓게 퍼지는 연한 하늘색 빛으로 강조 */
+.broom:is(.full, .call) .broom-art { filter: drop-shadow(0 0 10px rgba(150, 205, 245, 0.9)) drop-shadow(0 4px 24px rgba(150, 205, 245, 0.8)); }
 .broom.call { z-index: 25; }
-.broom.call::before { opacity: 1; }
-/* 가득 차기 직전부터 가끔 들썩이며 청소 유도 */
-.broom.itch:not(.sweeping) .broom-art { animation: itch 3.6s ease-in-out 0.6s infinite; }
-.broom.full:not(.sweeping) .broom-art { animation-duration: 2.2s; }
+/* 가득 차면: 커졌다 → 흔들흔들 → 다시 작아짐을 반복 */
+.broom.full:not(.sweeping):not(.call) { animation: broomGrow 3s ease-in-out 0.4s infinite; }
+.broom.full:not(.sweeping):not(.call) .broom-art { animation: itch 3s ease-in-out 0.4s infinite; }
 .broom.call:not(.sweeping) .broom-art { animation: call 0.9s ease-in-out 2; }
 .broom.sweeping .broom-art { transition: none; animation: none; }
+@keyframes broomGrow {
+  0%, 100% { scale: 1; }
+  14%, 54% { scale: 1.3; }
+  70% { scale: 1; }
+}
 @keyframes itch {
-  0%, 78%, 100% { rotate: 0deg; }
-  82% { rotate: 9deg; }
-  86% { rotate: -6deg; }
-  90% { rotate: 4deg; }
-  94% { rotate: -2deg; }
+  0%, 18%, 52%, 100% { rotate: 0deg; }
+  24% { rotate: 10deg; }
+  31% { rotate: -8deg; }
+  38% { rotate: 5deg; }
+  45% { rotate: -2deg; }
 }
 @keyframes call {
   0%, 100% { rotate: 0deg; scale: 1; }

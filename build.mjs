@@ -47,6 +47,7 @@ const checkStyle = (a, where) => {
   if (a.cat === "launch" && a.title !== "오늘의 신규 출시 뉴스") errors.push(`${where}: launch 제목은 "오늘의 신규 출시 뉴스"예요`);
   if (a.cat !== "launch" && !String(a.title).includes("|")) errors.push(`${where}: 제목에 줄바꿈 위치(|)가 없어요`);
   if (String(a.title).replace(/\|/g, "").length > 22) errors.push(`${where}: 제목이 길어요 (15자 안팎)`);
+  if (a.cat !== "launch" && !(a.body || []).some((b) => b.q)) errors.push(`${where}: 인용구(q)가 없어요 (출시 소식 말고는 글마다 1~2개)`);
   if (String(a.lead).length > 130) errors.push(`${where}: 리드가 길어요 (${a.lead.length}자, 120자 안팎)`);
 };
 const checkSeen = (map, url, date, where, what) => {
