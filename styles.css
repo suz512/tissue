@@ -16,6 +16,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; }
 body {
   font-family: var(--sans);
@@ -86,15 +87,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: height 0.8s cubic-bezier(.4,0,.2,1);
   filter: drop-shadow(var(--sx, 50px) var(--sy, 24px) 12px rgba(110, 125, 165, 0.38));
 }
+/* 그림자 필터 영역을 넉넉히: 당겨서 기운 칸이 두루마리 박스 밖에서 잘리지 않게 (Safari) */
+.rig::after { content: ""; position: absolute; inset: -300px; pointer-events: none; }
 .r-body {
   position: absolute; left: 0; top: 0;
   background: linear-gradient(180deg, #e5e9f0 0%, #f5f7fa 9%, #ffffff 20%, #ffffff 52%, #f5f7fa 66%, #e1e5ed 100%);
 }
 .r-surf { position: absolute; left: 0; top: 0; overflow: hidden; }
-/* 터치 화면: 두루마리 몸통을 쓸어서 풀고 말기 */
-@media not ((hover: hover) and (pointer: fine)) {
-  .rig:not(.empty) .r-surf { pointer-events: auto; touch-action: none; }
-}
+/* 두루마리 몸통을 위아래로 쓸어서 풀고 말기 (터치·마우스 모두) */
+.rig:not(.empty) .r-surf { pointer-events: auto; touch-action: none; }
 .r-slice { position: absolute; left: 0; overflow: hidden; }
 .strip { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .page { position: absolute; left: 0; overflow: hidden; background: var(--roll-paper); }
@@ -102,7 +103,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .page:not(:first-child)::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 0;
   border-bottom: 1px dashed #e2e2e8;
+  transition: border-color 0.2s;
 }
+/* 누르거나(마우스는 올리면) 그 칸의 위·아래 절취선이 진해져 "여기서 뜯긴다"는 걸 보여줌 */
+.page.sel::after, .page.sel-up::after, .page.hov::after, .page.hov-up::after { border-bottom-color: #b9c0cd; }
+.r-hang .page.tearing { z-index: 2; }
+.r-hang .page.tearing::after { border-bottom-color: #a9b1bf; }
+/* 가만히 두면 맨 아래 칸이 바람에 천처럼 살짝 나부낌 */
+.rig.idle .r-hang .page[data-j="0"]:not(.tearing):not(.sel):not(.hov) {
+  transform-origin: 50% 0;
+  animation: breeze 5.2s ease-in-out infinite;
+}
+@keyframes breeze {
+  0%, 100% { transform: perspective(900px) rotateX(0deg) skewX(0deg); }
+  22% { transform: perspective(900px) rotateX(5deg) skewX(0.5deg); }
+  45% { transform: perspective(900px) rotateX(1.5deg) skewX(-0.35deg); }
+  68% { transform: perspective(900px) rotateX(3.5deg) skewX(0.25deg); }
+  86% { transform: perspective(900px) rotateX(0.8deg) skewX(-0.1deg); }
+}
+@media (prefers-reduced-motion: reduce) { .rig.idle .r-hang .page { animation: none !important; } }
+/* 꾹 눌러 잡았을 때: 살짝 들리는 느낌 */
+.r-hang .page.grab { filter: drop-shadow(0 4px 8px rgba(40, 56, 92, 0.16)); }
 .page-card { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
 .page-card .icon-btn { visibility: hidden; }
 /* 닫기 버튼이 없는 롤·축소 카드는 날짜를 오른쪽 끝에 맞춤 */
@@ -146,18 +167,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .r-hang.off { pointer-events: none; box-shadow: none; }
 .r-hang { -webkit-touch-callout: none; }
-.roll-hint {
-  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
-  transform: translate(-50%, 8px);
-  padding: 9px 16px; border-radius: 999px;
-  background: rgba(214, 234, 250, 0.82); color: #4a7398;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  box-shadow: inset 0 0 0 1px rgba(120, 170, 215, 0.25);
-  font-size: 13px; white-space: nowrap;
-  opacity: 0; pointer-events: none; z-index: 50;
-  transition: opacity .25s ease, transform .25s ease;
-}
-.roll-hint.on { opacity: 1; transform: translate(-50%, 0); }
 .r-note {
   position: absolute; left: 0;
   text-align: center;
@@ -539,6 +548,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .done-btn:hover { transform: translateY(3px); background: #000; }
 .done-btn .arrow { display: inline-block; animation: floatSide 1.6s ease-in-out infinite; }
 @keyframes floatSide { 50% { transform: translateY(4px); } }
+.finish-btns { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
 .finish-hint { margin-top: 28px; font-size: 13px; line-height: 1.6; color: var(--sub); }
 
 /* 테스트용 초기화 버튼 */
@@ -588,4 +598,117 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .top { top: 16px; }
   .archive, .reset-btn { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
   .stack { width: 52px; height: 40px; }
+  /* 좁은 화면: 보관 버튼 아래 버리기 */
+  .finish-btns { flex-direction: column-reverse; gap: 6px; }
+}
+
+/* ───────── 구겨진 휴지 ───────── */
+/* 카드 위 구김 레이어 (카드와 함께 공 모양으로 잘림) */
+.crumple-fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; opacity: 0; }
+.ball {
+  position: fixed; left: 0; top: 0; z-index: 6;
+  padding: 0; border-radius: 50%;
+  touch-action: manipulation; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
+  --air: 0;
+  /* 두루마리와 같은 방향(좌상단 빛)의 그림자 */
+  filter: drop-shadow(3px 4px 3px rgba(110, 125, 165, 0.32));
+}
+.ball.air { z-index: 23; pointer-events: none; }
+.ball-r { position: absolute; inset: 0; display: block; transition: scale 0.2s var(--ease); }
+.ball-r svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* 공이 굴러도 빛은 늘 좌상단에서 */
+.ball-light {
+  position: absolute; inset: 13%; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 72% 78%, rgba(48, 64, 102, 0.15), rgba(48, 64, 102, 0) 62%);
+}
+/* 바닥에 닿는 그림자: 떠 있을수록 옅고 작게 */
+.ball::after {
+  content: ""; position: absolute; z-index: -1;
+  left: 14%; right: 14%; bottom: -5%; height: 14%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(90, 105, 140, 0.32), transparent);
+  transform: translateY(calc(var(--air) * 160px)) scale(calc(1 - var(--air) * 0.5));
+  opacity: calc(1 - var(--air) * 0.8);
+}
+@media (hover: hover) and (pointer: fine) { .ball:hover .ball-r { scale: 1.08; } }
+.ball:active .ball-r { scale: 0.94; }
+/* 아직 다시 펴 본 적 없으면 가끔 들썩 */
+.ball.tease .ball-r { animation: tease 5s ease-in-out 1.5s infinite; }
+@keyframes tease {
+  0%, 84%, 100% { translate: 0 0; }
+  88% { translate: 0 -6px; }
+  92% { translate: 0 0; }
+  95% { translate: 0 -2px; }
+}
+
+/* ───────── 빗자루 ───────── */
+.broom {
+  position: fixed; z-index: 8;
+  top: clamp(24px, 4.5vh, 48px); left: calc(clamp(20px, 4vw, 56px) + 104px);
+  width: 44px; height: 56px;
+  display: grid; place-items: center;
+  touch-action: manipulation;
+  transition: opacity 0.3s;
+}
+.broom-art {
+  display: block; width: 22px; height: 44px;
+  transform-origin: 50% 100%; transform: rotate(-14deg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3), filter 0.3s;
+  filter: drop-shadow(3px 3px 3px rgba(110, 125, 165, 0.32));
+}
+.broom-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@media (hover: hover) and (pointer: fine) { .broom:not(.off):hover .broom-art { transform: rotate(-2deg); } }
+.broom:not(.off):active .broom-art { scale: 0.92; }
+/* 치울 휴지가 없으면 흐리게 */
+.broom.off { opacity: 0.38; }
+.broom.off .broom-art { filter: grayscale(1) drop-shadow(2px 2px 2px rgba(110, 125, 165, 0.25)); }
+/* 뒤에 은은한 빛: 가득 찼거나 청소를 부를 때 */
+.broom::before {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(120, 126, 138, 0.3), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.broom.full::before { opacity: 0.6; }
+.broom.call { z-index: 25; }
+.broom.call::before { opacity: 1; }
+/* 가득 차기 직전부터 가끔 들썩이며 청소 유도 */
+.broom.itch:not(.sweeping) .broom-art { animation: itch 3.6s ease-in-out 0.6s infinite; }
+.broom.full:not(.sweeping) .broom-art { animation-duration: 2.2s; }
+.broom.call:not(.sweeping) .broom-art { animation: call 0.9s ease-in-out 2; }
+.broom.sweeping .broom-art { transition: none; animation: none; }
+@keyframes itch {
+  0%, 78%, 100% { rotate: 0deg; }
+  82% { rotate: 9deg; }
+  86% { rotate: -6deg; }
+  90% { rotate: 4deg; }
+  94% { rotate: -2deg; }
+}
+@keyframes call {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  20% { rotate: 14deg; scale: 1.18; }
+  40% { rotate: -12deg; scale: 1.14; }
+  60% { rotate: 8deg; scale: 1.1; }
+  80% { rotate: -4deg; scale: 1.04; }
+}
+
+/* ───────── 실행 취소 ───────── */
+.toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); z-index: 50;
+  display: flex; align-items: center; gap: 12px;
+  padding: 7px 7px 7px 16px; border-radius: 999px;
+  background: rgba(214, 234, 250, 0.92); color: #4a7398;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(120, 170, 215, 0.25);
+  font-size: 13px; white-space: nowrap;
+  transform: translate(-50%, 8px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast button {
+  padding: 7px 13px; border-radius: 999px;
+  background: #fff; color: #2f5d86;
+  font-size: 12.5px; font-weight: 600;
+  touch-action: manipulation;
 }
