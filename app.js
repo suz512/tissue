@@ -1132,6 +1132,30 @@
   // 넓은 화면(900px 이상)에선 쌓지 않고 바닥에 한 줄로 나란히
   const FLOOR_ROW = [0.62, 1.68, 2.74, 3.8, 4.86, 5.92].map((u) => [u, 0]);
   const floorSlot = (entry) => { const S = innerWidth >= 900 ? FLOOR_ROW : FLOOR_SLOTS; return S[entry.slot % S.length]; };
+  // 위에 얹힌 자리는 바로 아래 양옆 두 자리가 받쳐줌
+  const SUPPORTS = FLOOR_SLOTS.map(([u, lv]) =>
+    lv ? FLOOR_SLOTS.map(([u2, l2], j) => (!l2 && Math.abs(u2 - u) < 0.6 ? j : -1)).filter((j) => j >= 0) : []);
+  // 휴지 하나를 집어 들면, 그걸 받침으로 쓰던 위 휴지는 빈자리로 굴러 떨어짐 (자리 맞바꿈)
+  // 집어 든 휴지는 떨어진 휴지의 원래 자리(위)를 갖게 되어, 다시 버리면 그 위에 얹힘
+  function collapse(entry) {
+    if (innerWidth >= 900) return [];
+    const N = FLOOR_SLOTS.length;
+    const bySlot = new Map(onFloor().map((e) => [e.slot % N, e]));
+    const fell = [];
+    let hole = entry.slot % N;
+    for (;;) {
+      const top = [...bySlot].find(([s]) => SUPPORTS[s].includes(hole));
+      if (!top) break;
+      const [s, e] = top;
+      bySlot.delete(s);
+      bySlot.set(hole, e);
+      e.slot = hole;
+      entry.slot = s;
+      fell.push(e);
+      hole = s;
+    }
+    return fell;
+  }
   function freeSlot() {
     const used = new Set(store.tossed.map((x) => x.slot));
     let i = 0;
@@ -1186,12 +1210,12 @@
   }
 
   // 떨어져서 통통 튀고 굴러가다 멈춤. 세로는 중력·반발, 가로는 그 흐름에 맞춰 목표 자리까지
-  function dropBall(b, to) {
+  function dropBall(b, to, vy0 = -240) {
     b.air = true;
     b.el.classList.add("air");
     const x0 = b.x, rot0 = b.rot, sc0 = b.sc, gy = to.y;
     const spin = (to.x < x0 ? -1 : 1) * (60 + Math.random() * 80);
-    let y = Math.min(b.y, gy), vy = -240, s = 0, u = 1, ground = false, rollT = 0;
+    let y = Math.min(b.y, gy), vy = vy0, s = 0, u = 1, ground = false, rollT = 0;
     const dt = 1 / 120, GR = 2800, ROLL = 0.5, sm = [];
     for (let t = 0; t < 4; t += dt) {
       if (!ground) {
@@ -1320,6 +1344,20 @@
     cardWrap.style.transform = tfStr(o0);
     b.el.remove();
     balls.delete(b.key);
+    // 받침이 사라진 위 휴지는 잠깐 기우뚱하다 굴러 떨어짐
+    const fell = collapse(b.entry);
+    if (fell.length) save();
+    fell.forEach((e) => {
+      const fb = balls.get(entryKey(e.id, e.date));
+      if (!fb) return;
+      fb.air = true;
+      setTimeout(async () => {
+        await dropBall(fb, floorPos(e, fb.d), 0);
+        fb.el.classList.toggle("up", floorSlot(e)[1] > 0);
+        e.rot = Math.round(fb.rot % 360);
+        save();
+      }, reduced ? 0 : 70);
+    });
     teaseBalls();
     updateBroom();
     renderStatus();
