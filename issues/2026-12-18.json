@@ -1,0 +1,718 @@
+{
+  "date": "2026-12-18",
+  "articles": [
+    {
+      "id": "l-1218-elyx",
+      "cat": "launch",
+      "title": "오늘의 신규 출시 뉴스",
+      "lead": "멜론이 기분을 말로 물으면 곡을 골라 주는 AI의 베타 신청을 열었어요. 해외에선 Sketch 창업자들의 디자인 앱 Elyx가 정식으로 나왔고 Spotify는 내 녹음 파일을 모든 기기에서 듣게 했어요.",
+      "minutes": 4,
+      "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/elyxr.webp?resize=1200,628",
+      "imageAlt": "Elyx for Mac 캔버스 화면",
+      "imageCredit": "9to5Mac (Elyx)",
+      "body": [
+        {
+          "h": "국내"
+        },
+        {
+          "t": "멜론, 말로 묻고 추천받는 '멜론AI'",
+          "p": "카카오엔터테인먼트의 멜론이 17일 대화형 음악 추천 서비스 '멜론AI'를 공개했어요. 지금 기분이나 상황을 평소 말투로 물으면 취향까지 따져 곡을 골라 줘요. 제목이나 장르만 맞추지 않고 곡의 분위기, 리듬, 음색에 계절과 날씨까지 함께 봐요. 멜론이 가진 음악 데이터로 직접 만든 음악 기반 모델이 바탕이에요. 멜론 앱 이벤트 페이지에서 28일까지 베타 테스터를 받아요. 뽑히면 1월 5일부터 홈과 탐색 탭에 생기는 '멜론AI(Beta)' 아이콘으로 써 볼 수 있어요.",
+          "s": [
+            0
+          ]
+        },
+        {
+          "h": "해외"
+        },
+        {
+          "t": "Sketch 창업자들의 디자인 앱 'Elyx' 정식 출시",
+          "p": "Sketch를 만든 Pieter Omvlee와 Emanuel Sá의 새 디자인 도구 Elyx가 17일 베타를 끝내고 1.0으로 나왔어요. 캔버스에서 요소를 고르고 Command+J를 누른 뒤 바꿀 점을 말로 적으면 이미 쓰고 있는 ChatGPT나 Claude 구독으로 AI가 고쳐 줘요. 열린 파일과 선택한 요소를 함께 보내니 '이거'가 무엇인지 AI가 알아들어요. 디자인은 평범한 텍스트 파일(.elyx)로 저장돼 앱 코드 옆에 두고 Git으로 변경 이력을 관리할 수 있어요. AI 에이전트 하나와 쓰는 버전은 계정 없이 무료이고 Mac, Windows, Linux에서 돌아가요.",
+          "s": [
+            1
+          ]
+        },
+        {
+          "img": "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-17-at-1.47.23-PM.png?w=1024",
+          "alt": "Google Finance iOS 앱의 시장 요약 화면",
+          "credit": "TechCrunch (Google)"
+        },
+        {
+          "t": "Google Finance, iPhone 전용 앱으로",
+          "p": "6월 Android 앱에 이어 Google Finance가 17일 iOS 앱을 내놨어요. 종목 비교나 내 포트폴리오 맥락 같은 금융 질문을 하면 AI가 웹 정보 링크를 붙여 답해 줘요. 자산 배분, 쏠림 위험, 하루 수익률을 한 화면에서 보여 줘요. 뉴스와 관심 종목 목록도 있고 주가를 움직인 사건을 표시한 차트도 직접 만져 볼 수 있어요. Yahoo Finance나 Robinhood 같은 금융 앱과 맞붙으려는 구성이에요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "img": "https://storage.googleapis.com/pr-newsroom-wp/1/2026/12/FTR-1440x820-Local-Files-3-1-1024x589.png",
+          "alt": "Spotify로 가져온 개인 녹음 파일 목록 이미지",
+          "credit": "Spotify"
+        },
+        {
+          "t": "Spotify, 내 녹음 파일을 모든 기기에서",
+          "p": "Spotify가 17일 내가 가진 오디오 파일을 올려 폰, 노트북, TV 어디서든 듣는 기능을 내놨어요. 지금까지 로컬 파일은 올린 기기에서만 재생됐어요. 만들기 메뉴에서 라이브러리로 가져오기를 고르면 되고 친구와 만든 곡, 음성 메모, 수업 녹음까지 담을 수 있어요. 기본은 비공개이고 최대 10명에게만 공유해요. 공개 플레이리스트에 넣어도 공유한 사람에게만 보여요. 무료 이용자는 10시간까지 올릴 수 있고 프리미엄은 100시간까지예요. 일부 국가의 18세 이상 이용자부터 열려요.",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "img": "https://techcrunch.com/wp-content/uploads/2026/12/7pool-sign-in-with-photos.png?w=1024",
+          "alt": "Sign in with Photos 버튼과 사진 기반 앱 화면 세 개",
+          "credit": "TechCrunch (Pool)"
+        },
+        {
+          "t": "Pool, 사진첩을 골라서 여는 'Sign in with Photos'",
+          "p": "스크린샷 정리 앱 Pool이 17일 개발자 도구 'Sign in with Photos'를 공개했어요. 'Google로 로그인'처럼 버튼 하나로 동작하지만 넘겨주는 건 계정이 아니라 사진첩 일부예요. 앱이 권한을 물으면 사용자는 갤러리 전체 대신 자동으로 묶인 추천 사진을 눌러 필요한 것만 건네요. 원예 앱에는 식물 사진만 주고 베이킹 사진은 숨기는 식이에요. 사진 분석은 기기 안에서만 돌아요. 월간 사용자 10만 명까지는 무료예요.",
+          "s": [
+            5
+          ]
+        }
+      ],
+      "takeaway": [
+        "권한 요청도 전부 아니면 전무 대신 골라서 건네는 화면으로 바뀌고 있어요.",
+        "디자인 파일이 코드 옆 텍스트로 저장되면 개발자와 AI가 같은 원본을 봐요.",
+        "검색창 대신 기분을 묻는 대화가 추천 화면의 입구가 되고 있어요."
+      ],
+      "sources": [
+        {
+          "label": "전자신문 · 멜론, 대화형 AI '멜론AI' 공개…28일까지 베타테스터 사전신청",
+          "url": "https://www.etnews.com/20261217000409"
+        },
+        {
+          "label": "9to5Mac · Elyx for Mac is out of beta",
+          "url": "https://9to5mac.com/2026/12/17/elyx-for-mac-sketch-creators/"
+        },
+        {
+          "label": "TechCrunch · Google Finance lands on iPhone with a dedicated iOS app",
+          "url": "https://techcrunch.com/2026/12/17/google-finance-lands-on-iphone-with-a-dedicated-ios-app/"
+        },
+        {
+          "label": "TechCrunch · Spotify now lets users upload and stream their own audio across devices",
+          "url": "https://techcrunch.com/2026/12/17/spotify-now-lets-users-upload-and-stream-their-own-audio-across-devices/"
+        },
+        {
+          "label": "Spotify Newsroom · Bring Your Audio to Spotify and Listen Across All Your Devices",
+          "url": "https://newsroom.spotify.com/2026-12-17/local-files-import-your-audio/"
+        },
+        {
+          "label": "TechCrunch · Pool introduces Sign in with Photos",
+          "url": "https://techcrunch.com/2026/12/17/pool-introduces-sign-in-with-photos-to-give-apps-smarter-access-to-your-camera-roll/"
+        }
+      ]
+    },
+    {
+      "id": "g-1218-oreo",
+      "cat": "graphic",
+      "title": "로고를|갈아엎는 대신|다듬어요",
+      "lead": "오래 쓴 로고를 버리지 않고 군더더기만 덜어내는 브랜드가 늘고 있어요. Oreo는 입체감을 걷어냈고 이스타항공은 소문자가 됐어요. Visa는 글자 로고를 그대로 둔 채 쓰임새만 넓혔어요.",
+      "minutes": 5,
+      "image": "https://cdn.mos.cms.futurecdn.net/vr8KtMjNdMyTChPbfKS9Ye.jpg",
+      "imageAlt": "기울어진 입체 Oreo 로고와 반듯하고 납작해진 새 로고 비교",
+      "imageCredit": "Creative Bloq (Oreo)",
+      "body": [
+        {
+          "t": "Oreo, 25년 쓴 입체 로고를 납작하게",
+          "p": "2027년에 쓸 Oreo의 새 로고가 12월 16일 음식 블로거들을 통해 먼저 퍼졌어요. 2001년부터 써 온 지금 로고는 비스듬히 기운 글자에 그라데이션과 그림자를 겹친 입체형이에요. 새 로고는 글자를 똑바로 세우고 효과를 걷어냈어요. 대신 O는 더 동그래졌고 R의 다리는 부드럽게 휘었어요. 두꺼운 파란 테두리는 그대로 남겨서 멀리서 봐도 Oreo라는 건 바로 알 수 있어요. X에선 '개성을 잃었다'는 반응이 쏟아졌지만 디자인 매체들은 25년 묵은 장식을 덜어낸 업그레이드로 봤어요. 패키지까지 바꾸는 대대적인 재출시의 시작이라 포장이 어떻게 바뀔지도 관심이 커요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "img": "https://designcompass.org/wp-content/uploads/2026/12/Eastar-New-Star-1-web-thumbnail-1024x768.jpg",
+          "alt": "소문자 eastar와 하늘색 별을 단 이스타항공 꼬리날개",
+          "credit": "디자인 나침반 (이스타항공)"
+        },
+        {
+          "t": "이스타항공, JET를 떼고 소문자로",
+          "p": "이스타항공이 12월 15일 창립 20주년을 앞두고 새 로고를 공개했어요. 동체에 쓰던 'EASTAR JET'에서 JET를 빼고 소문자 'eastar'만 남겼어요. 네 갈래 빨간 별은 다섯 갈래 하늘색 별이 됐어요. t와 r을 잇는 사선에는 비행기가 이륙할 때의 기울기를 담았어요. 빨강은 버리지 않고 더 밝은 '이지 레드'로 손봤어요. 기존 비행기는 원래 다시 칠할 때가 됐을 때 새 디자인을 입혀서 교체 비용을 줄였어요. Oreo처럼 색과 이름은 지키고 형태만 가볍게 만든 경우예요.",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "img": "https://m.itsnicethat.com/original_images/01_PRESS_Visa.png?class=w1080",
+          "alt": "휴대폰 화면 속 V 심볼 카드로 개찰구를 통과하는 모습",
+          "credit": "It's Nice That (Base Design · Visa)"
+        },
+        {
+          "t": "Visa, 로고는 그대로 두고 쓰임새를 넓혀요",
+          "p": "Base Design이 2년 가까이 다듬은 Visa의 새 아이덴티티가 최근 다시 논쟁거리가 됐어요. 글자 로고와 파랑·노랑은 그대로예요. 대신 로고 V 끝의 날개 모양을 떼어 앱 아이콘이나 모션에 쓰는 V 심볼을 따로 만들었어요. 옛 로고의 가로 띠는 진행 바 모양의 그래픽 장치로 되살렸어요. 전용 서체 Visa Sans는 6가지 굵기로 115개 언어를 지원해요. 날개 모양은 서체의 V에서 일부러 빼서 로고에만 남겼어요. 14일 브랜드 비평에선 현대화는 훌륭하지만 충분히 눈에 띄느냐는 물음이 나왔어요. 앞의 두 사례가 덜어냈다면 Visa는 로고를 건드리지 않고 행동을 더한 쪽이에요.",
+          "s": [
+            4,
+            5
+          ]
+        },
+        {
+          "q": "아무것도 바꾸지 않아요. 움직이는 방식을 하나 더할 뿐이에요.",
+          "by": "Min Lew · Base Design 매니징 파트너"
+        },
+        {
+          "img": "https://media.creativeboom.com/902a5b4d-5195-4640-a964-5e98e59b613b/conversions/eb4d985336312e34981030f2df9854097b25c76f-medium.webp",
+          "alt": "Kettle's Yard 입구 유리문에 점으로 만든 숫자 70",
+          "credit": "Creative Boom (DNCO · Kettle's Yard)"
+        },
+        {
+          "t": "Kettle's Yard, 70주년은 점과 움직임으로",
+          "p": "케임브리지대학의 미술관 Kettle's Yard는 2027년 개관 70주년을 새 로고 대신 기념 서브 브랜드로 맞아요. 스튜디오 DNCO는 집 안 곳곳의 둥근 물건에서 원을 가져와 점으로 숫자 70을 만들었어요. 이 70은 화면 끝에서 잘려도 되고 종이에 눌러 찍거나 구멍을 뚫어 쓸 수도 있어요. 새로 더한 건 주로 움직임이에요. 천천히 드러나고 살짝 도는 모션으로 미술관의 차분한 분위기를 지켰어요. 본 브랜드는 두고 한 해짜리 층을 얹는 방식이라 Visa의 접근과 닮았어요.",
+          "s": [
+            6
+          ]
+        },
+        {
+          "h": "왜 다들 다듬기만 할까"
+        },
+        {
+          "p": "올해는 판을 엎는 리브랜딩이 유난히 적었어요. Instagram은 글자 로고를, KFC는 할아버지 캐릭터를, Coca-Cola는 서체를 손보는 데 그쳤어요. 새 로고가 나오면 인터넷이 하루 만에 심사위원이 되고 옛 로고 찬양과 조롱 밈이 따라오는 패턴이 굳어지면서 기업이 큰 변화를 꺼리는 거예요. Oreo의 유출 로고가 겪는 반응이 딱 그 모습이에요. 그래서 이미 가진 자산에서 가치를 더 짜내는 쪽을 고르는 경우가 많아요.",
+          "s": [
+            7,
+            1
+          ]
+        },
+        {
+          "p": "앱 디자이너에게도 바로 쓸 만한 방법이에요. 작은 화면에서 뭉개지는 그림자나 그라데이션부터 걷어내 볼 만해요. 글자 로고에서 한 부분을 떼어 앱 아이콘용 심볼로 만들어 볼 만해요. 전체 교체가 부담되면 이스타항공처럼 화면을 원래 고치는 시점에 맞춰 차례로 바꾸는 편이 현실적이에요. 다만 다듬기만 거듭하면 비슷비슷해질 위험이 있어요. Visa를 두고 나온 '충분히 눈에 띄나'라는 물음처럼 지킬 요소 하나는 분명히 남겨 둬야 해요.",
+          "s": [
+            0,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "q": "로고를 버리는 대신 덜어내고 더하는 게 요즘 브랜드가 바뀌는 방식이에요."
+        }
+      ],
+      "takeaway": [
+        "리브랜딩 전에 지금 로고에서 버릴 효과부터 골라 보세요.",
+        "글자 로고의 한 조각을 떼면 앱 아이콘용 심볼이 생겨요.",
+        "새 로고 대신 모션이나 기념 서브 브랜드로 변화를 줄 수 있어요.",
+        "바꾸는 만큼 끝까지 지킬 색이나 형태 하나를 정해 두세요."
+      ],
+      "sources": [
+        {
+          "label": "The Dieline · New Oreo logo unveiled ahead of 360 relaunch in 2027",
+          "url": "https://thedieline.com/new-oreo-logo-unveiled-ahead-of-360-relaunch-in-2027/"
+        },
+        {
+          "label": "Creative Bloq · Everyone's hating on the new OREO logo",
+          "url": "https://www.creativebloq.com/news/everyones-hating-on-the-new-oreo-logo-but-i-kind-of-love-it"
+        },
+        {
+          "label": "디자인 나침반 · 이스타항공, 소문자 eastar 옆에 하늘색 별을 단 새 로고",
+          "url": "https://designcompass.org/2026/12/16/eastarjet-rebrand-blue-star/"
+        },
+        {
+          "label": "뉴스투데이 · 이스타항공, 20년 만 CI·유니폼 교체",
+          "url": "https://news2day.co.kr/article/20261215500201"
+        },
+        {
+          "label": "It's Nice That · Base Design refreshes Visa's global identity",
+          "url": "https://www.itsnicethat.com/articles/base-design-visa-brand-refresh-graphic-design-project-241126"
+        },
+        {
+          "label": "Creative Bloq · Visa's latest refresh is a masterclass of modernisation",
+          "url": "https://www.creativebloq.com/features/visas-latest-refresh-is-a-masterclass-of-modernisation-but-is-it-distinctive-enough"
+        },
+        {
+          "label": "Creative Boom · DNCO delivers a welcoming identity for Kettle's Yard at 70",
+          "url": "https://www.creativeboom.com/news/come-in-and-sit-down-dnco-delivers-a-welcoming-identity-for-kettles-yard-at-70/"
+        },
+        {
+          "label": "Creative Bloq · Why was 2026 such a quiet year for rebrands?",
+          "url": "https://www.creativebloq.com/news/why-was-2026-such-a-disappointing-year-for-rebrands"
+        }
+      ]
+    },
+    {
+      "id": "m-1218-ui-ooh",
+      "cat": "marketing",
+      "title": "폰 화면이|그대로|광고가 돼요",
+      "lead": "말풍선이 인형이 되고 단톡방 화면이 전광판에 걸려요. 연말 광고들이 휴대폰 화면의 문법을 그대로 빌려 오고 있어요. 꾸민 장면보다 매일 들여다보는 화면이 더 빨리 읽히기 때문이에요.",
+      "minutes": 5,
+      "image": "https://campaignbrief.com/wp-content/uploads/2026/12/AndroidOOH.jpg",
+      "imageAlt": "주황 배경에 파란 말풍선과 초록 말풍선이 겹쳐 있고 가운데에 Telstra 로고가 놓인 옥외광고",
+      "imageCredit": "Campaign Brief · Telstra · Android",
+      "body": [
+        {
+          "t": "Telstra는 말풍선 두 개를 친구로 만들었어요",
+          "p": "호주 통신사 Telstra가 Android와 함께 RCS 메시지를 알리는 캠페인을 12월 17일 공개했어요. RCS는 아이폰과 안드로이드 사이 문자에서도 고화질 사진, 입력 중 표시, 읽음 확인을 쓰게 해 주는 기술이에요. 광고는 이 기능을 늘어놓지 않고 초록 말풍선과 파란 말풍선을 라텍스 인형으로 만들어요. 두 말풍선은 바에서 땅콩을 나눠 먹고 물놀이를 하고 같이 춤을 춰요. 실제로 만든 인형이라 움직일 때마다 삐걱이고 출렁여요. 옥외광고에서는 두 말풍선이 겹친 자리에 Telstra 로고를 얹었어요. 기능 목록 대신 누구나 아는 UI 조각 하나로 메시지를 끝낸 셈이에요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "q": "이 캠페인의 매력은 우정의 조용한 순간들을 담아낸 데 있어요.",
+          "by": "Gary Marjoram · +61 크리에이티브 디렉터"
+        },
+        {
+          "img": "https://bmoutdoor.com/images/blog/snapchat-real-christmas-regent-street-ooh.webp",
+          "alt": "리젠트 스트리트 인파 사진 옆에 'thoughts n prayers' 메시지와 노란 바탕의 12월 24일 타임스탬프를 붙인 Snapchat 옥외광고",
+          "credit": "BM Outdoor · Snapchat"
+        },
+        {
+          "t": "Snapchat은 단톡방 화면을 전광판에 걸었어요",
+          "p": "Snapchat은 12월 14일부터 영국 기차역, 지하철, 도로변 광고판에 '진짜 크리스마스' 캠페인을 걸었어요. 잘 찍은 연말 사진 대신 단톡방에 올라올 법한 장면을 앱 화면 그대로 옮겨요. 노란 패널에 날짜와 시각을 큼직하게 박고 그 옆에 아빠의 음모론이 막 시작됐다는 채팅을 띄우는 식이에요. 21분짜리 음성 메시지, 비트모지 단체 장면, Snap Map까지 앱의 부품이 모두 광고 재료가 돼요. 21일부터는 피카딜리 서커스 전광판에서 날마다 다른 날짜의 화면으로 바뀌어요. 출발점은 영국인 10명 중 7명이 자기 크리스마스는 영화 속 모습과 전혀 다르다고 답한 조사예요. Telstra가 UI 하나를 캐릭터로 키웠다면 Snapchat은 화면 전체를 거리에 펼친 셈이에요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "img": "https://campaignbrief.com/wp-content/uploads/2026/12/BT_Marathon_OOH_Insitu_PR_08.jpg",
+          "alt": "저녁 항구 옆 대형 광고판에 현관 보안 카메라 화면 세 칸과 마라톤 전의 마라톤을 후원한다는 문구가 걸린 모습",
+          "credit": "Campaign Brief · Barfoot & Thompson"
+        },
+        {
+          "t": "Barfoot & Thompson은 현관 홈캠으로 마라톤을 찍었어요",
+          "p": "뉴질랜드 부동산 회사 Barfoot & Thompson은 오클랜드 마라톤 후원 광고를 대회 장면 없이 만들었어요. 대신 참가자들 집 현관 보안 카메라에 찍힌 새벽 훈련 영상을 모았어요. 마지못해 문을 나서는 모습이나 녹초가 되어 돌아오는 모습이 흐릿한 화질 그대로 담겨요. 옥외광고에도 홈캠 화면 세 칸을 나란히 붙이고 '마라톤 전의 마라톤을 후원해요'라고 적었어요. 앞의 두 사례가 앱 화면을 빌렸다면 이 광고는 휴대폰으로 확인하는 홈캠 화면의 질감을 빌려 진짜라는 느낌을 만들어요.",
+          "s": [
+            3
+          ]
+        },
+        {
+          "q": "아무도 연기하지 않는 카메라에 담긴 순간에는 꾸밈없는 솔직함이 있어요.",
+          "by": "Tom Paine · Pitchblack Partners ECD"
+        },
+        {
+          "img": "https://image.adsoftheworld.com/p9xeky5tivoxayvfdb6knorkr0c1",
+          "alt": "지하철 통로의 커다란 노란 광고판 한가운데 스마트폰 크기의 작은 광고가 붙어 있고 행인이 지나가는 모습",
+          "credit": "Ads of the World · Texnomart"
+        },
+        {
+          "t": "Texnomart는 거대한 광고판에 폰 크기 광고를 붙였어요",
+          "p": "같은 재료를 반대로 쓴 사례도 있어요. 우즈베키스탄 가전 매장 Texnomart는 지난 7월 월드컵을 앞두고 대형 광고판 한가운데 실제 스마트폰 크기의 광고를 붙였어요. 경기를 휴대폰으로 보겠다는 사람이 77%라는 점을 겨냥했어요. 멀리서는 읽히지 않으니 사람들이 다가가 들여다봐야 했고 그 불편함이 곧 큰 TV가 필요하다는 메시지가 됐어요. 노출은 193만 회였고 TV 판매는 40% 늘었어요. 휴대폰 화면을 빌리되 그 작음을 약점으로 드러낸 점이 앞의 사례들과 달라요.",
+          "s": [
+            4
+          ]
+        },
+        {
+          "h": "그래서 뭐가 달라지나"
+        },
+        {
+          "p": "네 광고 모두 사람들이 매일 들여다보는 화면의 문법을 빌려요. 말풍선 색, 타임스탬프, 홈캠의 흐린 화질처럼 따로 설명하지 않아도 읽히는 기호예요. 연말처럼 광고가 몰리는 시기에는 반짝이는 연출보다 익숙한 UI가 더 빨리 눈에 걸릴 가능성이 커요. Snapchat 조사에서 영국인 5명 중 3명이 자기 크리스마스를 '정리된 혼돈'이라고 답한 것도 같은 흐름이에요. 사람들은 꾸민 장면보다 자기 폰 속 장면을 더 믿는 것 같아요.",
+          "s": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "p": "디자이너가 바로 써 볼 만한 방법도 분명해요. 앱 프로모션 배너를 만들 때 제품 사진 대신 실제 알림, 채팅, 영수증 화면을 크게 키워 넣어 볼 만해요. 날짜와 시각을 큰 타이포로 올리면 Snapchat처럼 지금 일어나는 일이라는 느낌이 바로 생겨요. Telstra처럼 UI 조각 하나를 캐릭터나 오브젝트로 만들면 기능 설명 없이도 브랜드를 기억하게 할 수 있어요.",
+          "s": [
+            0,
+            2
+          ]
+        },
+        {
+          "p": "한계도 있어요. 이 방식은 그 화면을 매일 쓰는 사람에게만 통해요. 호주에서 RCS는 아직 Telstra 이용자만 쓸 수 있고 Optus와 Vodafone은 일정조차 없어서 다른 통신사 고객에게는 말풍선 친구 이야기가 멀게 느껴질 수 있어요.",
+          "s": [
+            1
+          ]
+        }
+      ],
+      "takeaway": [
+        "기능을 설명하는 대신 누구나 아는 UI 조각 하나를 주인공으로 세워 봐요",
+        "큰 타임스탬프 하나가 광고를 지금 이 순간의 장면으로 바꿔요",
+        "꾸민 장면보다 홈캠이나 채팅 같은 날것의 화면이 더 믿음을 줘요"
+      ],
+      "sources": [
+        {
+          "label": "Campaign Brief · Telstra and Android turn green and blue message bubbles into giant latex mates",
+          "url": "https://campaignbrief.com/telstra-and-android-turn-green-and-blue-message-bubbles-into-giant-latex-mates-in-new-campaign-via-61-and-bear-meets-eagle-on-fire/"
+        },
+        {
+          "label": "iTWire · Telstra ends Australia's long RCS wait",
+          "url": "https://itwire.com/it-industry-news/telecoms-and-nbn/telstra-ends-australias-long-rcs-wait-android-from-16-november-iphone-after-decembers-ios-update"
+        },
+        {
+          "label": "BM Outdoor · Snapchat brings the Real Christmas to Piccadilly Lights",
+          "url": "https://bmoutdoor.com/info/snapchat-real-christmas-uk-ooh-campaign"
+        },
+        {
+          "label": "Campaign Brief · Barfoot & Thompson uses runners' security cameras to film the marathon nobody sees",
+          "url": "https://campaignbrief.com/barfoot-thompson-uses-runners-security-cameras-to-film-the-marathon-nobody-sees-in-new-campaign-via-pitchblack-partners/"
+        },
+        {
+          "label": "Ads of the World · Texnomart · watch me if you can",
+          "url": "https://www.adsoftheworld.com/campaigns/watch-me-if-you-can"
+        }
+      ]
+    },
+    {
+      "id": "t-1218-isaactoast",
+      "cat": "trend",
+      "title": "알바 영상 하나에|토스트집이|마비됐어요",
+      "lead": "이삭토스트 4년 차 알바생이 찍은 1인칭 영상 두 편이 3,500만 뷰를 넘겼어요. 보고 나면 배가 고파지는지 매장마다 주문이 폭주했고 본사는 창업 31년 만에 하루 최고 매출을 찍었어요.",
+      "minutes": 5,
+      "image": "https://image.fnnews.com/resource/media/image/2026/12/16/202612160815305115_l.png",
+      "imageAlt": "알바생 시점에서 철판 위에 달걀과 햄을 올려 토스트를 굽는 장면",
+      "imageCredit": "파이낸셜뉴스 (유튜브 '이순채' 캡처)",
+      "body": [
+        {
+          "t": "15분 동안 말없이 토스트만 구웠어요",
+          "p": "시작은 11월 25일 유튜브 채널 '이순채'에 올라온 '이삭토스트 1인칭 알바생 시점' 영상이에요. 4년 차 알바생이 머리에 카메라를 달고 달걀을 붓고 빵을 굽고 소스를 바르는 장면을 설명도 편집도 거의 없이 보여 줘요. 장갑 낀 손과 안 낀 손이 할 일을 딱 나눠 움직이는 게 보는 맛이에요. 12월 7일 올린 두 번째 영상까지 두 편의 조회수는 16일 기준 3,500만 회를 넘었어요. 댓글에는 '토스트 가게 VR 게임을 하는 것 같다'는 감탄이 줄을 이었어요.",
+          "s": [
+            1,
+            6
+          ]
+        },
+        {
+          "q": "무언가 쉬워 보인다면 하는 사람이 고수인 거예요.",
+          "by": "유튜브 댓글 · 영상 시청자"
+        },
+        {
+          "img": "https://img1.newsis.com/2026/12/10/NISI20261210_0002316599_web.jpg?rnd=20261210210339",
+          "alt": "주문이 몰려 영수증이 길게 늘어진 이삭토스트 매장 계산대",
+          "credit": "뉴시스 (스레드 캡처)"
+        },
+        {
+          "t": "열자마자 30건, 20분 만에 마감",
+          "p": "영상을 본 사람들은 바로 주문 버튼을 눌렀어요. 9일 인스티즈에는 창원 매장들이 배달 앱에서 '열어도 2~3분 만에 다시 닫는다'는 글이 올라왔고 부산에서도 근처 매장이 전부 막혀 있었다는 후기가 붙었어요. 이삭에서 일한다는 이용자는 문을 열자마자 주문이 30건 가까이 들어와 20분 안에 닫는다고 했어요. 재료가 모자라 '4명이 주문하면 2명만 받을 수 있다'고 안내한 매장도 있었어요. 한산할 때도 1분에 7~8건씩 들어왔다는 매장에선 영수증이 줄줄이 늘어진 사진까지 퍼졌어요. 단골들은 '축하할 일이지만 제발 먹게 해 달라'며 웃픈 하소연을 남겼어요.",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "img": "https://img1.newsis.com/2026/12/15/NISI20261215_0002319789_web.jpg?rnd=20261215095721",
+          "alt": "배달 주문 봉투가 카운터에 줄지어 놓인 학교 앞 이삭토스트 매장",
+          "credit": "뉴시스 (루리웹 캡처)"
+        },
+        {
+          "t": "70대 할머니 점주는 '올드순채'가 됐어요",
+          "p": "13일 루리웹에는 '동네 이삭 토스트 근황'이라는 글이 올라왔어요. 칠순을 넘긴 할머니가 소일거리 삼아 운영하던 학교 앞 매장인데 가게 밖에선 배달 기사 3명이 기다리고 안에서도 손님 2명이 차례를 기다렸대요. 할아버지까지 일손을 보탰고 할머니는 지친 얼굴로도 '오래 기다리셨죠?'라며 웃었대요. 단골은 이순채에 빗대 할머니에게 '올드순채'라는 별명을 붙였어요. 앞 사례가 '못 먹어서 아쉽다'였다면 여기서부턴 '사장님 괜찮으실까'라는 걱정이 섞이기 시작했어요.",
+          "s": [
+            5,
+            9
+          ]
+        },
+        {
+          "img": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/11/img_20261211165400_bce2d00f.jpg",
+          "alt": "이삭토스트 주방 바닥에 쪼그려 앉은 빨간 유니폼 차림의 점주 CCTV 화면",
+          "credit": "위키트리 (스레드 캡처)"
+        },
+        {
+          "t": "사장님이 주저앉자 본사가 홍삼을 보냈어요",
+          "p": "11일엔 빨간 유니폼을 입은 사람이 주방 바닥에 쪼그려 앉은 CCTV 사진이 스레드에서 더쿠로 퍼졌어요. 처음엔 '알바들 몸살 났다'는 글이 붙었는데 알고 보니 몸살 난 알바생 대신 주방을 지키던 점주였어요. 누리꾼들은 '사장님 혼자 계시는 게 너무 짠하다'며 응원을 보냈어요. 본사는 9일 전국 가맹점 800여 곳에 7,000만 원어치 홍삼 세트를 돌렸고 15일엔 913개 매장 알바생 약 2,340명에게 올리브영 상품권 4,680만 원어치를 주기로 했어요. 영상 주인공에게는 이미 4일 현금 500만 원 포상금을 건넸어요.",
+          "s": [
+            4,
+            6
+          ]
+        },
+        {
+          "h": "왜 하필 지금일까"
+        },
+        {
+          "p": "토스트는 사실 요즘 조용히 줄고 있던 메뉴예요. 이삭토스트·에그드랍·석봉토스트 세 곳의 가맹점은 2023년 1,117곳에서 지난해 1,002곳으로 2년 새 10% 넘게 줄었어요. 빵값이 1년 새 6.1% 올라 동네 토스트 가게도 2년 만에 값을 500원 올릴 만큼 버거워졌거든요. 그런 메뉴가 영상 하나로 다시 불붙었어요. 이삭토스트의 12월 첫 주 하루 평균 매출은 지난달보다 27% 늘었고 12일엔 1995년 창업 이후 하루 매출 최고 기록을 세웠어요. 익숙하고 싼 한 끼는 사라진 게 아니라 다시 떠올릴 계기를 기다리고 있었을 가능성이 커요.",
+          "s": [
+            0,
+            7
+          ]
+        },
+        {
+          "p": "더 큰 이유는 사람들이 영상에서 본 게 토스트가 아니라 일하는 사람이었다는 점이에요. 일하는 사람 눈높이로 찍은 '1인칭 노동 브이로그'가 요즘 통째로 뜨고 있어요. 카페 알바의 음료 제조 영상은 49만 회를 찍었고 덮밥집 사장의 조리 영상도 34만 회가 나왔어요. 반복 작업을 지켜보면 오히려 마음이 놓인다는 분석도 있어요. 방송인 김어준 씨가 '저것보다 못하는 알바가 있나'라고 하자 알바를 해 봤기 때문에 저 노동의 가치를 안다는 반박이 SNS에 쏟아진 것도 같은 맥락이에요.",
+          "s": [
+            8
+          ]
+        },
+        {
+          "q": "'나만 힘든 게 아니구나' 하는 위로를 받는 심리적 동일시 효과가 커요.",
+          "by": "임명호 · 단국대 심리학과 교수"
+        },
+        {
+          "p": "그래서 이번 줄은 맛집 줄과 조금 달라요. 댓글에는 '연예인 광고 다 필요 없다'며 영상을 보고 다음 날 바로 사 먹었다는 인증이 이어졌어요. 토스트 한 개를 사는 일이 성실하게 버티는 사람에게 보내는 작은 응원처럼 느껴진 셈이에요. 다만 그 응원이 고스란히 70대 점주와 몸살 난 알바생의 몫으로 돌아간다는 점은 이번 열풍이 남긴 숙제예요.",
+          "s": [
+            1,
+            4,
+            9
+          ]
+        }
+      ],
+      "takeaway": [
+        "화려한 광고보다 묵묵히 일하는 손 하나가 더 긴 줄을 만들어요.",
+        "익숙하고 싼 한 끼는 사라지지 않고 다시 불붙을 계기를 기다려요.",
+        "사람들은 지금 '나도 저렇게 버티고 있어'라고 말해 주는 장면에 마음과 지갑을 함께 열어요."
+      ],
+      "sources": [
+        {
+          "label": "세계일보 · 1750만뷰 알바 영상에 다시 뜬 '토스트'…고물가 속 마냥 웃지 못하는 사장님들",
+          "url": "https://www.segye.com/newsView/20261208513282"
+        },
+        {
+          "label": "머니투데이 · \"아이돌 광고보다 효과 좋네\"…500만뷰 터진 이삭토스트 4년차 알바생",
+          "url": "https://www.mt.co.kr/society/2026/12/01/2026120114102311246"
+        },
+        {
+          "label": "아주경제 · \"오픈 2~3분 만에 마감\"…이순채 영상에 이삭토스트 매장 '들썩'",
+          "url": "https://www.ajunews.com/view/20261209135255735"
+        },
+        {
+          "label": "뉴시스 · '이순채' 효과로 이삭토스트 주문 폭주…본사는 점주들에 '홍삼' 쐈다",
+          "url": "https://www.newsis.com/view/NISX20261210_0003904497"
+        },
+        {
+          "label": "위키트리 · '토스트 만들다 주저앉은 이삭토스트 직원' 사진 급속 확산",
+          "url": "https://www.wikitree.co.kr/articles/1182520"
+        },
+        {
+          "label": "뉴시스 · 소일거리로 이삭토스트 굽던 70대 할머니…'올드순채' 된 근황",
+          "url": "https://www.newsis.com/view/NISX20261215_0003908918"
+        },
+        {
+          "label": "파이낸셜뉴스 · \"순채씨 고마워\"...전국 알바생에 '올영' 상품권 4680만원 쏜 이삭토스트",
+          "url": "https://fnnews.com/news/202612160806188089"
+        },
+        {
+          "label": "위키트리 · '이순채 효과' 이 정도라니... 이삭토스트가 직접 밝힌 매출 상황",
+          "url": "https://www.wikitree.co.kr/articles/1184025"
+        },
+        {
+          "label": "서울신문 · 토스트집·PC방 알바, 땀흘린 노동에 '좋아요'",
+          "url": "https://www.seoul.co.kr/news/society/2026/12/16/20261216010003"
+        },
+        {
+          "label": "스페셜타임스 · 이삭토스트 '알바 영상' 역주행…70대 점주들 '행복한 비명' 속 건강 우려도",
+          "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=498333"
+        }
+      ]
+    },
+    {
+      "id": "ai-1218-voice",
+      "cat": "ai",
+      "title": "말하는 동안|AI가|일해요",
+      "lead": "음성 AI가 차례를 기다리지 않기 시작했어요. 말로 일을 맡긴 뒤에도 계속 이야기할 수 있고 AI는 내 말을 들으면서 맞장구를 쳐요. 대화창을 벗어나 모든 앱의 입력칸으로도 나왔어요.",
+      "minutes": 6,
+      "image": "https://techcrunch.com/wp-content/uploads/2026/12/Claude_Voice_Work.jpeg",
+      "imageAlt": "음성 입력창 위로 Claude가 만든 슬라이드들이 펼쳐진 모습",
+      "imageCredit": "TechCrunch (Anthropic)",
+      "body": [
+        {
+          "t": "Claude에게 말로 일을 맡기고 계속 이야기해요",
+          "p": "Anthropic이 17일 Claude 음성 모드에서 일을 시킬 수 있게 했어요. 지금까지 음성 모드는 주로 대화용이었어요. 이제는 말로 프레젠테이션 만들기나 문서 초안 쓰기를 맡기면 Claude가 작업을 시작하고 사용자는 그동안에도 계속 말을 걸 수 있어요. 스프레드시트 수정도 같은 방식으로 돼요. 음성 대화 언어는 15개에서 50개로 늘었고 한국어도 베타로 들어갔어요. 음성이 묻고 답하는 창구에서 일을 맡기는 창구로 바뀐 셈이에요.",
+          "s": [
+            3,
+            5
+          ]
+        },
+        {
+          "q": "말을 다 끝낼 때까지 기다리던 음성 AI가 이제 듣고 말하고 일하는 걸 한꺼번에 해요."
+        },
+        {
+          "t": "Gemini가 듣는 중에 맞장구를 쳐요",
+          "p": "구글이 16일 Gemini Live Duplex 1을 공개했어요. 듣기와 말하기를 동시에 하는 구글의 첫 모델이에요. 보통 음성 AI는 사용자가 말을 마칠 때까지 기다렸다가 답해요. Duplex 1은 사용자가 말하는 도중에 '음' 같은 짧은 맞장구를 치고 필요하면 끼어들어 실수를 알려 줘요. 반대로 사용자가 '응'이라고 해도 하던 설명을 멈추지 않아요. 카메라나 화면을 공유하면 말하는 동안에도 계속 지켜봐요. Claude가 일하는 동안 말할 수 있게 했다면 구글은 말하는 동안 듣는 쪽을 열었어요. Hacker News에서는 357점을 받으며 반응이 갈렸어요. 챗봇이 말을 끊는 게 반갑지 않다는 의견과 진짜 대화처럼 느껴질 수 있다는 기대가 함께 나왔어요.",
+          "s": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "img": "https://cdn.aitimes.com/news/photo/202612/218582_223257_11.gif",
+          "alt": "단축키를 누르면 뜨는 Quick Write 입력창",
+          "credit": "AI타임스 (Anthropic)"
+        },
+        {
+          "t": "Quick Write로 커서 자리에 말로 써요",
+          "p": "Claude 데스크톱 앱에는 Quick Write가 베타로 들어왔어요. 커서를 둔 자리에서 단축키를 누른 채 말하면 Claude가 그 자리에 글을 넣어요. Word와 Slack은 물론 Gmail이나 Google Docs 같은 웹 앱에서도 확장 프로그램 없이 돼요. 말하다 고쳐 말해도 고친 내용대로 문장을 다듬고 군더더기 말은 지워요. 다른 단축키로 '목요일 괜찮은데 2시로 옮길 수 있는지 물어봐 줘'처럼 하고 싶은 말만 하면 답장 전체를 써 줘요. 키를 누르고 있는 동안만 듣고 선택하지 않은 화면 글을 읽어야 할 때는 먼저 허락을 구해요. 앞의 두 사례가 대화창 안의 이야기라면 Quick Write는 음성을 모든 앱의 입력칸으로 꺼내 왔어요.",
+          "s": [
+            4,
+            5
+          ]
+        },
+        {
+          "img": "https://cdn.aitimes.com/news/photo/202612/218555_223219_4727.png",
+          "alt": "Claude Code 음성 대화 화면과 통화 종료 버튼",
+          "credit": "AI타임스 (Anthropic)"
+        },
+        {
+          "t": "Claude Code에는 통화하듯 코드를 맡겨요",
+          "p": "개발 도구도 말로 바뀌고 있어요. Anthropic은 16일(현지시간) 코딩 에이전트 Claude Code에 실시간 음성 대화를 넣었어요. 웹이나 데스크톱 앱의 세션 화면에서 'Talk to Claude'를 고르면 만들고 싶은 걸 말로 설명하고 Claude도 소리 내어 답해요. 화면에는 통화 종료 버튼 옆으로 대화 기록이 쌓여서 전화하듯 일하는 모습이에요. 함께 나온 브로드캐스트 모드는 화면을 공유할 때 이메일 주소나 API 키 같은 민감한 정보를 가려 줘요. 말로 일하면 화면을 남에게 보여 주는 순간도 늘어난다는 걸 같이 챙긴 셈이에요.",
+          "s": [
+            6
+          ]
+        },
+        {
+          "h": "AI 기능을 디자인한다면"
+        },
+        {
+          "p": "음성이 한꺼번에 움직이는 건 듣기와 일하기를 따로 돌릴 수 있게 됐기 때문일 가능성이 커요. Claude는 대화를 이어 가면서 작업을 돌리고 Gemini Live 1은 여러 단계의 도구를 쓰는 동안 진행 상황을 자연스럽게 말해 줘요. 값도 내려가고 있어요. 구글은 긴 음성 세션에서 캐시된 입력 토큰을 95% 깎아 주고 Meta는 Muse에 쓰던 실시간 음성 모델을 200개 넘는 목소리와 함께 API로 열었어요.",
+          "s": [
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "q": "정말 자연스러운 전이중 대화가 된다면 엄청난 돌파구가 될 거예요.",
+          "by": "Hacker News 댓글"
+        },
+        {
+          "p": "디자이너가 챙길 건 세 가지예요. 첫째로 음성 화면에 '듣는 중'과 '일하는 중'을 따로 보여 주세요. Claude Code처럼 통화 종료 버튼 옆에 대화 기록을 남기면 사용자가 상태를 놓치지 않아요. 둘째로 듣는 시간은 사용자 손에 맡기세요. Quick Write는 키를 누르는 동안만 듣고 화면을 읽기 전에 허락을 구해요. 셋째로 맞장구와 끼어들기는 기본값을 낮게 두고 사용자가 고르게 하는 편이 안전해 보여요. Hacker News에는 AI가 사람처럼 '음'이나 '아' 하는 게 싫다는 반응도 많았어요.",
+          "s": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "p": "한계도 있어요. Duplex 1은 아직 영어 위주이고 맞장구 설정도 정확한 규칙이 아니라 느슨하게 유도하는 수준이에요. 대화 중간에는 설정을 바꿀 수도 없어요. 한국어 서비스라면 받아쓰기나 음성으로 일 맡기기처럼 순서가 분명한 기능부터 붙여 보는 게 현실적이에요.",
+          "s": [
+            1,
+            5
+          ]
+        }
+      ],
+      "takeaway": [
+        "음성 UI는 이제 누구 차례인지보다 지금 무엇이 동시에 돌아가는지를 보여 줘야 해요.",
+        "듣는 시간은 키를 누르는 동안처럼 사용자가 손으로 정하게 하세요.",
+        "맞장구와 끼어들기는 기본값을 낮추고 사용자가 고르게 하세요."
+      ],
+      "sources": [
+        {
+          "label": "Google · Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        },
+        {
+          "label": "Google AI Studio · Full-duplex audio and video with Gemini Live Duplex 1",
+          "url": "https://aistudio.google.com/docs/live-api/duplex"
+        },
+        {
+          "label": "Hacker News · Gemini Live 1 and Gemini Live Duplex 1",
+          "url": "https://news.ycombinator.com/item?id=50925298"
+        },
+        {
+          "label": "TechCrunch · Claude will now let you trigger tasks and write emails by voice",
+          "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/"
+        },
+        {
+          "label": "The Decoder · Claude's new Quick Write feature lets you dictate into almost any desktop app",
+          "url": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/"
+        },
+        {
+          "label": "AI타임스 · 클로드, PC 전반서 음성으로 글 작성·편집",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218582"
+        },
+        {
+          "label": "AI타임스 · 앤트로픽, 클로드 코드에 실시간 음성 대화 도입",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218555"
+        },
+        {
+          "label": "TechCrunch · Meta's Muse wants to be the voice of your app",
+          "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/"
+        }
+      ]
+    },
+    {
+      "id": "p-1218-human-check",
+      "cat": "product",
+      "title": "사람이 볼 자리를|따로 설계해요",
+      "lead": "AI가 빨라질수록 사람이 전부 확인하긴 어려워져요. 그래서 승인 버튼을 늘리는 대신 사람만 판단할 수 있는 순간을 골라 화면에 넣는 사례가 늘고 있어요. 네 가지 사례로 그 방법을 살펴봐요.",
+      "minutes": 5,
+      "image": "https://cdn-images-1.medium.com/max/1024/1*3BCe8F1wSbk7bYwLpMAm8Q.png",
+      "imageAlt": "AI 로봇이 파일 274개 삭제 승인 버튼을 가리키고 사용자가 망설이는 일러스트",
+      "imageCredit": "UX Collective · Arin Bhowmick",
+      "body": [
+        {
+          "t": "승인 요청의 97%는 읽히지 않고 눌려요",
+          "p": "SAP 최고디자인책임자 Arin Bhowmick은 에이전트의 권한 요청을 처음엔 한 단어씩 읽다가 일주일 만에 읽기도 전에 승인을 누르게 됐다고 털어놔요. 실제로 Claude Code 사용자는 권한 요청의 97%를 승인해요. 명령 하나하나를 묻는 요청은 3%만 거절되지만 작업 계획 전체를 보여 주고 묻는 요청은 39%가 거절돼요. 같은 사람이라도 무엇을 보여 주느냐에 따라 판단이 되살아난다는 뜻이에요. 승인 버튼이 있다고 사람이 감독하고 있는 건 아니에요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "q": "처음 AI 에이전트가 명령 실행 허락을 구했을 땐 한 단어도 빼놓지 않고 읽었어요. 일주일 뒤엔 (거의) 매번 다 읽기도 전에 승인을 누르고 있었어요.",
+          "by": "Arin Bhowmick · SAP 최고디자인책임자"
+        },
+        {
+          "img": "https://cdn-images-1.medium.com/max/1024/1*O2-3pLjfbbxHhwwWpZmzCw.png",
+          "alt": "녹음 파일을 목소리 A~D로 나누고 사람이 직접 들은 뒤 이름을 붙이는 4단계 흐름도",
+          "credit": "UX Collective · Maurizio Santamicone"
+        },
+        {
+          "t": "목소리를 직접 들은 사람만 이름을 붙여요",
+          "p": "10월 말 Yale에서 열린 심포지엄 기록 서비스 Signal Archive는 녹음에서 목소리를 A·B·C로 나누는 일까지만 모델에 맡겨요. 그 목소리가 누구인지는 사람이 정하는데 최근 30분 안에 그 목소리 클립을 직접 재생한 검토자에게만 이름 고르기 메뉴가 열려요. 모르면 '알 수 없음'이나 '청중'으로 두면 돼요. 검토를 거치지 않은 자료는 필터로 숨기는 게 아니라 검색 대상에서 아예 빠져요. 앞 사례처럼 마지막에 한 번 승인받는 게 아니라 사람만 알 수 있는 단계 하나에 확인을 박아 둔 거예요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "img": "https://media.nngroup.com/media/editor/2026/11/20/bar-chart.png",
+          "alt": "원본 사용자 의견 69.5%와 정리된 리서치 77.9%를 비교한 NN/g 막대그래프",
+          "credit": "Nielsen Norman Group"
+        },
+        {
+          "t": "사람이 정리한 리서치를 주면 AI 시안이 나아져요",
+          "p": "NN/g는 결항 항공편 재예약 화면과 온라인 쇼핑 결제 흐름을 AI에게 만들게 했어요. 디자인 시스템과 프롬프트는 그대로 두고 사용자 의견 약 100개를 날것으로 줄 때와 리서처가 발견점과 제안으로 정리해 줄 때를 비교했어요. 조건마다 시안 8개씩 만들어 채점하니 기준 충족률이 69.5%에서 77.9%로 올랐어요. 날것을 받은 재예약 시안은 마일리지가 어떻게 되는지 하나도 다루지 않았지만 정리본을 받은 시안은 모두 다뤘어요. 이번엔 사람의 판단이 결과물 끝이 아니라 입력 단계에 들어가요.",
+          "s": [
+            3
+          ]
+        },
+        {
+          "t": "자동 검사로는 접근성 문제의 40%까지만 잡혀요",
+          "p": "AI로 화면을 빠르게 찍어 내는 바이브 코딩은 접근성 빚을 쌓아요. 홈페이지 95.9%에서 이미 WCAG 오류가 자동으로 발견되고 자동 검사기는 문제의 최대 40%만 잡아요. 13%만 잡는 도구도 있어요. Deque가 AI로 만든 가상 쇼핑몰에는 제목 구조가 없었고 header나 main 같은 구역 표시도 빠져 있었어요. 그래서 프롬프트 규칙과 자동 스캔 뒤에 보조기기로 직접 써 보는 사람 검토를 따로 한 단계로 두자는 제안이 나와요. 자동화가 못 보는 자리를 정확히 사람에게 넘기는 방식이에요.",
+          "s": [
+            4
+          ]
+        },
+        {
+          "h": "그래서 뭐가 달라지나"
+        },
+        {
+          "p": "네 사례 모두 사람의 확인을 마지막 승인 한 번으로 끝내지 않아요. 사람만 알 수 있는 지점을 찾아 거기에만 확인을 끼워 넣어요. Bhowmick도 되돌릴 수 없는 일 · 돈이 드는 일 · 다른 사람에게 영향을 주는 일에서만 멈춰 묻고 나머지는 쉽게 되돌릴 수 있게 두자고 제안해요. 에이전트마다 사람을 부를 수 있는 횟수에 한도를 두자는 아이디어도 같은 흐름이에요.",
+          "s": [
+            0,
+            2
+          ]
+        },
+        {
+          "q": "확인은 버튼을 늘리는 일이 아니라 물어야 할 순간을 고르는 일이에요."
+        },
+        {
+          "p": "당장 바꿔 볼 만한 건 삭제 확인 모달이에요. '삭제할까요?' 대신 '이 중 9개는 이번 주 팀원이 수정한 파일이에요. 함께 지울까요?'처럼 판단 재료를 담아 물으면 습관적인 클릭을 멈추게 할 가능성이 커요. 단계마다 묻기보다 계획을 한 번에 보여 주고 묻는 편이 실제 거절률도 높았어요. AI로 만든 화면이라면 QA 목록에 키보드만으로 써 보기와 화면 확대 확인을 따로 넣어 두면 좋아요.",
+          "s": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "p": "다만 묻는 횟수를 줄이면 놓치는 위험도 생겨요. Claude Code 자동 모드는 분류기가 연속 3번 또는 한 세션에 20번 막으면 다시 하나씩 묻는 방식으로 돌아가요. NN/g 실험도 데이터가 작고 깨끗한 편이라 실제 현장에선 차이가 더 벌어질 수 있다고 덧붙였어요.",
+          "s": [
+            1,
+            3
+          ]
+        }
+      ],
+      "takeaway": [
+        "승인 창에는 '진행할까요?' 대신 판단에 필요한 숫자와 맥락을 넣어요",
+        "동작 하나하나보다 계획 전체를 보여 주고 한 번에 물어요",
+        "사람만 알 수 있는 단계를 찾아 그 자리에만 확인을 둬요"
+      ],
+      "sources": [
+        {
+          "label": "UX Collective · Human in the loop AI needs more than an Approve button",
+          "url": "https://uxdesign.cc/human-in-the-loop-ai-needs-more-than-an-approve-button-682a1b9e45d3"
+        },
+        {
+          "label": "Claude 블로그 · Claude Code 자동 모드 기본값 전환",
+          "url": "https://claude.com/blog/auto-mode-default-in-claude-code"
+        },
+        {
+          "label": "UX Collective · Keeping a conversation honest",
+          "url": "https://uxdesign.cc/keeping-a-conversation-honest-1b4a7708dd29"
+        },
+        {
+          "label": "NN/g · Can AI generate good designs from raw user data?",
+          "url": "https://www.nngroup.com/articles/raw-data-vs-synthesized-data/"
+        },
+        {
+          "label": "Smashing Magazine · The accessibility debt of vibe coding",
+          "url": "https://www.smashingmagazine.com/2026/12/accessibility-debt-vibe-coding/"
+        }
+      ]
+    }
+  ]
+}
