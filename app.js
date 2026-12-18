@@ -47,8 +47,8 @@
   /* ───────── 인터랙션 기준값 (추후 조정용) ───────── */
   const MAX_TRASH = 5; // 바닥에 쌓일 수 있는 구겨진 휴지 최대 개수
   const SLOP = 10; // 제스처 방향을 정하기 전까지 무시하는 움직임(px)
-  const tearDist = () => clamp(innerWidth * 0.12, 56, 90); // 칸을 옆으로 이만큼 당기면 뜯김 (가볍게)
-  const dragDist = () => clamp(innerWidth * 0.3, 96, 240); // 카드를 이만큼 끌면 버리기·보관
+  const tearDist = () => clamp(innerWidth * 0.2, 80, 130); // 칸을 이만큼 당기면 절취선이 끝까지 찢어짐
+  const dragDist = () => clamp(innerWidth * 0.15, 56, 110); // 카드를 이만큼 끌면 버리기·보관 (가볍게)
   const K_BALL_DRAG = 0.42; // 다 구겨졌을 때 손가락 아래 카드 크기
 
   const CAT = Object.fromEntries(window.CATEGORIES.map((c, i) => [c.key, { ...c, order: i }]));
@@ -162,10 +162,10 @@
     const take = !mini && a.takeaway?.length
       ? `<div class="takeaway"><b>Key takeaways</b><ul>${a.takeaway.map((t) => `<li>${t}</li>`).join("")}</ul></div>`
       : "";
-    const keepLabel = m === "new" ? "다 읽었어요 보관함에 넣기" : m === "trash" ? "보관함에 넣기" : "보관함에 다시 넣기";
+    const keepLabel = "보관함에 넣기";
     const hint = m === "reread"
-      ? "옆으로 밀면 보관한 다른 글을 볼 수 있어요"
-      : "카드를 왼쪽 아래로 끌면 구겨 버리고<br />오른쪽 아래로 끌면 보관함에 들어가요";
+      ? "왼쪽 아래로 끌면 구겨 버리고<br />옆으로 밀면 보관한 다른 글을 볼 수 있어요"
+      : "왼쪽 아래로 끌면 구겨 버리고<br />오른쪽 아래로 끌면 보관함에 들어가요";
     return `
       <div class="card-head">
         <div class="meta">
@@ -275,7 +275,11 @@
       <div class="page-card card" style="width:${cw}px;height:${ch}px;transform:scale(${k.toFixed(4)})">${cardMarkup(a, "new", !full)}</div></div>`;
   }
 
+  // 미뤄 둔 두루마리 다시 그리기 (뜯은 직후). 다른 이유로 먼저 다시 그리면 버림
+  let rollFix = null;
+  function flushRoll() { const f = rollFix; rollFix = null; f?.(); }
   function buildRoll() {
+    rollFix = null;
     G = geometry();
     const { S, L, rx, R } = G;
     pages = remaining();
@@ -433,6 +437,8 @@
       // 움직이지 않고 꾹 누르고 있으면 그 칸을 "잡음" → 이후 당기면 뜯김
       if (onHang) g.holdT = setTimeout(() => {
         if (!g || g.mode) return;
+        // 맨 앞(맨 아래) 칸이 아니면 뜯기지 않고 앞 칸을 가리킴
+        if (g.j > 0) { g.mode = "locked"; refuseOrder(); return; }
         g.mode = "tear";
         mark(g.j, "sel", true);
         beginTear();
@@ -452,44 +458,89 @@
       navigator.vibrate?.(8);
     };
 
-    const tearMove = (dx, dy) => {
-      const j = g.j, el = pageEl(j);
+    /* 뜯기: 진짜 휴지처럼, 당기는 쪽의 반대편 끝부터 절취선이 찢어져 당기는 쪽으로 번짐
+     *  · 오른쪽 아래로 당기면 종이 아래가 오른쪽으로 쏠리며 반시계 방향으로 기울고,
+     *    팽팽해진 왼쪽 끝부터 찢어져 오른쪽 끝이 마지막까지 붙어 있음 (그 붙은 구간 끝이 회전축)
+     *  · 똑바로 아래로 당기면 양 끝에서 가운데로 찢어지며 기울지 않고 늘어남
+     *  · 끝까지 찢어지면 손에 들린 채 손가락을 따라오고, 놓는 순간 그 흐름 그대로 펼쳐짐 */
+    const tearPose = (dx, dy) => {
+      const L = G.L, T = tearDist();
+      const down = Math.max(0, dy);
+      const pull = Math.hypot(dx, down);
+      const f = clamp(pull / T, 0, 1);
+      // 방향은 손떨림에 흔들리지 않게 부드럽게 따라감
+      const dir = pull > 4 ? clamp(dx / pull, -1, 1) : (g.dir || 0);
+      g.dir = g.dir == null ? dir : lerp(g.dir, dir, 0.3);
+      const d = g.dir, e = f * f * (3 - 2 * f);
+      const ox = L / 2 - d * (L / 2) * (1 - 2 * e); // 회전축 = 아직 붙어 있는 구간의 끝 (당기는 쪽으로 옮겨감)
+      const rot = -d * 15 * Math.pow(e, 1.35);
+      // 종이가 버티며 늘어나는 느낌: 손가락보다 덜 따라옴, 위로 밀면 거의 안 움직임
+      const tx = dx * (0.12 + 0.2 * e);
+      const ty = (dy > 0 ? dy : dy * 0.15) * (0.18 + 0.22 * e);
+      const sy = 1 + 0.035 * e * (1 - Math.abs(d));
+      return { f, ox, rot, tx, ty, sy };
+    };
+    const poseCss = (o) => `translate(${o.tx.toFixed(1)}px, ${o.ty.toFixed(1)}px) rotate(${o.rot.toFixed(2)}deg) scale(1, ${(o.sy || 1).toFixed(4)})`;
+
+    const tearMove = (dx, dy, e) => {
+      if (g.free) return freeMove(dx, dy, e);
+      const el = pageEl(0);
       if (!el) return;
-      // 옆으로든 아래로든 당긴 거리만큼 버티다가 뜯김 (위로 미는 건 무시)
-      const ddy = Math.max(0, dy), pull = Math.hypot(dx, ddy);
-      const T = tearDist(), s = dx >= 0 ? 1 : -1, f = Math.min(1, pull / T), side = pull ? Math.abs(dx) / pull : 0;
-      let tf;
-      if (j === 0) {
-        // 맨 아래 칸: 옆으로 당기면 당기는 쪽 윗모서리를 축으로 기울고, 아래로 당기면 늘어나듯 버팀
-        const cx = (s * G.L) / 2;
-        tf = `translate(${(dx * 0.45).toFixed(1)}px, ${(ddy * 0.4).toFixed(1)}px) translate(${cx.toFixed(1)}px, 0px) rotate(${(-s * 10 * side * Math.pow(f, 1.3)).toFixed(2)}deg) translate(${(-cx).toFixed(1)}px, 0px) scale(${(1 - 0.02 * f).toFixed(4)}, ${(1 + 0.04 * f).toFixed(4)})`;
-      } else {
-        // 가운데 칸: 위아래 절취선 사이에서 빠져나옴
-        tf = `translate(${(dx * 0.6).toFixed(1)}px, ${(ddy * 0.25).toFixed(1)}px) rotate(${(-s * 2.2 * side * f).toFixed(2)}deg) scale(${(1 - 0.015 * f).toFixed(4)}, ${(1 + 0.025 * f).toFixed(4)})`;
-      }
-      el.style.transform = tf;
-      el.style.setProperty("--f", f.toFixed(3));
-      if (pull >= T) {
-        g = null;
-        mark(j, "sel", false);
-        tear(j, { transform: tf, dir: s });
-      }
+      const o = tearPose(dx, dy);
+      el.style.transformOrigin = `${o.ox.toFixed(1)}px 0`;
+      el.style.transform = poseCss(o);
+      el.style.setProperty("--f", o.f.toFixed(3));
+      el.style.filter = `drop-shadow(${(4 + 8 * o.f).toFixed(1)}px ${(4 + 10 * o.f).toFixed(1)}px ${(8 + 8 * o.f).toFixed(1)}px rgba(40, 56, 92, ${(0.12 + 0.12 * o.f).toFixed(3)}))`;
+      if (o.f >= 1) detach(el, o, dx, dy, e);
+    };
+
+    // 끝까지 찢어진 순간: 같은 모양의 종이를 화면 위 레이어로 옮겨 손에 쥐어줌
+    const detach = (el, o, dx, dy, e) => {
+      const hb = hangEl.getBoundingClientRect();
+      const left = hb.left, top = hb.top + SEAM + H - G.P;
+      const fl = document.createElement("div");
+      fl.className = "fall held";
+      Object.assign(fl.style, { left: `${left}px`, top: `${top}px`, width: `${G.L}px`, height: `${G.P}px`, transformOrigin: `${o.ox}px 0`, transform: poseCss(o) });
+      fl.innerHTML = pageHTML(pages[0], 0, 1, true).replace('class="page"', 'class="page" style="position:absolute;inset:0"');
+      document.body.appendChild(fl);
+      el.style.visibility = "hidden";
+      navigator.vibrate?.(10);
+      let release;
+      const released = new Promise((r) => (release = r));
+      g.free = { fl, left, top, o: { ...o }, sy: o.sy, bx: dx, by: dy, rot: o.rot, lx: e.clientX, ly: e.clientY, lt: performance.now(), vx: 0, vy: 0, release };
+      mark(0, "sel", false);
+      tear(0, { held: g.free, released });
+    };
+
+    // 손에 든 종이: 손가락을 그대로 따라오고, 움직이는 방향으로 살짝 기울며 흔들림
+    const freeMove = (dx, dy, e) => {
+      const fr = g.free, now = performance.now(), dt = Math.max(1, now - fr.lt);
+      fr.vx = 0.6 * ((e.clientX - fr.lx) / dt) + 0.4 * fr.vx;
+      fr.vy = 0.6 * ((e.clientY - fr.ly) / dt) + 0.4 * fr.vy;
+      fr.lx = e.clientX; fr.ly = e.clientY; fr.lt = now;
+      const goal = fr.o.rot * 0.7 + clamp(fr.vx * 7, -12, 12);
+      fr.rot = lerp(fr.rot, goal, 0.25);
+      fr.sy = lerp(fr.sy, 1, 0.2); // 늘어났던 종이가 천천히 원래 길이로
+      fr.cur = { ox: fr.o.ox, tx: fr.o.tx + (dx - fr.bx), ty: fr.o.ty + (dy - fr.by), rot: fr.rot, sy: fr.sy };
+      fr.fl.style.transform = poseCss(fr.cur);
     };
 
     const settleSheet = (st) => {
       const el = pageEl(st.j);
       if (el) {
-        el.style.transition = "transform .45s cubic-bezier(.2,1.6,.4,1)";
+        // 덜 찢어진 채 놓으면 종이가 부드럽게 제자리로 돌아감
+        el.style.transition = "transform .55s cubic-bezier(.25,1.25,.4,1), filter .4s ease";
         el.style.transform = "";
+        el.style.filter = "";
       }
       el?.classList.remove("grab");
-      setTimeout(() => { if (!g && !busy) { el?.classList.remove("tearing"); openClip(false); } }, dur(460));
+      setTimeout(() => { if (!g && !busy) { el?.classList.remove("tearing"); el && (el.style.transformOrigin = ""); openClip(false); } }, dur(560));
       if (st.ext) animateH(restH, 420, easeBack);
     };
 
     const move = (e) => {
       if (!g) {
-        if (e.pointerType === "mouse" && e.currentTarget === hangEl && !busy && !current) hover(sheetAt(e.clientY));
+        if (e.pointerType === "mouse" && e.currentTarget === hangEl && !busy && !current) hover(sheetAt(e.clientY) === 0 ? 0 : -1);
         return;
       }
       if (e.pointerId !== g.id) return;
@@ -504,7 +555,7 @@
         g.y0 = e.clientY; g.h0 = H; // 방향이 정해진 자리부터 그대로 따라오게
       }
       if (g.mode === "roll") rollTo(g.h0 + (e.clientY - g.y0));
-      else if (g.mode === "tear") tearMove(dx, dy);
+      else if (g.mode === "tear") tearMove(dx, dy, e);
     };
 
     const up = (e, cancel) => {
@@ -514,7 +565,12 @@
       clearTimeout(st.holdT);
       mark(st.j, "sel", false);
       if (st.mode === "roll") flingRoll(releaseV(st));
-      else if (st.mode === "tear") settleSheet(st);
+      else if (st.free) {
+        // 손을 떼면 그 순간의 속도 그대로 펼쳐짐 (잠깐 멈췄다 놓으면 제자리에서)
+        const fr = st.free, still = performance.now() - fr.lt > 90;
+        fr.release({ vx: still ? 0 : fr.vx, vy: still ? 0 : fr.vy });
+      } else if (st.mode === "tear") settleSheet(st);
+      else if (!st.mode && !cancel && st.onHang && st.j > 0) refuseOrder();
     };
 
     hangEl.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -535,9 +591,38 @@
   const card = $("#card");
   const cardScroll = () => card.querySelector(".card-scroll");
 
+  // 손으로 끝까지 찢은 경우: 두루마리는 바로 다음 칸을 내려 보내고, 손을 떼면 종이가 펼쳐짐
+  async function tearHeld(a, snap) {
+    const fr = snap.held, P = G.P, H0 = H, L = G.L;
+    current = a;
+    mode = "new";
+    currentDay = today;
+    setTimeout(() => { if (!reader.classList.contains("on")) { card.innerHTML = cardMarkup(a, "new"); card.dataset.pre = a.id; } }, 60);
+    // 손에 들고 있는 동안은 두루마리를 그대로 두고(손가락 추적 유지), 놓은 뒤 다음 칸이 풀려 내려옴
+    const v = await snap.released;
+    // 두루마리 다시 그리기는 무거워서, 글이 다 펼쳐진 뒤(베일 뒤)에 함
+    rollFix = () => {
+      buildRoll();
+      if (!pages.length) return;
+      const leftover = Math.max(0, H0 - P);
+      setH(leftover);
+      restH = Math.max(G.rest, Math.min(leftover, pages.length * P));
+      if (leftover < G.rest) setTimeout(() => animateH(G.rest, 700), dur(160));
+    };
+    setTimeout(flushRoll, dur(820));
+    const o = fr.cur || fr.o;
+    // 윗변 가운데 점의 화면 위치 (회전축 기준 변형을 그대로 계산)
+    const rad = (o.rot * Math.PI) / 180, arm = L / 2 - o.ox;
+    const x = fr.left + o.ox + o.tx + Math.cos(rad) * arm;
+    const y = fr.top + o.ty + Math.sin(rad) * arm;
+    const sp = Math.hypot(v.vx, v.vy), k = sp > 2.2 ? 2.2 / sp : 1; // 너무 세게 던져도 화면 밖으로 튀지 않게
+    openReader(a, "new", null, o.rot, 0, { x, y, w: L, vis: G.vis, drift: { x: v.vx * k * 70, y: v.vy * k * 70 } });
+    play(fr.fl, [{ opacity: 1 }, { opacity: 0 }], { duration: dur(120), delay: dur(60), fill: "forwards" }).then(() => fr.fl.remove());
+  }
+
   async function tear(j = 0, snap = null) {
     if (busy || current || !pages.length) return;
-    j = clamp(j, 0, pages.length - 1);
+    if (j !== 0) return refuseOrder(); // 맨 앞부터 차례로
     busy = true;
     cancelAnimationFrame(pullAnim);
     wheelTarget = null;
@@ -545,6 +630,7 @@
     const a = pages[j];
     // 톡으로 뜯을 때: 그 칸이 원통에 감겨 있으면 윗 절취선까지 마저 풀어낸 뒤 끊음
     if (!snap && H < (j + 1) * G.P - 0.5) await animateH((j + 1) * G.P, 160, (t) => t * (2 - t));
+    if (snap?.held) return tearHeld(a, snap);
     const P = G.P, H0 = H;
     const rr = rig.getBoundingClientRect();
     const rect = { left: rr.left, top: rr.top + hangEl.offsetTop + SEAM + H0 - (j + 1) * P, width: G.L, height: P };
@@ -637,16 +723,24 @@
     if (top) {
       // 떨어진 한 칸의 윗변에서 그대로 커지며 나머지가 펼쳐짐
       const sc0 = top.w / to.width;
-      const opts = { duration: dur(720), easing: "cubic-bezier(.3,.55,.2,1)" };
-      const anim = play(cardWrap,
-        [
-          { transformOrigin: "50% 0", transform: `translate(${top.x - (to.left + to.width / 2)}px, ${top.y - to.top}px) rotate(${rot}deg) scale(${sc0})` },
-          { transformOrigin: "50% 0", transform: "none" },
-        ],
-        opts
-      );
+      const x0 = top.x - (to.left + to.width / 2), y0 = top.y - to.top;
+      const dr = top.drift;
+      // 손을 뗀 방향으로 잠깐 더 흘러가다가 가운데로 펼쳐짐
+      const kf = dr && Math.hypot(dr.x, dr.y) > 4
+        ? [
+            { transformOrigin: "50% 0", transform: `translate(${x0}px, ${y0}px) rotate(${rot}deg) scale(${sc0})` },
+            { transformOrigin: "50% 0", transform: `translate(${(x0 + dr.x).toFixed(1)}px, ${(y0 + dr.y).toFixed(1)}px) rotate(${(rot * 0.75).toFixed(2)}deg) scale(${(sc0 * 1.03).toFixed(4)})`, offset: 0.16, easing: "cubic-bezier(.3,.5,.4,1)" },
+            { transformOrigin: "50% 0", transform: "none" },
+          ]
+        : [
+            { transformOrigin: "50% 0", transform: `translate(${x0}px, ${y0}px) rotate(${rot}deg) scale(${sc0})`, easing: "cubic-bezier(.3,.55,.2,1)" },
+            { transformOrigin: "50% 0", transform: "none" },
+          ];
+      if (kf.length === 3) { kf[0].easing = "cubic-bezier(.15,.6,.35,1)"; kf[1].easing = "cubic-bezier(.3,.55,.2,1)"; }
+      const opts = { duration: dur(dr ? 760 : 720), easing: "linear" };
+      const anim = play(cardWrap, kf, opts);
       // 자르기는 안쪽 카드에만 적용해서 그림자가 잘렸다가 한 번에 튀어나오지 않게 함
-      play(card, [{ clipPath: `inset(0 0 ${((1 - top.vis) * 100).toFixed(1)}% 0)` }, { clipPath: "inset(0 0 0% 0)" }], opts);
+      play(card, [{ clipPath: `inset(0 0 ${((1 - top.vis) * 100).toFixed(1)}% 0)` }, { clipPath: `inset(0 0 ${((1 - top.vis) * 100).toFixed(1)}% 0)`, offset: dr ? 0.14 : 0 }, { clipPath: "inset(0 0 0% 0)" }], { ...opts, easing: "cubic-bezier(.3,.55,.2,1)" });
       renderStatus();
       anim.then(done);
       return;
@@ -801,6 +895,24 @@
     updateBroom();
   }
 
+  // 뒤 칸을 잡았을 때: 맨 앞 칸이 살짝 당겨지며 "이것부터"를 알려줌
+  let refuseAt = 0;
+  function refuseOrder() {
+    const now = performance.now();
+    if (now - refuseAt < 500 || !G || !pageEl(0)) return;
+    refuseAt = now;
+    navigator.vibrate?.([10, 40, 10]);
+    showHint("휴지는 맨 앞 장부터 차례로 뜯을 수 있어요");
+    pageEl(0).classList.add("sel");
+    pageEl(1)?.classList.add("sel-up");
+    const base = restH;
+    animateH(Math.min(base + 14, pages.length * G.P), 520, (t) => Math.sin(Math.PI * t) * (1 - 0.3 * t)).then(() => {
+      setH(base);
+      pageEl(0)?.classList.remove("sel");
+      pageEl(1)?.classList.remove("sel-up");
+    });
+  }
+
   // ✕·바깥 누르기·Esc: 이전 상태로. 새 장은 두루마리에 다시 감기, 보관 글은 보관함으로, 펼친 휴지는 다시 구겨 바닥으로
   async function putBack() {
     if (!current || busy) return;
@@ -951,6 +1063,7 @@
     cardWrap.style.transform = "";
     cardWrap.style.transition = "";
     cardWrap.style.opacity = "";
+    flushRoll(); // 보관·구기기로 바로 닫혀도 두루마리는 정리된 상태로
   }
 
   const springBack = () => {
@@ -1505,12 +1618,23 @@
   let toastT = 0;
   function showToast(text, action, fn) {
     toast.querySelector("span").textContent = text;
+    toast.classList.remove("hint");
     const btn = toast.querySelector("button");
+    btn.hidden = false;
     btn.textContent = action;
     btn.onclick = fn;
     toast.classList.add("on");
     clearTimeout(toastT);
     toastT = setTimeout(() => { hideToast(); lastSweep = null; }, 5000);
+  }
+  // 버튼 없는 짧은 안내: 글자만 (실행 취소가 떠 있는 동안엔 덮지 않음)
+  function showHint(text) {
+    if (lastSweep && toast.classList.contains("on")) return;
+    toast.querySelector("span").textContent = text;
+    toast.querySelector("button").hidden = true;
+    toast.classList.add("hint", "on");
+    clearTimeout(toastT);
+    toastT = setTimeout(hideToast, 2600);
   }
   function hideToast() {
     toast.classList.remove("on");
@@ -1556,7 +1680,7 @@
     };
 
     function dragMove(dx, dy) {
-      const prog = (Math.abs(dx) + 0.45 * Math.max(0, dy)) / dragDist();
+      const prog = (Math.abs(dx) + 0.8 * Math.max(0, dy)) / dragDist();
       const ty = dy < 0 ? dy * 0.4 : dy;
       if (dx < 0) {
         let p = Math.min(1, prog);
@@ -1600,7 +1724,8 @@
         if (s.claim == null) return;
         // 세로가 앞서면 스크롤에 맡기고 이 터치는 끝까지 무시
         if (!s.claim) { s = null; return; }
-        s.decided = mode === "reread" ? (reList.length > 1 ? "swipe" : null) : "drag";
+        // 보관함에서 꺼낸 글: 아래로 기운 대각선은 끌기(구기기·보관), 가로는 옆 글로 넘기기
+        s.decided = mode === "reread" && reList.length > 1 && dy < Math.abs(dx) * 0.5 ? "swipe" : "drag";
         if (!s.decided) { s = null; return; }
         s.x0 += Math.sign(dx) * Math.min(Math.abs(dx), CLAIM); // 문턱만큼 튀지 않게
         dx = e.clientX - s.x0;
@@ -1645,10 +1770,10 @@
         return;
       }
       const last = { ...st.last, p: st.p };
-      if (!cancel && st.p > 0 && !st.blocked && (st.p >= 1 || (vx < -0.5 && st.p > 0.3))) {
+      if (!cancel && st.p > 0 && !st.blocked && (st.p >= 1 || (vx < -0.35 && st.p > 0.15))) {
         learnHint("toss");
         tossCurrent(last);
-      } else if (!cancel && st.q > 0 && (st.q >= 1 || (vx > 0.5 && st.q > 0.3))) {
+      } else if (!cancel && st.q > 0 && (st.q >= 1 || (vx > 0.35 && st.q > 0.15))) {
         learnHint("keep");
         finishReading(last);
       } else {

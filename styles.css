@@ -730,6 +730,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+/* 안내 문구: 배경 없이 글자만, 흰 번짐으로 뒤 화면과 구분 */
+.toast.hint {
+  padding: 0; background: none; color: var(--ink);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  font-size: 13.5px; font-weight: 600;
+  text-shadow: 0 0 2px #fff, 0 0 6px #fff;
+  isolation: isolate;
+}
+/* 글자 뒤 흰 빛: 캡슐 모양으로 퍼지며 바깥으로 갈수록 사라짐 */
+.toast.hint::before {
+  content: ""; position: absolute; z-index: -1;
+  inset: -26px -56px;
+  /* 글자 가까이는 거의 불투명, 바깥으로 갈수록 점점 투명 */
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 45%, rgba(255, 255, 255, 0.55) 70%, rgba(255, 255, 255, 0.2) 88%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(4px);
+}
+.toast.hint.on { pointer-events: none; }
 .toast button {
   padding: 7px 13px; border-radius: 999px;
   background: rgba(255, 255, 255, 0.16); color: #fff;
