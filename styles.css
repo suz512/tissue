@@ -738,13 +738,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-shadow: 0 0 2px #fff, 0 0 6px #fff;
   isolation: isolate;
 }
-/* 글자 뒤 흰 빛: 경계가 흐릿하게 퍼진 캡슐 */
+/* 글자 뒤 흰 빛: 캡슐 모양으로 퍼지며 바깥으로 갈수록 사라짐 */
 .toast.hint::before {
   content: ""; position: absolute; z-index: -1;
-  inset: -16px -34px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  filter: blur(16px);
+  inset: -26px -56px;
+  /* 글자 가까이는 거의 불투명, 바깥으로 갈수록 점점 투명 */
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 45%, rgba(255, 255, 255, 0.55) 70%, rgba(255, 255, 255, 0.2) 88%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(4px);
 }
 .toast.hint.on { pointer-events: none; }
 .toast button {
