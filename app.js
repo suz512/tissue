@@ -59,14 +59,19 @@
    * archive: 보관한 글 {id, date}
    * tossed: 바닥에 구겨져 있는 글 {id, date, seed, slot, rot}
    * gone[날짜]: 빗자루로 치운 글
+   * pending: 뜯었지만 아직 보관도 구기지도 않은 글 {id, date, scroll} (한 번에 한 장만)
+   *   이 휴지를 정리하기 전에는 다음 장을 뜯을 수 없음
    * 두루마리에서 빠지는 글 = 오늘 보관 ∪ 오늘 버림 ∪ 오늘 치움 (읽음과는 따로 관리) */
   const STORE = "tissue-issue:v1";
-  const fresh = () => ({ reads: {}, archive: [], tossed: [], gone: {}, hints: {} });
+  const fresh = () => ({ reads: {}, archive: [], tossed: [], gone: {}, hints: {}, pending: null });
   const load = () => {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(STORE)); } catch {}
     const st = { ...fresh(), ...(s || {}) };
     st.tossed = st.tossed.filter((x) => BY_ID[x.id]);
+    // 뜯어 둔 휴지가 사라졌거나 이미 정리된 글이면 비움
+    const pd = st.pending;
+    if (pd && (!BY_ID[pd.id] || st.archive.some((x) => x.id === pd.id && x.date === pd.date) || st.tossed.some((x) => x.id === pd.id && x.date === pd.date))) st.pending = null;
     return st;
   };
   const params = new URLSearchParams(location.search);
@@ -165,7 +170,9 @@
     const keepLabel = m === "new" ? "다 읽었어요 보관함에 넣기" : m === "trash" ? "보관함에 넣기" : "보관함에 다시 넣기";
     const hint = m === "reread"
       ? "옆으로 밀면 보관한 다른 글을 볼 수 있어요"
-      : "카드를 왼쪽 아래로 끌면 구겨 버리고<br />오른쪽 아래로 끌면 보관함에 들어가요";
+      : m === "new"
+        ? "카드를 왼쪽 아래로 끌면 구겨 버리고<br />오른쪽 아래로 끌면 보관함에 들어가요<br />둘 중 하나를 골라야 다음 휴지를 뜯을 수 있어요"
+        : "카드를 왼쪽 아래로 끌면 구겨 버리고<br />오른쪽 아래로 끌면 보관함에 들어가요";
     return `
       <div class="card-head">
         <div class="meta">
@@ -234,7 +241,8 @@
 
   const remaining = () => {
     const off = offRoll();
-    return articles.filter((a) => !off.has(a.id) && a !== current);
+    const held = store.pending?.date === today ? store.pending.id : null;
+    return articles.filter((a) => !off.has(a.id) && a !== current && a.id !== held);
   };
 
   // 한 칸이 잘리는 위치(읽기 화면 px): 첫 문단(리드 3줄)이 끝난 바로 아래
@@ -316,6 +324,7 @@
     setH(n ? G.rest : 0);
     restH = H;
     renderStatus();
+    renderHeld();
   }
 
   function setH(h) {
@@ -433,6 +442,9 @@
       // 움직이지 않고 꾹 누르고 있으면 그 칸을 "잡음" → 이후 당기면 뜯김
       if (onHang) g.holdT = setTimeout(() => {
         if (!g || g.mode) return;
+        // 뜯어 둔 휴지가 있으면 잠김, 맨 앞(맨 아래) 칸이 아니면 잠김
+        if (store.pending) { g.mode = "locked"; refuse("pending"); return; }
+        if (g.j > 0) { g.mode = "locked"; refuse("order"); return; }
         g.mode = "tear";
         mark(g.j, "sel", true);
         beginTear();
@@ -489,7 +501,7 @@
 
     const move = (e) => {
       if (!g) {
-        if (e.pointerType === "mouse" && e.currentTarget === hangEl && !busy && !current) hover(sheetAt(e.clientY));
+        if (e.pointerType === "mouse" && e.currentTarget === hangEl && !busy && !current) hover(!store.pending && sheetAt(e.clientY) === 0 ? 0 : -1);
         return;
       }
       if (e.pointerId !== g.id) return;
@@ -515,6 +527,11 @@
       mark(st.j, "sel", false);
       if (st.mode === "roll") flingRoll(releaseV(st));
       else if (st.mode === "tear") settleSheet(st);
+      else if (!st.mode && !cancel && st.onHang) {
+        // 톡 눌렀을 때: 정리할 휴지가 있으면 그쪽을, 뒤 칸이면 맨 앞 칸을 가리킴
+        if (store.pending) refuse("pending");
+        else if (st.j > 0) refuse("order");
+      }
     };
 
     hangEl.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -537,7 +554,9 @@
 
   async function tear(j = 0, snap = null) {
     if (busy || current || !pages.length) return;
-    j = clamp(j, 0, pages.length - 1);
+    // 한 번에 한 장, 맨 앞부터 차례로
+    if (store.pending) return refuse("pending");
+    if (j !== 0) return refuse("order");
     busy = true;
     cancelAnimationFrame(pullAnim);
     wheelTarget = null;
@@ -561,6 +580,9 @@
     current = a;
     mode = "new";
     currentDay = today;
+    // 뜯는 순간부터 "손에 든 휴지": 보관하거나 구기기 전까지 다음 장은 잠김 (새로고침해도 유지)
+    store.pending = { id: a.id, date: today, scroll: 0 };
+    save();
     const n1 = pages.length - 1;
     const rebuild = () => {
       buildRoll(); // 뜯은 칸만 빠지고 나머지 순서는 그대로
@@ -762,6 +784,7 @@
     // 상태: 보관 (읽음은 따로)
     if (claim) store.reads[day] = [...new Set([...readOn(day), a.id])];
     archiveAdd(a.id, day);
+    if (m === "new") store.pending = null;
     if (m === "trash") {
       store.tossed = store.tossed.filter((x) => entryKey(x.id, x.date) !== entryKey(a.id, day));
       unfolded = null;
@@ -801,28 +824,155 @@
     updateBroom();
   }
 
-  // ✕·바깥 누르기·Esc: 이전 상태로. 새 장은 두루마리에 다시 감기, 보관 글은 보관함으로, 펼친 휴지는 다시 구겨 바닥으로
+  // ✕·바깥 누르기·Esc: 열기 직전 상태로
+  //  · 두루마리에서 뜯은 글 → 뜯긴 채로 두루마리 앞에 놓임 (다시 감기지 않음)
+  //  · 보관함에서 꺼낸 글 → 보관함으로
+  //  · 펼친 휴지 → 다시 구겨 바닥으로
   async function putBack() {
     if (!current || busy) return;
     if (mode === "reread") return finishReading();
     if (mode === "trash") return tossCurrent();
-    busy = true;
-    reader.classList.add("leaving");
-    const r = cardWrap.getBoundingClientRect();
-    const hb = hangEl.getBoundingClientRect();
-    const h = { left: hb.left, top: hb.top + G.rest - G.P, width: G.L, height: G.P };
-    await play(cardWrap,
+    return stashHeld();
+  }
+
+  /* ───────── 뜯어 둔 휴지 (손에 든 한 장) ─────────
+   * 뜯은 글을 보관하지도 구기지도 않고 닫으면, 뜯긴 모양 그대로 두루마리 앞에 기울어져 놓임.
+   * 누르면 다시 크게 열리고(읽던 자리로), 보관하거나 구겨야 다음 장이 풀림. */
+  let heldEl = null;
+  const HELD_ROT = -4;
+  const heldPose = () => {
+    const rr = rig.getBoundingClientRect();
+    const { L, P, R, rest } = G;
+    // 원래 매달려 있던 자리보다 살짝 아래로 내려앉고 기울어짐
+    let k = 0.94;
+    const x = rr.left + L / 2 - L * 0.03;
+    let y = rr.top + R + rest - P + P * 0.34;
+    // 바닥(보관함 바닥선) 아래로 내려가지 않게, 모자라면 조금 줄임
+    const floor = groundY() - 10;
+    if (y + P * k > floor) {
+      k = clamp((floor - y) / P, 0.62, k);
+      if (y + P * k > floor) y = floor - P * k;
+    }
+    return { x, y, w: L * k, k, rot: HELD_ROT };
+  };
+  function renderHeld() {
+    const p = store.pending;
+    const a = p && BY_ID[p.id];
+    const opened = a && current && mode === "new" && current.id === a.id;
+    if (!a || opened || !G) { heldEl?.remove(); heldEl = null; return; }
+    const sig = `${a.id}|${G.L}|${G.P}`;
+    if (!heldEl || heldEl.dataset.sig !== sig) {
+      heldEl?.remove();
+      heldEl = document.createElement("button");
+      heldEl.className = "held";
+      heldEl.dataset.sig = sig;
+      heldEl.setAttribute("aria-label", `뜯어 둔 휴지 다시 보기: ${plain(a.title)} (보관하거나 구겨야 다음 장을 뜯을 수 있어요)`);
+      heldEl.innerHTML = `<span class="held-in">${pageHTML(a, 0, 1, true).replace('class="page"', 'class="page" style="position:absolute;inset:0"')}</span>`;
+      heldEl.addEventListener("click", openHeld);
+      heldEl.addEventListener("contextmenu", (e) => e.preventDefault());
+      document.body.appendChild(heldEl);
+    }
+    const t = heldPose();
+    Object.assign(heldEl.style, {
+      left: `${(t.x - G.L / 2).toFixed(1)}px`, top: `${t.y.toFixed(1)}px`,
+      width: `${G.L.toFixed(1)}px`, height: `${G.P.toFixed(1)}px`,
+      transform: `rotate(${t.rot}deg) scale(${t.k.toFixed(4)})`,
+    });
+  }
+  // 정리할 차례라는 걸 알리는 흔들림 (soft: 가만히 있을 때의 가벼운 버전)
+  function nagHeld(soft = false) {
+    const el = heldEl?.firstElementChild;
+    if (!el || reduced) return;
+    const a = soft ? 1.6 : 3.2;
+    el.animate(
       [
-        { transform: "none", opacity: 1 },
-        {
-          transform: `translate(${h.left + h.width / 2 - (r.left + r.width / 2)}px, ${h.top + h.height / 2 - (r.top + r.height / 2)}px) scale(${h.width / r.width})`,
-          opacity: 0,
-        },
+        { transform: "rotate(0deg)" },
+        { transform: `rotate(${a}deg) translateY(${soft ? 2 : 4}px)` },
+        { transform: `rotate(${-a * 0.7}deg)` },
+        { transform: `rotate(${a * 0.4}deg)` },
+        { transform: "rotate(0deg)" },
       ],
-      { duration: dur(520), easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" }
+      { duration: soft ? 900 : 560, easing: "cubic-bezier(.3,.6,.3,1)" }
     );
+  }
+  // 맨 앞 칸을 살짝 당겨 보여줌 (뒤 칸을 잡았을 때)
+  function tugFront() {
+    if (!pageEl(0) || !G) return;
+    pageEl(0).classList.add("sel");
+    pageEl(1)?.classList.add("sel-up");
+    const base = restH;
+    animateH(Math.min(base + 14, pages.length * G.P), dur(520), (t) => Math.sin(Math.PI * t) * (1 - 0.3 * t)).then(() => {
+      setH(base);
+      pageEl(0)?.classList.remove("sel");
+      pageEl(1)?.classList.remove("sel-up");
+    });
+  }
+  let refuseAt = 0;
+  function refuse(kind) {
+    const now = performance.now();
+    if (now - refuseAt < 500) return; // 연타 방지
+    refuseAt = now;
+    navigator.vibrate?.([10, 40, 10]);
+    if (kind === "pending") {
+      nagHeld();
+      showHint("뜯은 휴지를 보관하거나 구겨야 다음 장을 뜯을 수 있어요");
+    } else {
+      tugFront();
+      showHint("휴지는 맨 앞 장부터 차례로 뜯을 수 있어요");
+    }
+  }
+
+  // 읽기 카드 → 뜯어 둔 휴지: 윗변을 축으로 작아지며 아래쪽이 잘려 한 칸 크기로
+  async function stashHeld() {
+    busy = true;
+    const a = current;
+    const sc = cardScroll();
+    store.pending = { id: a.id, date: currentDay, scroll: Math.round(sc?.scrollTop || 0) };
+    save();
+    reader.classList.add("leaving");
+    cardWrap.style.transform = "";
+    const r = cardWrap.getBoundingClientRect();
+    const t = heldPose();
+    const opts = { duration: dur(560), easing: "cubic-bezier(.5,0,.25,1)", fill: "forwards" };
+    // 접히는 동안 본문은 맨 위로 (휴지 한 칸에는 제목과 첫 문단이 보여요)
+    const s0 = sc?.scrollTop || 0;
+    if (s0) tween(360, (e) => { sc.scrollTop = s0 * (1 - e); }, easeInOut);
+    const anim = play(cardWrap,
+      [
+        { transformOrigin: "50% 0", transform: "none" },
+        { transformOrigin: "50% 0", transform: `translate(${(t.x - (r.left + r.width / 2)).toFixed(1)}px, ${(t.y - r.top).toFixed(1)}px) rotate(${t.rot}deg) scale(${(t.w / r.width).toFixed(4)})` },
+      ],
+      opts
+    );
+    play(card, [{ clipPath: "inset(0 0 0% 0)" }, { clipPath: `inset(0 0 ${((1 - G.vis) * 100).toFixed(1)}% 0)` }], opts);
+    await anim;
     closeReaderInstant();
-    rollIn();
+    card.getAnimations().forEach((x) => x.cancel());
+    renderHeld();
+    renderStatus();
+    if (!store.hints.held) {
+      learnHint("held");
+      showHint("뜯은 휴지는 보관하거나 구겨야 다음 장을 뜯을 수 있어요");
+    }
+  }
+
+  // 뜯어 둔 휴지를 누르면 그 자리에서 다시 크게 열리고, 읽던 자리로 돌아감
+  function openHeld() {
+    const p = store.pending;
+    if (!p || !heldEl || busy || current || sweeping || drawer.classList.contains("on")) return;
+    const a = BY_ID[p.id];
+    if (!a) return;
+    busy = true;
+    hideToast();
+    const t = heldPose();
+    currentDay = p.date;
+    mode = "new";
+    current = a;
+    renderHeld(); // 열린 글이 되었으니 바닥의 휴지는 치움
+    openReader(a, "new", null, t.rot, 0, { x: t.x, y: t.y, w: t.w, vis: G.vis });
+    if (p.scroll > 40) setTimeout(() => {
+      if (current === a) cardScroll()?.scrollTo({ top: p.scroll, behavior: reduced ? "auto" : "smooth" });
+    }, dur(760));
   }
 
   /* 다시 읽기: 양옆 카드는 앞 카드 뒤에 반쯤 숨고 블러, 옆으로 스크롤해서 넘기기 */
@@ -948,6 +1098,7 @@
     reIdx = -1;
     reader.classList.remove("reread");
     card.style.overflow = "";
+    card.style.clipPath = "";
     cardWrap.style.transform = "";
     cardWrap.style.transition = "";
     cardWrap.style.opacity = "";
@@ -1295,6 +1446,7 @@
       store.tossed.push(entry);
     }
     if (m === "reread") archiveRemove(a.id, day);
+    if (m === "new") store.pending = null;
     unfolded = null;
     save();
     const b = makeBall(entry);
@@ -1506,11 +1658,21 @@
   function showToast(text, action, fn) {
     toast.querySelector("span").textContent = text;
     const btn = toast.querySelector("button");
+    btn.hidden = false;
     btn.textContent = action;
     btn.onclick = fn;
     toast.classList.add("on");
     clearTimeout(toastT);
     toastT = setTimeout(() => { hideToast(); lastSweep = null; }, 5000);
+  }
+  // 버튼 없는 짧은 안내 (실행 취소가 떠 있는 동안엔 덮지 않음)
+  function showHint(text) {
+    if (lastSweep && toast.classList.contains("on")) return;
+    toast.querySelector("span").textContent = text;
+    toast.querySelector("button").hidden = true;
+    toast.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(hideToast, 2800);
   }
   function hideToast() {
     toast.classList.remove("on");
@@ -1683,7 +1845,7 @@
     const off = offRoll();
     const done = articles.filter((a) => off.has(a.id)).length;
     // 아직 달려 있는 휴지가 있으면 날짜 밑에 카운트다운, 다 뜯으면 휴지 몸통에서만 보여줌
-    const hanging = pages.length > 0 || !!current;
+    const hanging = pages.length > 0 || !!current || !!store.pending;
     $("#foot").innerHTML = `${formatDot(today)}<em>${done}/${total} 읽음</em>` +
       (hanging ? `<b class="foot-cd" id="topCountdown"></b>` : "");
     tickCountdown();
@@ -1767,6 +1929,7 @@
     lastSweep = null;
     renderFloor();
     rollIn();
+    renderHeld();
     renderArchive();
   });
   $("#archiveBtn").addEventListener("click", openDrawer);
@@ -1803,7 +1966,9 @@
       finishReading(null, mode === "new");
     } else if ((e.key === "ArrowDown" || e.key === " " || e.key === "Enter") && !current && !busy && e.target === document.body) {
       e.preventDefault();
-      tear(0);
+      // 뜯어 둔 휴지가 있으면 그것부터 다시 열고, 없으면 맨 앞 장을 뜯음
+      if (store.pending && heldEl) openHeld();
+      else tear(0);
     }
   });
 
@@ -1870,6 +2035,11 @@
     const pulls = (t) => 0.75 * (0.5 - 0.5 * Math.cos(4 * Math.PI * t)) + 0.25 * Math.sin(Math.PI * t);
     let t = 0, run = 0;
     const nudge = async () => {
+      // 뜯어 둔 휴지가 있으면 두루마리 대신 그 휴지가 들썩이며 정리를 부름
+      if (store.pending && heldEl && !busy && !current && !sweeping && !drawer.classList.contains("on")) {
+        nagHeld(true);
+        return schedule(AGAIN_MS);
+      }
       // 바닥이 가득 차 빗자루질이 먼저일 땐 휴지는 가만히
       if (busy || current || sweeping || floorFull() || !G || !pages.length || drawer.classList.contains("on") || wheelTarget != null) return schedule(AGAIN_MS);
       const id = ++run, base = restH, to = Math.min(base + DROP, pages.length * G.P);
@@ -1894,6 +2064,7 @@
       applyCardSize();
       layoutBroom();
       if (!busy && !current) { buildRoll(); renderArchive(); }
+      else renderHeld();
       if (!sweeping && ![...balls.values()].some((b) => b.air)) renderFloor();
     }, 150);
   });
