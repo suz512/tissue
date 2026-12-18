@@ -275,7 +275,11 @@
       <div class="page-card card" style="width:${cw}px;height:${ch}px;transform:scale(${k.toFixed(4)})">${cardMarkup(a, "new", !full)}</div></div>`;
   }
 
+  // 미뤄 둔 두루마리 다시 그리기 (뜯은 직후). 다른 이유로 먼저 다시 그리면 버림
+  let rollFix = null;
+  function flushRoll() { const f = rollFix; rollFix = null; f?.(); }
   function buildRoll() {
+    rollFix = null;
     G = geometry();
     const { S, L, rx, R } = G;
     pages = remaining();
@@ -454,9 +458,10 @@
       navigator.vibrate?.(8);
     };
 
-    /* 뜯기: 당기는 방향 쪽 끝에서부터 절취선이 찢어져 반대쪽으로 번짐
-     *  · 아직 붙어 있는 구간의 끝이 회전축 → 오른쪽 아래로 당기면 오른쪽부터 찢어지며 시계 방향으로 기울고,
-     *    똑바로 아래로 당기면 양 끝에서 가운데로 찢어지며 기울지 않고 늘어남
+    /* 뜯기: 진짜 휴지처럼, 당기는 쪽의 반대편 끝부터 절취선이 찢어져 당기는 쪽으로 번짐
+     *  · 오른쪽 아래로 당기면 종이 아래가 오른쪽으로 쏠리며 반시계 방향으로 기울고,
+     *    팽팽해진 왼쪽 끝부터 찢어져 오른쪽 끝이 마지막까지 붙어 있음 (그 붙은 구간 끝이 회전축)
+     *  · 똑바로 아래로 당기면 양 끝에서 가운데로 찢어지며 기울지 않고 늘어남
      *  · 끝까지 찢어지면 손에 들린 채 손가락을 따라오고, 놓는 순간 그 흐름 그대로 펼쳐짐 */
     const tearPose = (dx, dy) => {
       const L = G.L, T = tearDist();
@@ -467,8 +472,8 @@
       const dir = pull > 4 ? clamp(dx / pull, -1, 1) : (g.dir || 0);
       g.dir = g.dir == null ? dir : lerp(g.dir, dir, 0.3);
       const d = g.dir, e = f * f * (3 - 2 * f);
-      const ox = L / 2 + d * (L / 2) * (1 - 2 * e); // 회전축 = 아직 붙어 있는 구간의 끝
-      const rot = d * 15 * Math.pow(e, 1.35);
+      const ox = L / 2 - d * (L / 2) * (1 - 2 * e); // 회전축 = 아직 붙어 있는 구간의 끝 (당기는 쪽으로 옮겨감)
+      const rot = -d * 15 * Math.pow(e, 1.35);
       // 종이가 버티며 늘어나는 느낌: 손가락보다 덜 따라옴, 위로 밀면 거의 안 움직임
       const tx = dx * (0.12 + 0.2 * e);
       const ty = (dy > 0 ? dy : dy * 0.15) * (0.18 + 0.22 * e);
@@ -502,7 +507,7 @@
       navigator.vibrate?.(10);
       let release;
       const released = new Promise((r) => (release = r));
-      g.free = { fl, left, top, o: { ...o, sy: 1 }, bx: dx, by: dy, rot: o.rot, lx: e.clientX, ly: e.clientY, lt: performance.now(), vx: 0, vy: 0, release };
+      g.free = { fl, left, top, o: { ...o }, sy: o.sy, bx: dx, by: dy, rot: o.rot, lx: e.clientX, ly: e.clientY, lt: performance.now(), vx: 0, vy: 0, release };
       mark(0, "sel", false);
       tear(0, { held: g.free, released });
     };
@@ -515,7 +520,8 @@
       fr.lx = e.clientX; fr.ly = e.clientY; fr.lt = now;
       const goal = fr.o.rot * 0.7 + clamp(fr.vx * 7, -12, 12);
       fr.rot = lerp(fr.rot, goal, 0.25);
-      fr.cur = { ox: fr.o.ox, tx: fr.o.tx + (dx - fr.bx), ty: fr.o.ty + (dy - fr.by), rot: fr.rot, sy: 1 };
+      fr.sy = lerp(fr.sy, 1, 0.2); // 늘어났던 종이가 천천히 원래 길이로
+      fr.cur = { ox: fr.o.ox, tx: fr.o.tx + (dx - fr.bx), ty: fr.o.ty + (dy - fr.by), rot: fr.rot, sy: fr.sy };
       fr.fl.style.transform = poseCss(fr.cur);
     };
 
@@ -594,14 +600,16 @@
     setTimeout(() => { if (!reader.classList.contains("on")) { card.innerHTML = cardMarkup(a, "new"); card.dataset.pre = a.id; } }, 60);
     // 손에 들고 있는 동안은 두루마리를 그대로 두고(손가락 추적 유지), 놓은 뒤 다음 칸이 풀려 내려옴
     const v = await snap.released;
-    requestAnimationFrame(() => {
+    // 두루마리 다시 그리기는 무거워서, 글이 다 펼쳐진 뒤(베일 뒤)에 함
+    rollFix = () => {
       buildRoll();
       if (!pages.length) return;
       const leftover = Math.max(0, H0 - P);
       setH(leftover);
       restH = Math.max(G.rest, Math.min(leftover, pages.length * P));
       if (leftover < G.rest) setTimeout(() => animateH(G.rest, 700), dur(160));
-    });
+    };
+    setTimeout(flushRoll, dur(820));
     const o = fr.cur || fr.o;
     // 윗변 가운데 점의 화면 위치 (회전축 기준 변형을 그대로 계산)
     const rad = (o.rot * Math.PI) / 180, arm = L / 2 - o.ox;
@@ -1055,6 +1063,7 @@
     cardWrap.style.transform = "";
     cardWrap.style.transition = "";
     cardWrap.style.opacity = "";
+    flushRoll(); // 보관·구기기로 바로 닫혀도 두루마리는 정리된 상태로
   }
 
   const springBack = () => {
