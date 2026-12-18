@@ -1679,7 +1679,10 @@
   function renderStatus() {
     const total = articles.length;
     const read = readIds().length;
-    $("#foot").innerHTML = `${formatDot(today)}<em>${read}/${total} 읽음</em>`;
+    // 상단 숫자는 스크롤 읽음이 아니라 두루마리에서 정리한 장 수 (보관·버림·치움)
+    const off = offRoll();
+    const done = articles.filter((a) => off.has(a.id)).length;
+    $("#foot").innerHTML = `${formatDot(today)}<em>${done}/${total} 읽음</em>`;
     const note = rig.querySelector(".r-note");
     if (!note) return;
     if (!pages.length && !current) {
