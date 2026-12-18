@@ -1682,10 +1682,14 @@
     // 상단 숫자는 스크롤 읽음이 아니라 두루마리에서 정리한 장 수 (보관·버림·치움)
     const off = offRoll();
     const done = articles.filter((a) => off.has(a.id)).length;
-    $("#foot").innerHTML = `${formatDot(today)}<em>${done}/${total} 읽음</em>`;
+    // 아직 달려 있는 휴지가 있으면 날짜 밑에 카운트다운, 다 뜯으면 휴지 몸통에서만 보여줌
+    const hanging = pages.length > 0 || !!current;
+    $("#foot").innerHTML = `${formatDot(today)}<em>${done}/${total} 읽음</em>` +
+      (hanging ? `<b class="foot-cd" id="topCountdown"></b>` : "");
+    tickCountdown();
     const note = rig.querySelector(".r-note");
     if (!note) return;
-    if (!pages.length && !current) {
+    if (!hanging) {
       note.innerHTML = read >= total
         ? `오늘의 이슈 ${total}장 완독<b id="countdown"></b>오전 9시에 새 tissue가 걸려요`
         : `오늘의 tissue를 다 뜯었어요<b id="countdown"></b>오전 9시에 새 tissue가 걸려요`;
@@ -1694,14 +1698,15 @@
   }
 
   function tickCountdown() {
-    const el = $("#countdown");
-    if (!el) return;
+    const els = [$("#countdown"), $("#topCountdown")].filter(Boolean);
+    if (!els.length) return;
     const now = new Date();
     const next = new Date(now.getFullYear(), now.getMonth(), now.getDate(), ROLLOVER_H);
     if (next <= now) next.setDate(next.getDate() + 1);
     let s = Math.max(0, Math.floor((next - now) / 1000));
     const h = Math.floor(s / 3600); s %= 3600;
-    el.textContent = `${pad(h)}:${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+    const t = `${pad(h)}:${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+    els.forEach((el) => (el.textContent = t));
   }
 
   function renderArchive() {
