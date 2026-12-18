@@ -1,0 +1,723 @@
+{
+  "date": "2026-12-19",
+  "articles": [
+    {
+      "id": "l-1219-naver-map",
+      "cat": "launch",
+      "title": "오늘의 신규 출시 뉴스",
+      "lead": "네이버지도가 목적지를 먼저 제안하는 이동 탭을 내놨어요. 해외에선 Suno가 프롬프트 없이 슬라이더로 곡을 바꾸는 Spin을, Readwise는 독서 앱 Books를 정식으로 열었어요.",
+      "minutes": 4,
+      "image": "https://techcrunch.com/wp-content/uploads/2026/12/Suno_Spin_Presskit_Hero.jpg?w=1024",
+      "imageAlt": "Suno Spin의 원형 재생 버튼 주위에 악기와 분위기 칩이 떠 있는 화면",
+      "imageCredit": "TechCrunch (Suno)",
+      "body": [
+        {
+          "h": "국내"
+        },
+        {
+          "img": "https://img1.newsis.com/2026/12/18/NISI20261218_0002324064_web.jpg",
+          "alt": "네이버지도 이동 탭의 목적지 제안 카드와 이동수단별 소요시간 화면",
+          "credit": "뉴시스 (네이버)"
+        },
+        {
+          "t": "네이버지도, 목적지를 먼저 묻는 '이동' 탭",
+          "p": "네이버가 18일 지도 앱의 대중교통 탭과 내비게이션 탭을 하나로 합친 '이동' 탭을 고도화했다고 알렸어요. 새로 생긴 건 목적지 제안이에요. 평소 이동 패턴과 네이버 예약 정보를 보고 자주 가거나 예약해 둔 곳을 검색하기 전에 먼저 띄워 줘요. 목적지를 고르면 차와 대중교통의 예상 시간을 한 화면에서 비교하고, 하나를 누르면 바로 길안내로 넘어가요. 즐겨찾기한 노선의 버스·지하철 도착 시간은 대중교통 위젯에 떠요. MY 탭에는 '내 이력'이 생겨 식당 예약, 항공권·호텔 일정, 지난 방문 장소를 한곳에 모아 보여 줘요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "h": "해외"
+        },
+        {
+          "img": "https://techcrunch.com/wp-content/uploads/2026/12/Blog-image-%C2%B7-Spin-v2.jpeg?w=680",
+          "alt": "Energetic, Calm, Dark, Bright 네 방향으로 나뉜 Suno Spin의 사분면 조절판",
+          "credit": "TechCrunch (Suno)"
+        },
+        {
+          "t": "Suno 'Spin', 프롬프트 대신 손잡이로 곡을 바꿔요",
+          "p": "AI 음악 앱 Suno가 17일 iOS와 Android에 곡을 리믹스하는 기능 Spin을 모든 이용자에게 열었어요. 글로 설명하는 대신 기본 분위기를 고른 뒤 악기를 더하고 템포나 무드를 바꿔요. 세기는 볼륨 같은 슬라이더로, 스타일은 Energetic과 Calm, Dark와 Bright를 축으로 한 사분면 판에서 점을 끌어 정해요. 바꿀 때마다 거의 바로 결과를 들려줘서 어떤 소리를 원하는지 말로 못 하는 사람도 만져 가며 찾을 수 있어요. 이미 만든 곡도 다시 돌릴 수 있고 Spin 사용량은 곡 생성 크레딧과 따로 계산돼요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "img": "https://techcrunch.com/wp-content/uploads/2026/12/08-quick-shelving.jpg?w=1024",
+          "alt": "책 표지 아래 읽고 싶음, 읽는 중, 완독, 중단 버튼이 놓인 Readwise Books 빠른 분류 화면",
+          "credit": "TechCrunch (Readwise)"
+        },
+        {
+          "t": "Readwise Books, Kindle과 Goodreads를 한 앱에",
+          "p": "Readwise가 17일 독서 기록 앱 겸 전자책 리더 Readwise Books를 베타에서 정식으로 내놨어요. Kindle 웹 리더로 읽은 책, 종이책 페이지를 찍은 사진, Audible 오디오북까지 한곳에서 기록하고 Goodreads와 StoryGraph의 책장도 가져와요. 읽은 단어 수, 속도, 몰입도 같은 통계를 보여 주되 숫자가 부담스러우면 끌 수 있어요. '관심 있음'과 '잠시 멈춤' 책장을 새로 두고, 본문 위로 바로 뜨는 각주와 종이를 넘기는 듯한 애니메이션도 넣었어요. 앱은 무료이고 할인 도서와 낭독 기능이 붙는 Books Plus는 연 44.99달러예요.",
+          "s": [
+            3
+          ]
+        },
+        {
+          "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/whatsapp-chat-bar.jpg?quality=82&strip=all",
+          "alt": "WhatsApp iOS 베타의 새 입력창 전후 비교 화면 두 장",
+          "credit": "9to5Mac (WABetaInfo)"
+        },
+        {
+          "t": "WhatsApp, iOS 입력창을 하나의 유리 상자로",
+          "p": "WhatsApp이 iOS 베타 테스터 일부에게 새 메시지 입력창을 시험하고 있어요. 첨부, 카메라, 보내기 버튼이 흩어져 있던 기존 배치를 Liquid Glass 상자 하나로 모았어요. 글을 쓰기 시작하면 입력칸이 바 전체 너비로 넓어지고 첨부와 스티커, 보내기 버튼은 그 아래 줄로 내려가요. 긴 메시지를 보내기 전에 다시 읽기 쉽게 하려는 변화예요. 지금은 TestFlight 버전에서만 보이고 정식 배포일은 아직 정해지지 않았어요.",
+          "s": [
+            4
+          ]
+        }
+      ],
+      "takeaway": [
+        "검색창보다 먼저 '여기 가실 거죠?'를 건네는 화면이 출발 화면의 기본이 되고 있어요.",
+        "말로 설명하기 어려운 취향은 슬라이더와 2축 판처럼 만지는 조작으로 받아 볼 만해요.",
+        "입력창이 글 쓰는 순간에만 넓어지면 버튼을 지우지 않고도 쓰는 공간을 키울 수 있어요."
+      ],
+      "sources": [
+        {
+          "label": "뉴시스 · 차가 빠를까, 지하철이 빠를까…네이버지도, '이동탭' 하나로 비교 끝",
+          "url": "https://www.newsis.com/view/NISX20261218_0003915336"
+        },
+        {
+          "label": "아이티데일리 · 네이버지도, 앱 개편…이동수단 비교·예약 일정 관리 지원",
+          "url": "https://www.itdaily.kr/news/articleView.html?idxno=243778"
+        },
+        {
+          "label": "TechCrunch · Suno's new Spin feature lets users remix AI music without writing prompts",
+          "url": "https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/"
+        },
+        {
+          "label": "TechCrunch · Readwise Books launches its all-in-one alternative to Kindle and Goodreads",
+          "url": "https://techcrunch.com/2026/12/17/readwise-books-launches-its-all-in-one-alternative-to-kindle-and-goodreads/"
+        },
+        {
+          "label": "9to5Mac · WhatsApp is testing a welcome redesign of its chat bar on iOS",
+          "url": "https://9to5mac.com/2026/12/18/whatsapp-is-testing-a-welcome-redesign-of-its-chat-bar-on-ios/"
+        }
+      ]
+    },
+    {
+      "id": "g-1219-basel",
+      "cat": "graphic",
+      "title": "강줄기가|글자 안으로|들어왔어요",
+      "lead": "그 땅의 지형을 글자 모양에 옮기는 작업이 잇따라 나왔어요. 바젤은 라인강 굽이를 B에 담았고 하와이 축제는 섬을 삼각형으로 그렸어요. 장소를 그림 대신 글자로 기억하게 해요.",
+      "minutes": 5,
+      "image": "https://media.creativeboom.com/a55d7591-62be-42c9-be2f-3b182e140a80/conversions/c91df5496b99bb39819e74f1d9c9affd0a652ea0-medium.webp",
+      "imageAlt": "라인강 풍경과 카페 사진 위에 큰 Basel 글자를 얹은 거리 포스터 네 장",
+      "imageCredit": "Creative Boom (Made Identity · Basel)",
+      "body": [
+        {
+          "t": "바젤, 라인강 굽이를 B 하나에 담았어요",
+          "p": "스위스 바젤이 12월 5일 새 도시 브랜드를 선보였어요. 관광청과 주 정부 기관이 따로 쓰던 로고들을 하나로 묶은 작업이에요. 취리히 스튜디오 Made Identity는 도시 한가운데를 휘감아 흐르는 라인강의 굽이를 대문자 B 윗부분의 곡선으로 옮겼어요. 스위스 서체 회사 Optimo와 함께 기존 서체 Basel Grotesk에 이 B를 더해 전용 서체 Basler Sans도 만들었어요. 곡선은 로고 밖으로도 나가요. 워드마크를 리본처럼 이어 붙인 캠페인 그래픽이나 물결 모양 은귀걸이 굿즈가 돼요. 기본색은 도시 깃발에서 온 검정과 흰색이에요. 포인트 색 세 가지는 구시가지의 사암이나 트램 같은 거리 풍경, 그리고 라인강에서 가져왔어요. 바젤 스쿨로 대표되는 스위스 타이포 전통 위에 강 하나만 얹어서 도시를 알아보게 한 셈이에요.",
+          "s": [
+            0
+          ]
+        },
+        {
+          "q": "바젤 스쿨과 스위스 스타일의 DNA를 라인강과 함께 엮었어요.",
+          "by": "Alexander Weis · Made Identity 크리에이티브 디렉터"
+        },
+        {
+          "img": "https://cdn.mos.cms.futurecdn.net/X6JqmtRNku343dXQH3As.jpg",
+          "alt": "A 자리에 빨간 삼각형 다섯 개가 박힌 하와이 축제 로고와 O를 강조한 코모 호수 축제 로고",
+          "credit": "Creative Bloq (Bill Sienkiewicz)"
+        },
+        {
+          "t": "하와이 축제, 다섯 섬이 A 자리에 앉았어요",
+          "p": "2027년 1월 15일부터 사흘간 하와이 코나에서 처음 열리는 Hawaiian Islands Comic Art Festival의 로고가 12월 16일 소개됐어요. Marvel 작가 Bill Sienkiewicz가 직접 그렸어요. 같은 주최사의 이탈리아 코모 호수 축제 로고와 글자체·색은 똑같이 맞추고, 지역을 드러내는 기호만 바꿨어요. 코모 로고가 호수처럼 둥근 O를 강조했다면 하와이 로고는 대부분의 A 자리에 빨간 삼각형을 넣었어요. 삼각형 다섯 개는 하와이의 큰 섬 다섯 개를 뜻하고, 뾰족한 모양은 화산섬이라는 지형까지 떠올리게 해요. 바젤이 글자 하나를 고쳤다면 여기선 같은 글자 체계에 장소마다 다른 도형을 갈아 끼웠어요. 시리즈 행사를 여러 도시에서 여는 브랜드라면 그대로 빌려 쓸 만한 구조예요.",
+          "s": [
+            1
+          ]
+        },
+        {
+          "q": "다섯 개의 삼각형은 하와이에서 가장 큰 다섯 섬을 뜻해요.",
+          "by": "Bill Sienkiewicz · 일러스트레이터"
+        },
+        {
+          "img": "https://m.itsnicethat.com/original_images/MiddleEarthMap.jpg?class=w1080",
+          "alt": "손글씨 지명과 산맥이 빼곡한 반지의 제왕 가운데땅 지도",
+          "credit": "It's Nice That (Daniel Reeve)"
+        },
+        {
+          "t": "가운데땅 지도는 글씨로 세운 세계예요",
+          "p": "반지의 제왕 1편이 25주년을 맞으면서, 영화 속 지도와 문서를 모두 손으로 쓴 뉴질랜드의 캘리그래퍼 Daniel Reeve가 다시 조명받고 있어요. 은행 프로그래머였던 그는 엘프 문자 견본을 보낸 일을 계기로 합류해 '지도 담당'이라는 별명까지 얻었어요. 호빗은 모음 위에 장식을 단 글씨, 드워프는 돌에 새긴 듯 각진 룬, 오크는 거친 도구로 긁은 글씨로 나눠 종족마다 다른 손을 만들었어요. 지도를 그릴 땐 먼저 이 지도가 그 세계에서 왜 존재하는지를 묻고, 여정과 상관없는 산맥이나 호수까지 채워 넣어 진짜 쓰이는 물건처럼 보이게 했어요. 앞의 두 사례가 지형을 글자 안에 넣었다면, 여기선 글씨체가 곧 그 땅에 누가 사는지를 말해 줘요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "img": "https://designcompass.org/wp-content/uploads/2026/12/Low-Poly-Helsinki-2-web-thumbnail-1024x768.jpg",
+          "alt": "픽셀 효과를 입힌 로우폴리 3D 헬싱키 도심과 트램",
+          "credit": "디자인 나침반 (wyozi · Low Poly Helsinki)"
+        },
+        {
+          "t": "헬싱키, 도시 데이터를 픽셀 풍경으로",
+          "p": "개발자 wyozi가 만든 웹 지도 Low Poly Helsinki는 헬싱키시가 공개한 3D 건물 모형 위에 트램과 버스의 실시간 위치를 겹쳐 보여 줘요. 원본 모형의 거친 다각형을 감추지 않고 화면 전체에 픽셀 효과를 입혀서, 대성당의 초록 돔과 지붕선이 작은 계단처럼 보여요. 데이터의 어긋남이 오히려 그림의 개성이 된 거예요. 계절과 시간대를 바꾸면 여름 낮부터 겨울밤까지 하늘빛과 창문 불빛이 달라져요. 바젤이나 하와이처럼 지형을 기호로 줄이진 않았지만, 실제 도시의 모양을 정해진 그래픽 문법 하나로 통일했다는 점에선 같은 방향이에요.",
+          "s": [
+            3
+          ]
+        },
+        {
+          "h": "왜 다시 지도일까"
+        },
+        {
+          "p": "한 지역의 이야기를 담는 쉬운 방법은 랜드마크 사진이나 일러스트였어요. 이번 사례들은 그 대신 지형의 선 하나를 골라 글자 속에 넣었어요. 바젤은 여러 기관 로고를 하나로 묶어야 했고, 하와이 축제는 코모 호수 축제와 한 가족처럼 보여야 했어요. 둘 다 이미 정해진 서체 체계를 지키면서 장소의 차이를 드러내야 했고, 그래서 글자 한 획이나 도형 하나만 바꾸는 방식을 고른 것으로 보여요. 이런 장치는 앱 아이콘처럼 작은 크기에서도 살아남는다는 장점이 있어요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "p": "지역 서비스나 오프라인 행사 브랜딩에 바로 써 볼 만해요. 지도에서 그 동네를 대표하는 선 하나(강, 해안선, 도로)를 따서 로고 첫 글자의 한 획으로 바꿔 보세요. 여러 지점을 운영한다면 하와이 축제처럼 서체는 고정하고 지점별 도형만 바꾸는 체계가 관리하기 편해요. 포인트 색도 바젤처럼 그 도시의 재료(돌, 교통수단, 물)에서 뽑으면 설명이 필요 없는 팔레트가 돼요. 다만 지형 모양은 현지 사람이 아니면 알아보기 어려워서, 캠페인 문구나 사진이 뒤를 받쳐 줘야 의미가 전해져요.",
+          "s": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "q": "그림을 더하지 않아도 획 하나가 그 땅을 기억하게 해요."
+        }
+      ],
+      "takeaway": [
+        "지역 브랜드라면 지도에서 대표 선 하나를 골라 글자 획으로 바꿔 보세요.",
+        "여러 도시용 시리즈는 서체를 고정하고 장소마다 도형만 갈아 끼우면 돼요.",
+        "포인트 색은 그 도시의 돌, 교통수단, 물에서 뽑아 보세요.",
+        "글씨체만으로도 누가 사는 곳인지 말할 수 있어요."
+      ],
+      "sources": [
+        {
+          "label": "Creative Boom · Made Identity brings the bend of the Rhine into Basel's new city brand",
+          "url": "https://www.creativeboom.com/news/made-identity-brings-the-bend-of-the-rhine-into-basels-new-city-brand/"
+        },
+        {
+          "label": "Creative Bloq · Bill Sienkiewicz's Hawaiian Islands Comic Art Festival is a tribute to lettering and geography",
+          "url": "https://www.creativebloq.com/news/bill-sienkiewiczs-hawaiian-islands-comic-art-festival-is-a-tribute-to-lettering-and-geography"
+        },
+        {
+          "label": "It's Nice That · Meet the calligrapher and map-maker behind The Lord of the Rings",
+          "url": "https://www.itsnicethat.com/features/daniel-reeve-lord-of-the-rings-calligrapher-cartographer-typography-graphic-design-illustration-spotlight-071226"
+        },
+        {
+          "label": "디자인 나침반 · 로우폴리 헬싱키, 실시간 트램을 따라가는 3D 도시 지도",
+          "url": "https://designcompass.org/2026/12/14/low-poly-helsinki-live-transit-map/"
+        }
+      ]
+    },
+    {
+      "id": "m-1219-ungiven-gift",
+      "cat": "marketing",
+      "title": "연말 광고가|선물을 뒤집어요",
+      "lead": "선물 받기 버튼을 일부러 어렵게 만들고, 선물 대신 식탁을 쇼윈도에 올려요. 올해 연말 광고들은 선물을 더 크게 보여 주지 않고 선물이라는 약속 자체를 비틀어요.",
+      "minutes": 5,
+      "image": "https://image.adsoftheworld.com/t7hrvcxkh988y0kfw9lxslm8eedu",
+      "imageAlt": "Legora 로고 옆에 '받을 수 없는 선물'이라는 제목이 있고, 비밀번호 규칙과 캡차, 대기 번호 화면이 화살표로 이어진 콜라주",
+      "imageCredit": "Ads of the World · Legora",
+      "body": [
+        {
+          "t": "Legora는 선물 받기를 일부러 어렵게 만들었어요",
+          "p": "법률 AI 회사 Legora는 올해 고객에게 보낼 선물 예산을 미국과 영국의 무료 법률 지원 단체 다섯 곳에 돌려 75만 달러를 기부했어요. 고객에게는 링크 하나만 보냈어요. 화면에는 '기부를 응원해요'와 '그래도 선물을 받을래요' 버튼이 나란히 놓여요. 기부 쪽은 한 번 누르면 끝나요. 선물 쪽을 고르면 17자 이상에 열대 과일 이름까지 들어가야 하는 비밀번호, 유럽에 없는 다리를 고르라는 캡차, 끝없는 약관 체크박스, 대기 번호 19번이 차례로 나와요. 단계마다 기부 버튼은 점점 커지고 선물 버튼은 점점 작아져요. 사람들이 지긋지긋해하는 다크 패턴을 거꾸로 써서 메시지를 전한 셈이에요. 다만 원래 기사를 쓴 법률 전문 기자는 페이지가 좀 헷갈린다는 반응을 남겼어요. 실제로 어느 버튼을 눌러도 기부 금액은 바뀌지 않아요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "img": "https://campaignbrief.com/wp-content/uploads/2026/12/OT_01_ChristmasPresence_HERO.jpg",
+          "alt": "밤의 옥스퍼드 스트리트, 붉은 조명 아래 '가장 큰 선물은 함께 있는 것'이라는 문구가 걸린 쇼윈도 안에서 가족 식사 연극이 열리고 사람들이 모여 구경하는 모습",
+          "credit": "Campaign Brief · OpenTable"
+        },
+        {
+          "t": "OpenTable은 쇼윈도에 선물 대신 식탁을 올렸어요",
+          "p": "식당 예약 앱 OpenTable은 12월 7일부터 사흘 동안 런던 옥스퍼드 스트리트의 매장 쇼윈도에 하룻밤 만에 식당을 차렸어요. 그 안에서 배우들이 저녁마다 45분짜리 가족 크리스마스 식사를 세 번씩 연기했어요. 오랜만의 재회, 깜짝 임신 발표, 단체 사진을 찍으려는 소동까지 이어져요. 쇼윈도 위에는 '가장 큰 선물은 함께 있는 것'이라는 문구를 걸었어요. 선물을 고르러 나온 쇼핑 인파 한가운데에 선물이 아닌 장면을 보여 준 셈이에요. 창 안쪽 QR 코드로 바로 자리를 예약하게 했고 사흘 동안 약 1만 명이 멈춰 서서 구경했어요. Legora가 화면 속 버튼으로 선물을 밀어냈다면 OpenTable은 거리의 쇼윈도로 같은 말을 해요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "q": "선물은 쉬운 부분이에요. 중요한 건 식탁에 함께 있는 거예요.",
+          "by": "Jason Yeung · OpenTable 국제 마케팅 부사장"
+        },
+        {
+          "img": "https://contentgrip-media.b-cdn.net/featured/zoetwix-louis-tomlinson-christmas.webp",
+          "alt": "크리스마스트리 옆에 선 Louis Tomlinson과 머리가 반으로 갈라진 눈사람 조명 장식",
+          "credit": "Content Grip · Twix"
+        },
+        {
+          "t": "Twix는 못 받은 선물을 돈으로 보상해요",
+          "p": "Twix는 영국에서 12월 24일부터 26일 사이에 태어난 사람들을 위한 '크리스마스 보상 제도'를 열었어요. 생일 선물과 크리스마스 선물을 하나로 퉁쳐 받아 온 억울함을 갚아 준다는 설정이에요. 자체 조사로 그 손해를 한 해 64.38파운드로 계산했고, 마이크로사이트에서 신청한 300명에게 이 금액과 초콜릿, 생일 소품을 담은 꾸러미를 보내요. 서른 살까지 쌓인 손해를 뜻하는 1,931.40파운드는 추첨으로 한 명에게 줘요. 크리스마스이브에 태어난 가수 Louis Tomlinson이 직접 얼굴로 나섰어요. 두 개가 하나보다 낫다는 Twix의 오랜 메시지를 두 개짜리 포장 대신 두 번 받아야 할 선물로 바꿔 말한 점이 영리해요. 영상 속 눈사람 장식도 머리가 반으로 갈라져 있어요.",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "img": "https://campaignbrief.com/wp-content/uploads/2026/12/RHUBI_CAN_375ML_combine.jpg",
+          "alt": "분홍 배경에 놓인 크림색 맥주캔 두 개, 한쪽에는 문 뒤에서 손가락을 드는 빨간 선 그림, 다른 쪽에는 'OPEN WHEN CLOSED'라는 큰 글씨와 짧은 편지",
+          "credit": "Campaign Brief · RHUBI"
+        },
+        {
+          "t": "RHUBI는 팔지 않는 맥주를 바텐더에게만 건넸어요",
+          "p": "호주 대황 리큐어 브랜드 RHUBI는 연말 대목을 버티는 바텐더에게 감사 선물로 한정판 라거를 만들었어요. 캔 윗부분에는 '판매용 아님, 바텐더 전용'이라고 적었어요. 앞면에는 문 뒤에 숨어 손가락 욕을 날리는 사람을 빨간 선 하나로 그렸고, 뒷면에는 '문 닫으면 따세요'라는 큰 글씨 아래 짧은 편지를 넣었어요. 편지는 깊은 한숨과 멍한 눈빛에 잘 어울린다는 농담으로 끝나요. 캔 전체가 업계 사람들만 알아듣는 농담인 셈이에요. 퀸즐랜드, 뉴사우스웨일스, 빅토리아의 바에 맞춤 포장 6팩으로 보냈고, 직원 휴게실용으로 뜯어 가는 응원 포스터도 같이 만들었어요. 광고비 없이도 여러 나라 업계 사람들이 영상을 퍼 날랐어요. 앞의 사례들이 손님에게 줄 선물을 비틀었다면 RHUBI는 선물 받는 사람을 손님 반대편으로 옮겼어요.",
+          "s": [
+            5
+          ]
+        },
+        {
+          "h": "선물을 비틀면 무엇이 달라지나"
+        },
+        {
+          "p": "네 사례 모두 연말이면 누구나 떠올리는 선물이라는 약속을 그대로 쓰지 않아요. 선물 받기 버튼을 괴롭게 만들고, 선물 대신 식사 장면을 보여 주고, 퉁쳐진 선물을 돈으로 계산하고, 선물 받는 사람을 바꿔요. 연말 광고가 쏟아지는 시기에는 더 큰 선물보다 익숙한 공식에서 한 칸 비켜선 장면이 기억에 남을 가능성이 커요. 그 비틀기를 버튼, 쇼윈도, 영수증 같은 금액, 캔 라벨처럼 손에 잡히는 장치에 담았다는 점도 같아요.",
+          "s": [
+            0,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "q": "해마다 크리스마스에 태어난 수천 명의 영국인이 '합친 선물'이라는 끔찍한 부당함을 겪어요.",
+          "by": "Matt Gay · adam&eve\\TBWA 크리에이티브 총괄"
+        },
+        {
+          "p": "디자이너가 바로 가져갈 만한 건 Legora의 버튼 설계예요. 연말 기부나 구독 캠페인 화면에서 두 선택지를 놓고 단계마다 버튼 크기와 무게를 조금씩 바꾸면 말 한마디 없이 어느 쪽을 권하는지 드러나요. RHUBI처럼 패키지 뒷면을 제품 설명 대신 받는 사람에게 쓰는 편지로 채워 보는 것도 좋아요. Twix처럼 막연한 서운함을 64.38파운드 같은 구체적인 숫자로 바꾸면 이벤트 페이지의 첫 화면이 단단해져요.",
+          "s": [
+            0,
+            3,
+            5
+          ]
+        },
+        {
+          "p": "한계도 있어요. 일부러 불편한 화면은 농담인 줄 모르면 그냥 불편한 화면이에요. Legora 페이지를 본 기자도 왜 이렇게 헷갈리게 만들었는지 모르겠다고 했어요. 비틀기가 통하려면 선택지가 무엇인지는 첫 화면에서 분명히 보여 줘야 해요.",
+          "s": [
+            1
+          ]
+        }
+      ],
+      "takeaway": [
+        "누구나 아는 공식을 크게 키우기보다 한 칸 비틀어야 연말 광고 사이에서 눈에 띄어요",
+        "버튼 크기와 단계를 바꾸는 것만으로도 화면이 스스로 메시지를 말하게 할 수 있어요",
+        "막연한 감정을 구체적인 숫자나 짧은 편지로 바꾸면 캠페인이 손에 잡혀요"
+      ],
+      "sources": [
+        {
+          "label": "Ads of the World · Legora · The Unclaimable Gift",
+          "url": "https://www.adsoftheworld.com/campaigns/the-impossible-gift"
+        },
+        {
+          "label": "LawSites · Legora's holiday gift to pro bono: $750,000",
+          "url": "https://www.lawnext.com/2026/12/legoras-holiday-gift-to-pro-bono-750000.html"
+        },
+        {
+          "label": "Campaign Brief · OpenTable turns a London shop window into live festive theatre",
+          "url": "https://campaignbrief.com/opentable-turns-a-london-shop-window-into-live-festive-theatre-with-christmas-presence-via-2045/"
+        },
+        {
+          "label": "Ads of the World · Twix · Christmas Compensation Scheme",
+          "url": "https://www.adsoftheworld.com/campaigns/christmas-compensation-scheme"
+        },
+        {
+          "label": "Content Grip · TWIX and Louis Tomlinson offer 300 gifts for Christmas birthdays",
+          "url": "https://www.contentgrip.com/twix-louis-tomlinson-christmas/"
+        },
+        {
+          "label": "Campaign Brief · RHUBI shouts bartenders a limited edition lager",
+          "url": "https://campaignbrief.com/rhubi-shouts-bartenders-a-limited-edition-lager-to-say-thanks-for-dealing-with-xmas-revellers-in-new-campaign-via-princess-a-creative-company/"
+        }
+      ]
+    },
+    {
+      "id": "t-1219-sauna",
+      "cat": "trend",
+      "title": "2030이|술집 대신|사우나로 가요",
+      "lead": "한강에 처음 생기는 무료 야외 사우나가 10분 만에 매진되고 예약권이 7만 원에 팔렸어요. 퇴근길 술자리 대신 땀 빼러 가는 2030이 목욕탕 지도를 다시 그리고 있어요.",
+      "minutes": 5,
+      "image": "https://img.hankyung.com/photo/202612/01.46683069.1.jpg",
+      "imageAlt": "나무 벽 사우나 안에서 수건을 머리에 쓴 젊은 여성들이 둘러앉아 웃고 있는 모습",
+      "imageCredit": "한국경제 (여의도 메리어트 호텔 제공)",
+      "body": [
+        {
+          "t": "무료 사우나가 10분 만에 동났어요",
+          "p": "서울윈터페스티벌이 올해 처음 꺼낸 카드는 한강 나이트 사우나예요. 24일부터 31일까지 뚝섬한강공원 청담대교 아래에 사우나 6동을 세우고 핀란드 대사관과 손잡고 핀란드식으로 운영해요. 하루 6회, 회차당 70명까지 들어가고 값은 공짜예요. 그런데 10일 오후 4시에 연 사전 예약이 10여 분 만에 전 회차 마감됐어요. 18일 오후 2시에 취소분 재예약을 열었고 현장에서도 회차마다 16장을 선착순으로 나눠 줄 예정이에요. 첫날 첫 회 현장 접수는 오후 3시 45분에 시작하니 그 앞에 줄이 생길 가능성이 커요.",
+          "s": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "img": "https://image.ajunews.com/content/image/2026/12/16/20261216142741837040.jpg",
+          "alt": "중고거래 앱에 한강 나이트 사우나 2인 예약권이 7만 원에 올라와 판매 완료된 화면과 주최 측 암표 안내문",
+          "credit": "아주경제 (중고플랫폼 화면·인스타그램 캡처)"
+        },
+        {
+          "t": "공짜 표에 웃돈이 붙었어요",
+          "p": "16일 중고거래 앱에는 한강 나이트 사우나 예약권을 판다는 글이 여러 건 올라왔고 그중 2인 예약권은 7만 원에 '판매 완료'가 찍혔어요. 공짜 행사 표가 콘서트 티켓처럼 팔린 셈이에요. 주최 측은 15일 공식 인스타그램에 암표 안내문을 올리고 모든 참가자의 신분증을 확인하겠다고 했어요. 양도는 배우자나 가족에게만 무상으로 허용하고 부정 거래로 생긴 피해는 보상하지 않는대요. 서울시도 처음 여는 행사인 데다 젊은 세대 사이에서 사우나 인기가 워낙 높아 생긴 일로 보고 있어요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "img": "https://img.hankyung.com/photo/202612/01.46683266.1.jpg",
+          "alt": "붉은 조명이 켜진 나무 계단식 사우나 안에 한 사람이 홀로 앉아 있는 모습",
+          "credit": "한국경제 (우사나 사우나 하우스 제공)"
+        },
+        {
+          "t": "퇴근하면 '퇴사'하러 가요",
+          "p": "요즘 사우나판의 유행어는 '퇴사'예요. 회사를 그만두는 게 아니라 퇴근하고 사우나에 간다는 뜻이에요. 이 말을 퍼뜨린 크리에이터 '고독한사우너' 김지선 씨(33)는 지난해 입장료로만 약 700만 원을 썼고 인스타그램 팔로어는 9개월 만에 11만 명을 넘었어요. 혼자 조용히 땀 빼는 1인 사우나도 떴어요. 네이버 '1인 사우나' 검색량은 지난해 8월 2,050건에서 올해 7월 1만 2,000건으로 약 6배가 됐고 검색한 사람의 71.1%가 2030이에요. 방배동의 한 프라이빗 사우나는 90분에 8만 9,000원으로 서울 목욕탕 평균 요금의 8배인데도 예약이 차요. 한강 사우나가 '다 같이'라면 이쪽은 '나 혼자'의 사우나예요.",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "q": "다른 사람들이 술 마시는 재미로 산다면 저는 사우나 가는 재미로 살아요.",
+          "by": "김지선 · 사우나 크리에이터 '고독한사우너'"
+        },
+        {
+          "img": "https://ecn.edailystatic.com/data/ecn/image/2026/12/01/ecn20261201000093.1280x.0.jpg",
+          "alt": "남대문시장 잡화점에서 방문객들이 걸려 있는 알록달록한 사우나 모자를 들춰 보는 모습",
+          "credit": "이코노미스트 (강예슬 기자)"
+        },
+        {
+          "t": "때수건이 오픈런 굿즈가 됐어요",
+          "p": "사우나에 들고 가는 물건도 덩달아 귀해졌어요. 29CM에선 올해 1~11월 사우나 관련 상품 거래액이 지난해 같은 기간보다 32배 넘게 늘었고 때수건 검색량도 3.7배 뛰었어요. 지난달 20~21일 논현동에서 열린 '목욕마켓2'에는 목욕 좋아하는 478명이 직접 골라 뽑은 45개 브랜드가 나왔는데 5월 1회 때보다 3배 커진 판에서도 오픈런과 조기 품절이 이어졌어요. 12월 1일 남대문시장 잡화점에선 머리를 열기에서 지켜 주는 '사우나 햇'을 들춰 보는 손님들도 보였어요. 전국 사우나 5,500곳을 별점과 후기로 모아 둔 앱 '모두의 사우나'까지 생겼어요. 땀 빼는 일이 이제 장비 고르고 맛집 찾듯 즐기는 취미가 된 거예요.",
+          "s": [
+            4,
+            5
+          ]
+        },
+        {
+          "img": "https://img.hankyung.com/photo/202612/01.46687413.1.jpg",
+          "alt": "대나무가 심긴 테라스에서 가운을 입은 투숙객이 나무 욕조에 발을 담그고 앉아 있는 리조트 사우나 객실",
+          "credit": "한국경제 (이랜드 제공)"
+        },
+        {
+          "t": "한증막도 리조트도 주말이 꽉 찼어요",
+          "p": "어르신 공간이던 한증막에도 젊은 손님이 들어찼어요. 일산황토마루한증막 남경희 대표는 지난 10년 중 올해 젊은 손님이 가장 많았다고 해요. 5월이면 꺾이던 여름 매출이 그대로였고 가을 방문객은 지난겨울보다 많았대요. 7대 3이던 여자와 남자 손님 비율도 5대 5가 됐는데 운동 끝나고 몸을 풀러 오는 젊은 남자 손님이 늘어서예요. 아예 사우나를 목적지로 잡는 여행도 생겼어요. 켄싱턴리조트 지리산하동의 사우나 객실은 11월까지 주말마다 만실이었고 12월 주말 예약률도 97%를 넘었어요.",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "h": "왜 하필 지금일까"
+        },
+        {
+          "p": "목욕탕은 원래 사라지던 곳이에요. 전국 목욕장은 2000년 9,950곳에서 지난해 5,668곳으로 반 가까이 줄었어요. 그런데 올해 1~10월엔 새로 문 연 곳이 215곳으로 문 닫은 128곳보다 많았어요. 신규가 폐업을 앞선 건 23년 만이에요. 서울도 1~11월 신규 43곳이 폐업 32곳을 넘어 2017년 이후 처음 흐름이 뒤집혔어요. 남경희 대표는 요즘 아파트엔 몸을 데울 공간이 없고 욕조까지 뜯어내는 집이 늘어난 게 크다고 봐요. 집에서 못 하는 일을 하러 밖으로 나가는 셈이에요.",
+          "s": [
+            4,
+            5
+          ]
+        },
+        {
+          "p": "더 큰 이유는 쉬는 방식이 바뀐 데 있어요. 업계에선 바깥 자극을 끊어 내려는 '디지털 디톡스' 수요가 열풍을 이끈다고 봐요. 땀 흘리는 동안만큼은 알림도 단톡방도 잠시 멀어지니까요. 제니나 수지가 운동 뒤 사우나와 냉수욕을 하는 사진을 올린 것도 불을 지폈어요. 고독한사우너는 사람들이 이제 노는 시간에도 뭘 해내기보다 잘 쉬는 걸 더 귀하게 여긴다고 말해요. 술자리처럼 누구 눈치를 볼 필요도 없고 다음 날 숙취도 없어요.",
+          "s": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "q": "아무것도 하지 않아도 된다는 게 사우나의 매력이에요.",
+          "by": "김지선 · 사우나 크리에이터 '고독한사우너'"
+        },
+        {
+          "p": "물론 싼 취미는 아니에요. 프라이빗 사우나는 90분에 10만 원 가까이 받고 공짜 한강 사우나마저 웃돈 경쟁이 붙었어요. 쉬려고 간 곳에서 또 예약 전쟁을 치르는 아이러니도 있어요. 그래도 사람들이 기꺼이 줄을 서는 건 땀을 빼는 한 시간만큼은 아무도 나에게 뭘 요구하지 않기 때문일 가능성이 커요.",
+          "s": [
+            0,
+            3
+          ]
+        }
+      ],
+      "takeaway": [
+        "공짜 행사 표가 7만 원에 팔릴 만큼 지금 가장 구하기 어려운 건 제대로 쉬는 한 시간이에요.",
+        "사라지던 동네 목욕탕은 '혼자, 조용히, 폰 없이'라는 새 이유를 얻고 23년 만에 다시 늘기 시작했어요.",
+        "사람들은 지금 무언가를 해내는 즐거움보다 아무것도 안 해도 되는 시간에 기꺼이 지갑을 열어요."
+      ],
+      "sources": [
+        {
+          "label": "아주경제 · 10분 만에 동난 무료 '한강 나이트 사우나'…중고거래선 예약권 7만원",
+          "url": "https://www.ajunews.com/view/20261216141450246"
+        },
+        {
+          "label": "제민일보 · 한강 나이트 사우나, 현장 몫 회차당 16장…24일 뚝섬 첫날 오후 3시 45분 접수",
+          "url": "https://www.jemin.com/news/articleView.html?idxno=853048"
+        },
+        {
+          "label": "YTN · 'MZ 사우나 열풍' 한강까지…야외 사우나 하루 300명, 딱 일주일만",
+          "url": "https://www.ytn.co.kr/_ln/0103_202611301312557540"
+        },
+        {
+          "label": "한국경제 · 아재들만 가는 곳인 줄 알았는데…2030 직장인 푹 빠진 취미",
+          "url": "https://www.hankyung.com/article/202612011967i"
+        },
+        {
+          "label": "중앙일보(미주중앙일보) · \"오늘도 '퇴사'하러 갑니다\"…옷 훌훌 벗은 MZ들 푹 빠진 이곳",
+          "url": "https://www.koreadaily.com/article/20261211130040478"
+        },
+        {
+          "label": "이코노미스트 · 퇴근 후 술잔 대신 목욕바구니 든다…MZ가 빠진 '사우나 힐링'",
+          "url": "https://economist.co.kr/article/view/ecn202612130008"
+        }
+      ]
+    },
+    {
+      "id": "ai-1219-split",
+      "cat": "ai",
+      "title": "AI가 앞뒤로|일을 나눠요",
+      "lead": "AI 모델이 혼자 다 하지 않아요. 빠른 모델이 앞에서 대화를 이어 가고 무거운 생각은 뒤의 큰 모델에 넘겨요. 요 며칠 나온 모델들이 모두 이 분업을 내세웠어요.",
+      "minutes": 6,
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill",
+      "imageAlt": "휴대폰 카메라로 컵을 비추며 ChatGPT 음성과 영상 대화를 하는 모습",
+      "imageCredit": "OpenAI",
+      "body": [
+        {
+          "t": "ChatGPT는 보고 듣다가 어려운 건 넘겨요",
+          "p": "OpenAI가 18일 GPT-Live-1.2를 내놨어요. 휴대폰 카메라나 공유한 화면을 보면서 동시에 듣고 말하는 음성 모델이에요. 메뉴판 번역이나 가구 조립 안내를 말로 주고받으며 받을 수 있어요. 눈여겨볼 건 일하는 방식이에요. 이 모델은 말과 영상을 계속 받으면서 바로 답할지 아니면 더 복잡한 추론을 OpenAI의 큰 모델에 넘길지를 스스로 정해요. HubSpot은 말로 한 요청 80개 중 79개를 자사 CRM 도구로 제대로 넘겼다고 밝혔어요. 개발자용 API에는 얼마나 빨리 대답할지 정하는 speech_eagerness 값이 생겼어요. 올리면 주고받기가 빨라지고 내리면 사용자가 생각할 틈이 생겨요. Hacker News에서는 355점을 받았고 영상을 계속 보다가 묻지 않아도 달라진 점을 알려 준다는 사용 후기가 올라왔어요.",
+          "s": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "q": "빠른 모델은 대화를 놓지 않고 큰 모델은 뒤에서 생각해요. 그래서 사용자는 기다리지 않아요."
+        },
+        {
+          "img": "https://thinkingmachines.ai/news/inkling-interaction/media/parallel-output-poster.jpg",
+          "alt": "소파에 앉아 노트북에 말로 아이디어를 설명하는 사람",
+          "credit": "Thinking Machines"
+        },
+        {
+          "t": "Inkling은 말하면서 일을 갈라 보내요",
+          "p": "Mira Murati가 이끄는 Thinking Machines는 17일 실시간 모델 Inkling Interaction을 제한 공개했어요. 항상 켜진 채로 보고 들으면서 지금 말할지 조용히 있을지를 상황에 맞춰 정해요. 어려운 일이 생기면 대화를 멈추지 않고 짧은 갈래를 떼어 뒤쪽 에이전트에 맡겨요. 갈래를 여는 데는 토큰 하나만 쓰고 결과가 오면 대화 흐름에 다시 합쳐요. 데모에서는 말로 꺼낸 아이디어 하나를 차트, 3D 모델, 웹페이지로 한꺼번에 만들었어요. GPT-Live-1.2가 큰 모델 하나에 일을 넘긴다면 Inkling은 여러 일을 동시에 굴리는 쪽이에요. 한계도 스스로 밝혔어요. 의도가 분명해도 사용자가 말을 마칠 때까지 일을 미루는 경우가 많고 영상은 1초에 한 번만 봐서 빠른 움직임을 놓칠 수 있어요.",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "t": "Gemini Helium은 뒤에서 뛰는 일꾼으로 나왔어요",
+          "p": "구글은 18일 Gemini Helium을 공개했어요. 큰 모델로는 너무 느리거나 비싼 반복 작업과 도구 호출을 맡으라고 만든 모델이에요. 구글이 내세운 그림도 분업이에요. Gemini Neon 같은 큰 모델이 계획을 세우면 Helium 여러 개가 동시에 돌며 자료 조사나 파일 찾기를 맡아요. 입력 100만 토큰당 1.5달러로 Neon의 절반 값이고 에이전트 과제는 이전 모델 Hydrogen보다 중앙값 기준 43% 빨리 끝냈어요. 새 Gemini 에이전트의 기본 모델도 Helium으로 바뀌어요. 앞의 두 사례가 대화하는 앞단을 가볍게 했다면 Helium은 뒷단 일꾼을 가볍게 만든 셈이에요. Hacker News에서는 원소 이름을 붙인 작명 이야기가 대부분이었지만 속도가 중요한 다중 에이전트 작업에서는 구글 모델 중 가장 나았다는 후기도 나왔어요.",
+          "s": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "t": "누가 앞에 서느냐가 성적을 갈라요",
+          "p": "분업이 실제로 남는 장사인지 보여 주는 실험도 있어요. Perplexity는 15일 강한 모델 Gemini 4 Neon이 이끌고 값싼 DeepSeek V4.1 Flash에 하위 작업을 넘기게 한 결과를 공개했어요. 158개 에이전트 과제에서 53.1%를 맞혀 Neon 혼자일 때(53%)와 거의 같았는데 과제당 비용은 6.32달러에서 3.32달러로 줄었어요. 과제마다 모델 하나를 골라 주는 자동 라우터 두 개는 41% 안팎에 그쳤어요. 역할을 바꿔 값싼 모델이 이끌게 하자 점수는 33.5%로 떨어졌어요. 리서치 과제에서는 값싼 모델이 90% 넘는 차례를 처리했고 강한 모델은 계획과 검토만 쥐었어요.",
+          "s": [
+            8,
+            9
+          ]
+        },
+        {
+          "q": "약한 모델이 앞에 서면 막힌 걸 알아채고 무엇을 물을지 정하고 답을 검토하는 일까지 해야 해요.",
+          "by": "Perplexity · 연구 블로그"
+        },
+        {
+          "h": "AI 기능을 디자인한다면"
+        },
+        {
+          "p": "분업이 한꺼번에 나온 건 빠른 반응과 깊은 생각을 한 모델로 다 잡기 어렵기 때문일 가능성이 커요. Meta도 18일 공개한 Muse Realtime Voice를 음성 모델이 말을 이어 가는 동안 텍스트 모델이 무거운 일을 맡는 구조로 설명했어요. 비용도 한몫해요. Perplexity 실험의 분업은 같은 점수를 절반 값에 냈고 Helium은 큰 모델 Neon의 절반 값이에요.",
+          "s": [
+            5,
+            9,
+            10
+          ]
+        },
+        {
+          "p": "디자이너가 챙길 건 세 가지예요. 첫째로 지금 대답하는 쪽과 뒤에서 도는 일을 화면에서 따로 보여 주세요. 대화는 이어지는데 뒤에서 무슨 일이 몇 개 돌고 있는지 모르면 사용자는 불안해요. Inkling처럼 여러 갈래가 동시에 돌 때는 진행 중인 일을 작은 카드로 쌓아 두고 끝나면 대화 안에서 알려 주는 방식이 어울려요. 둘째로 대답 속도는 사용자가 고르게 하세요. GPT-Live-1.2의 speech_eagerness처럼 빠른 주고받기와 생각할 틈 사이를 설정으로 열어 두면 좋아요. 셋째로 일을 넘겼다는 신호를 남기세요. 빠른 모델의 즉답과 큰 모델이 검토한 답은 믿을 만한 정도가 다르니 표시를 달리할 만해요.",
+          "s": [
+            0,
+            3,
+            8
+          ]
+        },
+        {
+          "p": "한계도 있어요. OpenAI는 GPT-Live-1.2가 빠른 움직임을 놓치거나 작은 글씨를 잘못 읽고 사용자가 건너뛴 단계를 했다고 말할 수 있다고 밝혔어요. Inkling도 흐릿한 글자를 읽지 못한다고 하지 않고 지어낼 수 있어요. 카메라로 단계를 안내하는 기능이라면 단계마다 사용자가 직접 확인하는 버튼을 두는 편이 안전해요. 분업이 늘 이득인 것도 아니에요. 에이전트 팀이 효과를 본 비교는 네 번 중 한 번뿐이었다는 조사도 있어요.",
+          "s": [
+            0,
+            3,
+            8
+          ]
+        }
+      ],
+      "takeaway": [
+        "AI 화면은 지금 대답하는 쪽과 뒤에서 일하는 쪽을 나눠 보여 줘야 해요.",
+        "대답 속도와 기다리는 시간은 사용자가 고르는 설정으로 열어 두세요.",
+        "빠른 즉답과 검토를 거친 답은 표시를 달리해 믿을 만한 정도를 알려 주세요."
+      ],
+      "sources": [
+        {
+          "label": "OpenAI · Introducing GPT-Live-1.2 with full-duplex video",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+        },
+        {
+          "label": "TechCrunch · OpenAI adds live video chat to ChatGPT",
+          "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+        },
+        {
+          "label": "Hacker News · GPT-Live-1.2 with full-duplex video",
+          "url": "https://news.ycombinator.com/item?id=50953208"
+        },
+        {
+          "label": "Thinking Machines · Inkling Interaction",
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/"
+        },
+        {
+          "label": "TechCrunch · Thinking Machines launches its real-time AI model in limited preview",
+          "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
+        },
+        {
+          "label": "Google · Introducing Gemini Helium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "label": "The Decoder · Google launches Gemini Helium, a fast new AI model for everyday work and AI agents",
+          "url": "https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/"
+        },
+        {
+          "label": "Hacker News · Gemini Helium",
+          "url": "https://news.ycombinator.com/item?id=50953587"
+        },
+        {
+          "label": "The Decoder · Perplexity says pairing a strong AI with a cheap one beats automatic model routers",
+          "url": "https://the-decoder.com/perplexity-says-pairing-a-strong-ai-with-a-cheap-one-beats-automatic-model-routers-on-agent-tasks/"
+        },
+        {
+          "label": "Perplexity · Collaboration beats routing",
+          "url": "https://www.perplexity.ai/hub/blog/collaboration-beats-routing"
+        },
+        {
+          "label": "The Decoder · Meta's new voice model keeps talking while a text model does the heavy lifting",
+          "url": "https://the-decoder.com/metas-new-voice-model-keeps-talking-while-a-text-model-does-the-heavy-lifting/"
+        }
+      ]
+    },
+    {
+      "id": "p-1219-streak",
+      "cat": "product",
+      "title": "연속 기록은|끊겨도 괜찮아요",
+      "lead": "매일 들어오게 하는 연속 기록은 잃을까 봐 지키는 장치예요. 그런데 잘 되는 앱은 끊기지 않게 막기보다 끊겨도 다시 오게 설계해요. 다섯 사례로 그 방법을 살펴봐요.",
+      "minutes": 6,
+      "image": "https://cdn.sanity.io/images/7b5292cr/production/8072b4c296475f523ebb765e28f51806c3cbe1f4-4134x4134.png?rect=0,982,4134,2170&w=1200&h=630&fit=crop",
+      "imageAlt": "밤하늘 아래 한 사람이 작은 불꽃을 두 손으로 감싸 지키는 일러스트",
+      "imageCredit": "Mobbin · 일러스트 María Medem",
+      "body": [
+        {
+          "t": "859개 연속 기록 화면이 기대는 건 두려움이에요",
+          "p": "Mobbin은 연속 기록 화면 859개를 모아 사람을 붙잡는 장치를 네 가지로 나눴어요. 스스로 한 약속처럼 느끼게 하는 문구, 빈칸을 채우고 싶게 만드는 달력, 내가 안 오면 시무룩해지는 캐릭터, 잃을까 봐 겁나게 하는 경고예요. 그런데 습관 연구에선 하루 빠져도 습관이 만들어지는 데 큰 차이가 없었어요. 진짜 문제는 기록이 깨진 순간 '이왕 망친 거' 하고 아예 그만두는 마음이에요. 숫자가 커질수록 잃을 것도 커지니 연속 기록은 습관보다 기록 자체를 지키는 일이 되기 쉬워요.",
+          "s": [
+            0
+          ]
+        },
+        {
+          "q": "연속 기록 디자인은 두려움이 정확할 필요가 없어요. 손에 잡히기만 하면 돼요.",
+          "by": "Rebekah Bek · Mobbin 블로그 필자"
+        },
+        {
+          "img": "https://storage.ghost.io/c/7a/33/7a33d0f4-927d-4fe8-a6bf-96131b5e76d4/content/images/2024/05/cover_streak-habit.png",
+          "alt": "선글라스를 쓴 Duolingo 캐릭터가 주황색 불꽃 모양 안에서 엄지를 든 일러스트",
+          "credit": "Duolingo 블로그"
+        },
+        {
+          "t": "Duolingo는 쉬어 갈 틈을 늘려 더 많이 돌아오게 했어요",
+          "p": "Duolingo는 하루를 빠져도 기록을 지켜 주는 스트릭 프리즈를 한 개가 아니라 두 개까지 쥘 수 있게 바꿨어요. 하루 학습자 수가 상대적으로 0.38% 늘었고 사람 수로는 매일 20만 명이 더 돌아왔어요. 7일 기록을 세는 하루 기준을 낮췄을 때도 7일을 채운 사람이 40% 넘게 늘었어요. 회사는 이걸 목표를 향해 가는 사람에게 약간의 여유를 주는 일이라고 불러요. 앞 사례가 두려움의 힘을 보여 줬다면 여기선 그 두려움을 덜어 줄 때 오히려 더 많이 돌아와요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "t": "보호 장치는 잃기 전에 보여 줘요",
+          "p": "Screens Design이 모은 연속 기록 화면 10개를 보면 잘 만든 화면은 보호 장치를 숨기지 않아요. Drops는 지금 기록, 이전 최고 기록, 남은 구조 횟수를 따로따로 보여 줘요. Finch는 달력 옆에 복구 아이템 개수를 두고 Bookly는 빠진 날에 프리즈를 쓰면 무엇이 드는지 복구 전에 알려 줘요. Pray.com은 이번 달 복구가 2번 남았다고 미리 적어 둬요. 프리즈를 줘도 언제 어떻게 쓰는지 모르면 막상 끊긴 날엔 소용이 없으니까요. Duolingo가 프리즈 개수를 늘렸다면 이 화면들은 그 장치를 눈에 보이게 만든 쪽이에요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "t": "힘든 날엔 시간을 통째로 멈춰요",
+          "p": "1인 개발자가 만든 안드로이드 습관 앱 Trider에는 위기 모드가 있어요. 앱에 지금 힘들다고 말하거나 메뉴에서 켜면 이유를 묻지 않고 모든 연속 기록이 멈춰요. 초기화가 아니라 일시정지예요. 빨간 경고 아이콘은 차분한 화면으로 바뀌고 AI 도우미도 분석 대신 작은 격려를 건네요. 그 사이 한 일은 조용히 기록되지만 연속 기록에는 반영되지 않아요. Mobbin이 소개한 Alma도 최대 14일까지 기록을 멈출 수 있어요. 프리즈가 하루를 메워 준다면 이쪽은 삶이 흔들리는 기간 전체를 비워 줘요.",
+          "s": [
+            3,
+            0
+          ]
+        },
+        {
+          "q": "당신의 안녕이 당신의 데이터보다 더 중요해요.",
+          "by": "Trider · 습관 기록 앱 개발자"
+        },
+        {
+          "img": "https://static.toss.im/ipd-tcs/toss_core/live/ef516682-ddee-4d39-b844-5539dd92e3f7/3-2.png",
+          "alt": "12개 엔딩 중 1개를 발견했다는 화면과 '한 번 더 키우기' 버튼, 여러 모습의 다람쥐 캐릭터",
+          "credit": "토스 기술 블로그"
+        },
+        {
+          "t": "토스뱅크는 끝이 있는 31일로 바꿨어요",
+          "p": "토스뱅크 키워봐요 31일 적금은 끝없는 연속 기록 대신 31일짜리 이야기를 줘요. 기존 키우기 적금은 자동이체만 걸면 캐릭터가 알아서 자라 앱을 열 이유가 없었어요. 새 적금은 매일 들어오면 캐릭터가 새 이야기를 들려주고, 대화 선택과 능력치에 따라 마지막 날 여러 엔딩 중 하나로 자라요. 매일 5,000원씩 넣으면 최대 연 10% 금리를 줘요. 가입자 절반은 한 달 중 3주 이상 저금했고 5명 중 1명은 31일 내내 하루도 빠지지 않았어요. 한 번 끝낸 사람이 아직 못 본 엔딩을 보러 새 캐릭터를 키우러 오는 경우도 많았어요. 잃을까 봐가 아니라 궁금해서 오게 만든 셈이에요.",
+          "s": [
+            4
+          ]
+        },
+        {
+          "h": "그래서 뭐가 달라지나"
+        },
+        {
+          "p": "다섯 사례 모두 연속 기록을 없애지 않아요. 대신 끊긴 다음 장면을 설계해요. 하루 빠져도 습관엔 큰 차이가 없는데도 사람들이 그만두는 건 숫자가 0으로 돌아가는 그 화면 때문일 가능성이 커요. 그래서 프리즈를 늘리고 멈춤을 허락하고 끝이 있는 목표를 주는 쪽이 실제로 더 많은 사람을 돌아오게 했어요.",
+          "s": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "q": "끊기지 않게 막는 것보다 끊긴 다음 날 돌아올 길을 열어 두는 게 더 오래가요."
+        },
+        {
+          "p": "당장 해 볼 만한 건 기록이 끊긴 날의 화면을 따로 그려 보는 일이에요. '기록이 사라졌어요' 대신 '최고 기록 42일은 그대로예요. 오늘부터 다시 세어 볼까요?'처럼 남은 것을 먼저 보여 주면 좋아요. 프리즈나 복구 횟수는 끊기기 전 화면에 늘 보이게 두고, 몇 주 쉬어야 하는 사람을 위한 일시정지 버튼은 설정 깊숙이가 아니라 기록 화면에 두는 편이 나아요.",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "p": "다만 여유를 너무 많이 주면 매일 오게 하는 힘 자체가 약해질 수 있어요. Duolingo는 기록이 늘어날 때 나오는 애니메이션 하나로 새 학습자가 7일 뒤에도 남아 있을 확률을 1.7% 올렸어요. 기록의 압박이 효과를 내는 것도 사실이니 보호 장치의 개수는 실험으로 맞춰 가야 해요.",
+          "s": [
+            1
+          ]
+        }
+      ],
+      "takeaway": [
+        "연속 기록이 끊긴 날의 화면을 첫 화면만큼 공들여 그려요",
+        "프리즈나 복구 횟수는 잃기 전에 늘 보이는 자리에 둬요",
+        "끝없는 숫자 대신 끝이 있는 목표와 아직 못 본 보상을 줘 봐요"
+      ],
+      "sources": [
+        {
+          "label": "Mobbin · Streaks are about losing: a study of 859 streak designs",
+          "url": "https://mobbin.com/blog/streaks-are-about-losing-a-study-of-859-streak-designs"
+        },
+        {
+          "label": "Duolingo 블로그 · How Duolingo's streak builds habit",
+          "url": "https://blog.duolingo.com/how-duolingo-streak-builds-habit"
+        },
+        {
+          "label": "Screens Design · Mobile app streak design examples",
+          "url": "https://screensdesign.com/articles/mobile-app-streak-design-examples/"
+        },
+        {
+          "label": "DEV Community · I added a crisis mode to my habit tracker app",
+          "url": "https://dev.to/trider/i-added-a-crisis-mode-to-my-habit-tracker-app-here-is-why-c52"
+        },
+        {
+          "label": "토스 기술 블로그 · 디자이너의 아이디어가 금융상품이 되기까지",
+          "url": "https://toss.tech/article/rpg-savings"
+        }
+      ]
+    }
+  ]
+}
