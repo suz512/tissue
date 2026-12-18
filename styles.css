@@ -735,7 +735,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 0; background: none; color: var(--ink);
   -webkit-backdrop-filter: none; backdrop-filter: none;
   font-size: 13.5px; font-weight: 600;
-  text-shadow: 0 0 2px #fff, 0 0 6px #fff, 0 0 12px #fff, 0 0 22px rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 2px #fff, 0 0 6px #fff;
+  isolation: isolate;
+}
+/* 글자 뒤 흰 빛: 경계가 흐릿하게 퍼진 캡슐 */
+.toast.hint::before {
+  content: ""; position: absolute; z-index: -1;
+  inset: -16px -34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  filter: blur(16px);
 }
 .toast.hint.on { pointer-events: none; }
 .toast button {
