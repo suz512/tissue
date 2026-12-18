@@ -170,24 +170,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* 뜯겨서 떨어지는 장 */
 .fall { position: fixed; z-index: 19; pointer-events: none; filter: drop-shadow(18px 14px 8px rgba(110, 125, 165, 0.38)); }
 
-/* 뜯어 둔 휴지: 보관하거나 구기기 전까지 두루마리 앞에 기울어져 놓임 (누르면 다시 열림) */
-.held {
-  position: fixed; z-index: 9; display: block; padding: 0;
-  transform-origin: 50% 0;
-  filter: drop-shadow(10px 12px 10px rgba(110, 125, 165, 0.3));
-  touch-action: manipulation; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
-  animation: heldIn 0.32s var(--ease) backwards;
-}
-.held-in { position: absolute; inset: 0; display: block; transform-origin: 50% 0; transition: translate 0.25s var(--ease); }
-/* 뜯긴 윗변: 절취선 자국 */
-.held-in::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 1;
-  border-top: 1px dashed #c9cfda;
-}
-@media (hover: hover) and (pointer: fine) { .held:hover .held-in { translate: 0 -4px; } }
-.held:active .held-in { translate: 0 2px; }
-@keyframes heldIn { from { opacity: 0.6; } }
-
 /* ───────── 보관함 ───────── */
 .archive {
   position: fixed;
@@ -748,6 +730,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+/* 안내 문구: 배경 없이 글자만, 흰 번짐으로 뒤 화면과 구분 */
+.toast.hint {
+  padding: 0; background: none; color: var(--ink);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  font-size: 13.5px; font-weight: 600;
+  text-shadow: 0 0 2px #fff, 0 0 6px #fff, 0 0 12px #fff, 0 0 22px rgba(255, 255, 255, 0.9);
+}
+.toast.hint.on { pointer-events: none; }
 .toast button {
   padding: 7px 13px; border-radius: 999px;
   background: rgba(255, 255, 255, 0.16); color: #fff;
