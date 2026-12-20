@@ -1,0 +1,666 @@
+{
+  "date": "2026-12-21",
+  "articles": [
+    {
+      "id": "l-1221-mixtape",
+      "cat": "launch",
+      "title": "오늘의 신규 출시 뉴스",
+      "lead": "카세트를 손으로 뒤집어 듣는 믹스테이프 앱과 사진을 크레용 낙서로 바꾸는 일기 앱이 나왔어요. 오늘부터는 돌아가신 가족의 자동납부 내역도 한 번에 조회해요.",
+      "minutes": 4,
+      "image": "https://joinrebound.co/mixtape/hand-mxtp3-pink.jpg",
+      "imageAlt": "분홍 배경 앞에서 손에 든 iPhone에 노란 카세트 플레이어 MXTP-3가 뜬 Rebound Mixtape 화면",
+      "imageCredit": "Rebound",
+      "body": [
+        {
+          "h": "국내"
+        },
+        {
+          "t": "고인 자동납부 내역, 은행 한 곳에서 다 봐요",
+          "p": "금융감독원과 금융결제원이 21일부터 돌아가신 가족 명의 계좌의 자동납부 내역을 한 번에 보여 주는 서비스를 시작해요. 통신비, 보험료, 공과금처럼 고인 계좌에서 빠져나가던 자동이체를 4,789개 금융회사에 걸쳐 조회해요. 상속인 한 명이 고인이 거래하던 은행이나 우체국 한 곳에 가서 신청하면 되고, 다른 상속인의 동의는 필요 없어요. 사망신고 전에도 신청할 수 있어요. 다만 조회만 될 뿐 해지는 각 회사에 따로 해야 하고, 카드 자동결제는 아직 빠져 있어요. 앞으로 카드 자동결제와 해지 기능을 더하고, 정부24 안심상속이나 은행 앱에서도 단계적으로 온라인 신청을 열 계획이에요.",
+          "s": [
+            0
+          ]
+        },
+        {
+          "h": "해외"
+        },
+        {
+          "img": "https://joinrebound.co/mixtape/players-fan.webp",
+          "alt": "빨강, 검정, 노랑, 파랑 카세트 플레이어 화면 다섯 개가 부채처럼 펼쳐진 Rebound Mixtape 플레이어 모음",
+          "credit": "Rebound"
+        },
+        {
+          "t": "Rebound Mixtape, 건너뛰기 없이 손으로 뒤집는 테이프",
+          "p": "음악 앱을 만드는 Rebound가 20일 iPhone용 믹스테이프 앱을 Product Hunt에 내놨어요. 30분짜리 A면과 B면에 Apple Music 곡이나 내 음원 파일을 순서대로 채우고, 첫 곡 앞에 30초짜리 음성 메시지를 녹음해 넣어요. 커버는 212가지 그림이나 내 사진에 제목과 글꼴을 골라 꾸며요. 재생은 릴이 돌고 버튼이 눌리는 가상 카세트 데크에서 하는데, 다음 곡으로 건너뛰는 버튼 없이 테이프를 직접 뒤집어야 해요. 테이프가 어느 도시에서 재생됐는지 보여 주는 지도는 만든 사람만 볼 수 있어요. 계정과 광고는 없고, 기본 플레이어 MXTP-1은 무료, 다른 플레이어는 하나에 0.99달러예요.",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "img": "https://ph-files.imgix.net/f584c019-4a33-4f26-bae4-4a53452cabca.png",
+          "alt": "꽃병 사진이 화살표를 따라 크레용 그림으로 바뀌고, 옆 iPhone에 낙서로 채운 11월 달력이 뜬 Boop Diary 소개 이미지",
+          "credit": "Product Hunt (Boop Diary)"
+        },
+        {
+          "t": "Boop Diary, 사진이 크레용 낙서가 되는 일기장",
+          "p": "혼자 앱을 만드는 Aleksei Lobanov가 20일 iPhone과 iPad용 그림일기 앱 Boop Diary를 내놨어요. 사진을 올리면 기기 안에서 크레용 그림으로 다시 그려 주고, 수채화나 스케치 같은 스타일도 골라요. 하루에 몇 줄과 기분 태그, 오늘의 노래를 남기고, 지킨 습관은 그날 칸을 색칠해요. 꾸준히 쓰면 화분에 꽃이 피고, 여행지 사진은 우표가 돼 지구본에 붙어요. 한 달이나 한 해를 한 페이지에 모아 포스터로 공유할 수도 있어요. 계정과 광고 없이 기록은 기기에만 남고, 기본은 무료이며 추가 기능은 Boop Plus로 열려요.",
+          "s": [
+            3
+          ]
+        },
+        {
+          "img": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Google-Antigravity-Custom-Themes.jpg?quality=82&strip=all&w=1600",
+          "alt": "등불이 켜진 밤 골목 배경 위에 코드 대화창이 뜬 Google Antigravity 맞춤 테마 화면",
+          "credit": "9to5Google (Google)"
+        },
+        {
+          "t": "Google Antigravity, 분위기를 말하면 테마가 돼요",
+          "p": "Google의 에이전트 코딩 앱 Antigravity가 2.42.0 업데이트에서 맞춤 UI 테마를 열었어요. 지금까지는 배경, 글자, 강조색을 헥스 코드로 고르는 정도였어요. 이제 프롬프트 창에 /theme을 치고 분위기와 팔레트, 라이트 모드나 다크 모드, 홈과 채팅 배경을 말하면 에이전트가 테마 플러그인을 만들어 미리 보여 주고 묶어 줘요. 비 오는 밤의 다크 테마에 움직이는 SVG 배경을 깔되 글 읽는 칸은 또렷하게 두라는 식의 예시가 나왔어요. 클라우드에서 계속 돌아가는 Remote Agents도 무료 사용자에게 열려, 컴퓨터를 꺼도 휴대폰에서 작업을 이어 봐요.",
+          "s": [
+            4
+          ]
+        }
+      ],
+      "takeaway": [
+        "건너뛰기를 없애고 손으로 뒤집게 하는 불편함이 오히려 선물 받는 느낌을 만들어요.",
+        "기록 앱은 글보다 그림으로 쌓일 때 한 달, 한 해 단위로 돌아보는 재미가 커져요.",
+        "테마 설정을 색상 값 대신 분위기를 말하는 대화로 바꾸면 꾸미기 문턱이 낮아져요."
+      ],
+      "sources": [
+        {
+          "label": "디지털데일리 · 사망한 가족 자동이체 내역, 은행 한 곳서 확인…21일부터 시행",
+          "url": "https://www.ddaily.co.kr/page/view/2026122012233809303"
+        },
+        {
+          "label": "Product Hunt · Rebound Mixtape",
+          "url": "https://www.producthunt.com/products/rebound-mixtape"
+        },
+        {
+          "label": "Rebound · Mixtape",
+          "url": "https://joinrebound.co/en/mixtape"
+        },
+        {
+          "label": "Product Hunt · Boop Diary",
+          "url": "https://www.producthunt.com/products/boop-diary"
+        },
+        {
+          "label": "9to5Google · Google Antigravity now lets you create custom UI themes as free tier gets Remote Agents",
+          "url": "https://9to5google.com/2026/12/20/google-antigravity-custom-themes-remote-agents/"
+        }
+      ]
+    },
+    {
+      "id": "g-1221-thredy",
+      "cat": "graphic",
+      "title": "욕실 속 물건이|밖으로|나왔어요",
+      "lead": "치실은 성냥갑에 담겨 식탁에 올라왔고 귀마개는 은박 로고를 단 상자에 들어갔어요. 데오드란트는 1883년 무늬를 입었어요. 욕실장에 숨겨 두던 물건이 꺼내 놓고 싶은 물건으로 다시 디자인되고 있어요.",
+      "minutes": 5,
+      "image": "https://fls-a308a4a0-40a0-4df8-8dbb-117b4b947e86.laravel.cloud/articles/2026/12/unfound-takes-oral-health-brand-thredy-out-of-the-bathroom-cabinet/Thredy-Unfound-Studio-01.jpg",
+      "imageAlt": "스테인리스 식탁 위 샌드위치 접시 옆에 분홍 치실이 담긴 성냥갑 모양 Thredy 케이스와 선글라스가 놓여 있어요",
+      "imageCredit": "The Brand Identity (Unfound Studio · Thredy)",
+      "body": [
+        {
+          "t": "Thredy, 치실을 성냥갑에 담아 식탁에 올렸어요",
+          "p": "12월에 문을 연 구강 관리 브랜드 Thredy는 런던의 Unfound Studio와 함께 치실을 욕실 밖으로 꺼냈어요. 치실질을 양치 뒤 의무가 아니라 밥을 먹고 친구를 만나고 외출하는 순간의 습관으로 묶었어요. 그래서 분홍 치실 30개를 성냥갑 같은 케이스에 담아 주머니에 넣고 다니게 했어요. 첫 정기 구독 주문에는 휴대용 케이스도 따라와요. 미색 종이 상자에는 분홍 부분에만 광택을 올렸고 글꼴은 Vercel의 Geist와 Geist Mono를 써요. 구강 미생물처럼 꼼꼼한 설명은 고정폭 글꼴인 Geist Mono가 맡아요. 손으로 그린 별 하나가 로고 옆에도 앉고 사진 속 이 사이에서도 반짝여요. 로고는 하나로 못박지 않고 여러 변형을 넘겨 시장에서 시험해 보게 했어요. 사진도 세면대 대신 분홍 배경 앞에서 음식을 두고 치실질하는 사람들을 담았어요. 제품을 설명하기 전에 제품이 놓이는 장면부터 바꾼 셈이에요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "q": "Thredy는 욕실 밖에서 살 운명이에요.",
+          "by": "Jay Topham · Unfound Studio 창업자 겸 크리에이티브 디렉터"
+        },
+        {
+          "img": "https://fls-a308a4a0-40a0-4df8-8dbb-117b4b947e86.laravel.cloud/articles/2026/12/old-meets-new-in-walk-a-thoughts-identity-for-earplug-brand-gob/GOB-Walk-A-Thought-16.jpg",
+          "alt": "어두운 파란 배경에 gob 로고가 크게 눌린 회색 귀마개 상자 여러 개와 은색 휴대용 케이스가 쌓여 있어요",
+          "credit": "The Brand Identity (Walk A Thought · Gob)"
+        },
+        {
+          "t": "Gob, 귀마개 상자에 로고를 가장 크게 새겼어요",
+          "p": "Gob은 일회용품을 식물 기반의 퇴비화 가능한 소재로 바꾸는 회사예요. 첫 제품은 귀마개와 그 휴대용 케이스예요. 파리 스튜디오 Walk A Thought는 이름을 타원 세 개의 반복으로 줄였어요. 이 로고는 코팅하지 않은 밝은 회색 판지에 은박으로 눌려 들어가고 상자와 휴대용 케이스에는 낼 수 있는 가장 큰 크기로 찍혀요. 파란색은 한 가지가 아니라 여러 단계로 펼쳐 제품마다 진열대에서 따로 보이게 했어요. 제목은 HEX Franklin으로 힘을 주고 본문은 세리프 Immortel Infra로 온기를 더했어요. 창업자 Lauryn Menard가 이 스튜디오를 고른 이유도 패션과 기술 분야를 오가며 일한다는 점이었어요. 사진은 샌프란시스코에서 이틀 동안 인물과 정물을 찍었어요. Thredy가 제품을 놓는 장면을 바꿨다면 Gob은 상자 자체를 들고 다니고 싶은 물건으로 만들었어요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "img": "https://thedieline.com/wp-content/uploads/2026/11/4_160d8a01-67e1-45af-a101-1c80eb696f4e.png.webp",
+          "alt": "부엌 조리대 위 유리병과 사과 파이 사이에 새와 딸기 무늬가 그려진 남색 Fussy 데오드란트 케이스와 리필 통이 놓여 있어요",
+          "credit": "DIELINE (Fussy · William Morris at Home)"
+        },
+        {
+          "t": "Fussy, 데오드란트 케이스가 선물이 됐어요",
+          "p": "영국의 리필형 데오드란트 브랜드 Fussy는 William Morris at Home과 손잡고 연말 한정판을 냈어요. 무늬는 William Morris가 1883년에 그린 Strawberry Thief이고 Morris & Co.가 지금도 생산하는 디자인이에요. 조약돌 모양의 짙은 남색 케이스 앞면에 산호색 개똥지빠귀 한 마리가 앉고 분홍 딸기와 꽃잎이 케이스 이음매를 넘어 감싸요. 작은 크기 제품은 자두색과 숲 초록에 귤색을 더한 종이 밀어올림 통에 무늬를 끝까지 꽉 채워 찍었어요. 아무도 데오드란트를 선물하지 않는다는 상식을 거꾸로 노린 기획이에요. 앞의 두 사례가 들고 다니기 위해 꾸몄다면 여기선 버리지 않게 하려고 꾸몄어요. 리필 제품은 사람들이 케이스를 계속 갖고 있어야 굴러가기 때문이에요.",
+          "s": [
+            3
+          ]
+        },
+        {
+          "h": "왜 숨기던 물건을 꺼내 놓을까"
+        },
+        {
+          "p": "세 브랜드 모두 내용물보다 오래 남는 그릇에 그래픽의 힘을 몰았어요. 리필과 휴대가 기본이 되면 사람들이 매일 손에 쥐고 남에게도 보이는 건 케이스예요. Dove도 2021년 첫 리필 데오드란트를 낸 뒤 이번엔 스코틀랜드 작가 Craig Black이 물감을 손으로 부어 만든 무늬를 케이스에 입혔어요. 아랫면 알루미늄에는 청록색 서명까지 새겨 소장품처럼 만들었어요. 식탁 위 치실이나 부엌 조리대 위 데오드란트처럼 제품이 놓이는 장소도 욕실에서 생활 공간으로 옮겨 가요. 사진과 짧은 영상으로 물건을 보여 주는 일이 많아질수록 이런 흐름은 더 커질 가능성이 커요.",
+          "s": [
+            0,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "q": "아무도 버리지 않게 하는 가장 쉬운 방법은 버리기 아까울 만큼 예쁘게 만드는 거예요.",
+          "by": "Chloe Cordover · DIELINE 필자"
+        },
+        {
+          "p": "내일 바로 해 볼 만한 건 상세페이지 첫 사진을 바꾸는 일이에요. 세면대나 흰 배경 대신 Thredy처럼 제품을 실제로 쓰는 식탁이나 가방 속 장면에 놓아 보세요. 로고는 오래 남는 케이스나 재사용 용기에 가장 크게 넣고 금방 쓰고 버리는 리필은 담백하게 두면 위계가 분명해져요. 성분처럼 꼼꼼한 설명은 고정폭 글꼴로 따로 묶으면 정보가 정돈돼 보여요. 대표색은 Thredy의 분홍처럼 하나만 강하게 쓰고 나머지는 여백으로 받쳐 주세요.",
+          "s": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "p": "다만 예쁜 케이스가 하나 더 늘어나면 결국 물건이 늘어나는 셈이에요. 한정판이 나올 때마다 새 케이스를 사게 만들면 리필의 취지와 어긋날 수 있다는 점도 같이 따져 봐야 해요.",
+          "s": [
+            3,
+            4
+          ]
+        }
+      ],
+      "takeaway": [
+        "제품 사진의 배경부터 바꾸면 제품의 쓰임새도 새로 읽혀요.",
+        "그래픽의 힘은 버려지는 포장보다 오래 남는 그릇에 실어요.",
+        "숨기고 싶던 물건일수록 꺼내 놓고 싶은 모양이 판매의 출발점이 돼요."
+      ],
+      "sources": [
+        {
+          "label": "The Brand Identity · Unfound takes oral-health brand Thredy out of the bathroom cabinet",
+          "url": "https://the-brandidentity.com/project/unfound-takes-oral-health-brand-thredy-out-of-the-bathroom-cabinet"
+        },
+        {
+          "label": "Thredy · 공식 사이트",
+          "url": "https://getthredy.com/"
+        },
+        {
+          "label": "The Brand Identity · Old meets new in Walk A Thought's identity for earplug brand Gob",
+          "url": "https://the-brandidentity.com/project/old-meets-new-in-walk-a-thoughts-identity-for-earplug-brand-gob"
+        },
+        {
+          "label": "DIELINE · Nobody Gifts Deodorant, But Fussy and William Morris Are Betting You Will",
+          "url": "https://thedieline.com/nobody-gifts-deodorant-but-fussy-and-william-morris-are-betting-you-will/"
+        },
+        {
+          "label": "DIELINE · Refillable Deodorant Cases Are Built to Last: Dove's Latest Is Built to Collect",
+          "url": "https://thedieline.com/refillable-deodorant-cases-are-built-to-last-doves-latest-is-built-to-collect/"
+        }
+      ]
+    },
+    {
+      "id": "m-1221-hidden-reward",
+      "cat": "marketing",
+      "title": "광고 속에|보물을|숨겨 둬요",
+      "lead": "캐럴 가사에 쿠폰 코드를 숨기고, 퍼즐 그림에 한 해 작업을 숨기고, 상품 페이지에 게임을 숨겨요. 광고를 스쳐 보지 않고 끝까지 들여다본 사람에게만 보상이 돌아가는 장치가 늘고 있어요.",
+      "minutes": 5,
+      "image": "https://contentgrip-media.b-cdn.net/featured/zoehay-day-christmas-code-carols.webp",
+      "imageAlt": "전구 장식이 걸린 헛간에서 초록 가운에 빨간 목도리를 두른 합창단이 노래하고 앞쪽에 크리스마스 장식을 단 양 한 마리가 서 있는 장면",
+      "imageCredit": "Content Grip · Hay Day",
+      "body": [
+        {
+          "t": "Hay Day는 쿠폰 코드를 캐럴로 불러 줘요",
+          "p": "Supercell의 농장 게임 Hay Day는 12월 4일부터 'Code Carols'라는 캐럴 영상 다섯 편을 차례로 공개하고 있어요. 합창단이 알파카 우리나 게임 속 트럭 같은 장소를 배경으로 아주 진지하게 노래해요. 그런데 가사 중간에 게임 상점 코드가 섞여 있어요. 곡마다 코드가 다르고 딱 일주일만 쓸 수 있어서 노래를 끝까지 듣고 받아 적어야 Supercell Store에서 보상을 받아요. 첫 곡은 'Shchedryk'을 바탕으로 만들었고 시리즈는 새해 전날 'Auld Lang Syne'으로 끝나요. 보통 게임 코드는 공지 한 줄로 뿌려지고 사람들은 복사해 붙여 넣고 잊어버려요. Hay Day는 그 한 줄을 들어야만 얻는 노래로 바꿔서 코드 자체를 볼거리로 만들었어요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "q": "평소라면 그냥 복사해 붙여 넣고 말 코드에 소름이 돋는 건 아마 처음일 거예요.",
+          "by": "Phil Hickey · Hay Day 마케팅 리드"
+        },
+        {
+          "img": "https://image.adsoftheworld.com/gnf1aws7porl6bklui2gwv5cnc6m",
+          "alt": "횃불이 켜진 성 안 파란 카펫 위에서 왕관을 쓴 Clash Royale 왕이 고블린이 받쳐 든 상자에서 검을 집어 드는 애니메이션 장면",
+          "credit": "Ads of the World · Supercell"
+        },
+        {
+          "t": "Clash Royale은 개근 기사 작위와 영상 속 보상을 함께 숨겼어요",
+          "p": "같은 Supercell의 Clash Royale은 출시 10주년을 맞아 12월 18일 'I Decree You, Sir' 캠페인을 내놓았어요. 2016년 글로벌 출시 이후 하루도 빠짐없이 접속한 플레이어 다섯 명을 골라 게임 속 왕이 직접 'Sir' 칭호를 내려요. 영구 칭호, 전용 배지, 실물 기념패가 함께 가요. 돈으로는 살 수 없는 칭호라는 점이 핵심이에요. 매일 접속하지는 못했어도 오래 함께한 플레이어를 위한 장치도 있어요. 캠페인 영상 안에 QR 코드를 넣어 두고 이걸 찍으면 게임 안 보상이 열려요. Hay Day가 노래 속에 코드를 숨겼다면 Clash Royale은 영상 화면 속에 숨겼어요. 두 사례 모두 광고를 흘려보내지 않고 잠깐 멈춰 볼 이유를 만들었어요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "img": "https://campaignbrief.com/wp-content/uploads/2026/12/PR-shot-1.jpg",
+          "alt": "노란 바탕에 초록 악어 일러스트가 그려진 'The Curious Christmas Puzzle' 500피스 퍼즐 상자들이 빨간 오너먼트와 체리 사이에 겹쳐 놓인 모습",
+          "credit": "Campaign Brief · Common Ventures"
+        },
+        {
+          "t": "Common Ventures는 한 해 작업을 퍼즐 그림 속에 숨겼어요",
+          "p": "호주의 독립 크리에이티브 회사 Common Ventures는 연말 선물로 한정판 퍼즐 'A Curious Christmas'를 만들었어요. 직소 퍼즐에 숨은그림찾기를 섞은 형식이에요. 브리즈번의 일러스트레이터 Debs Lim이 이상한 물건과 숨은 디테일로 그림을 가득 채웠어요. 그중 몇 개는 이 회사가 올해 함께한 고객과 프로젝트를 뜻해요. 엉뚱한 면도기, 똑똑한 토스터, 도서관 책, 수상할 만큼 많은 오렌지 같은 것들이에요. 고객과 협업자에게 보내는 선물이고 이메일로 신청하면 한정 수량 안에서 받을 수 있어요. 앞의 두 사례가 보상을 숨겼다면 Common Ventures는 회사 소개를 숨겼어요. 포트폴리오를 펼쳐 보이는 대신 조각을 맞추다 스스로 발견하게 만든 거예요.",
+          "s": [
+            3
+          ]
+        },
+        {
+          "img": "https://campaignbrief.com/wp-content/uploads/2026/12/Game-Front-page-Screen.jpg",
+          "alt": "도트 그래픽 거리 위로 셰퍼드와 래브라도가 뛰어오르고 가운데 노란 'Doggy Doo-nations' 봉투 위에 'Call of Doody' 제목이 크게 적힌 게임 첫 화면",
+          "credit": "Campaign Brief · Blind Low Vision NZ"
+        },
+        {
+          "t": "Blind Low Vision NZ는 상품 페이지 안에 게임을 넣었어요",
+          "p": "뉴질랜드 시각장애인 지원 단체 Blind Low Vision NZ는 12월 15일 'Doggy Doonations' 캠페인의 두 번째 단계로 브라우저 게임 'Call of Doody'를 공개했어요. 개똥 봉투를 팔아 안내견 훈련을 돕는 캠페인이에요. 게임에서는 길에 떨어진 개똥을 치우고 게임 안에서 봉투를 사요. 단계는 세 개예요. 이 게임은 봉투를 파는 온라인 상점의 상품 페이지에 그대로 붙어 있어요. 놀다가 손을 뻗으면 바로 구매 버튼이 있는 구조예요. 에이전시 YS의 사내 개발팀이 직접 만들었어요. 앞의 사례들이 광고 안에 보상을 숨겼다면 이 사례는 상품 페이지 안에 놀이를 숨겼어요.",
+          "s": [
+            4
+          ]
+        },
+        {
+          "h": "광고에 숨겨 두면 무엇이 달라지나"
+        },
+        {
+          "p": "네 사례 모두 광고를 한 번 보고 넘기는 화면으로 두지 않아요. 들어야 풀리는 노래, 찍어야 열리는 영상, 맞춰야 보이는 그림, 놀아야 닿는 구매 버튼으로 바꿔요. 쿠폰 코드와 연말 인사는 너무 흔해서 그대로 건네면 눈에 남지 않아요. 직접 찾아낸 보상은 받은 보상보다 오래 기억될 가능성이 커요. 광고가 쏟아지는 연말일수록 이런 작은 수고가 오히려 차이를 만들어요.",
+          "s": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "q": "사람들에게 일부러 찾아와 달라고 하지 않고 이미 머무는 곳으로 우리가 찾아가요.",
+          "by": "Martin Partridge · Blind Low Vision NZ 모금 책임자 대행"
+        },
+        {
+          "p": "디자이너가 내일 바로 해 볼 만한 것도 많아요. 쿠폰 배너에 코드를 크게 박는 대신 상세페이지 이미지 속 소품이나 영상 한 프레임에 글자를 숨겨 볼 수 있어요. Hay Day처럼 회차마다 코드를 바꾸고 유효 기간을 일주일로 짧게 표시하면 다음 회차를 기다리게 돼요. 이벤트 게임을 만든다면 Call of Doody처럼 구매 버튼과 같은 화면에 두는 편이 좋아요. 연말 인사 카드에 올해 작업한 물건을 숨은그림으로 그려 넣는 것도 Common Ventures에서 바로 가져올 수 있는 아이디어예요.",
+          "s": [
+            0,
+            3,
+            4
+          ]
+        },
+        {
+          "p": "한계도 있어요. 찾는 과정이 번거로우면 대부분은 중간에 포기해요. Hay Day는 전환 수치를 공개하지 않았고 Call of Doody도 판매 수치를 밝히지 않았어요. 소리로만 코드를 주면 듣기 어려운 사람은 빠질 수 있어요. 숨기더라도 자막이나 다른 경로처럼 놓친 사람을 위한 출구를 함께 설계해 두는 게 안전해요.",
+          "s": [
+            0,
+            4
+          ]
+        }
+      ],
+      "takeaway": [
+        "그냥 건네면 잊히는 코드도 찾게 만들면 콘텐츠가 돼요",
+        "보상을 숨길 자리는 영상 한 프레임이나 이미지 속 소품처럼 이미 있는 화면 안에 있어요",
+        "숨기는 만큼 놓친 사람을 위한 출구도 같이 그려 둬야 해요"
+      ],
+      "sources": [
+        {
+          "label": "Content Grip · Hay Day hides store codes in five Christmas carols",
+          "url": "https://www.contentgrip.com/hay-day-christmas-code-carols/"
+        },
+        {
+          "label": "Ads of the World · Hay Day · Code Carols",
+          "url": "https://www.adsoftheworld.com/campaigns/code-carols"
+        },
+        {
+          "label": "Ads of the World · Clash Royale · I Decree You, Sir",
+          "url": "https://www.adsoftheworld.com/campaigns/i-decree-you-sir"
+        },
+        {
+          "label": "Campaign Brief · Common Ventures cooks up a turducken for the brain with festive puzzle 'A Curious Christmas'",
+          "url": "https://campaignbrief.com/common-ventures-cooks-up-a-turducken-for-the-brain-with-festive-puzzle-a-curious-christmas/"
+        },
+        {
+          "label": "Campaign Brief · Blind Low Vision NZ launches 'Call of Doody' game for the next phase of 'Doggy Doonations'",
+          "url": "https://campaignbrief.com/blind-low-vision-nz-launches-call-of-doody-game-for-the-next-phase-of-doggy-doonations-via-ys/"
+        }
+      ]
+    },
+    {
+      "id": "t-1221-amasvin",
+      "cat": "trend",
+      "title": "추억의 버블티를|2030이|살려요",
+      "lead": "매장 3분의 2가 사라진 버블티 아마스빈에 다시 줄이 생겼어요. '제발 사라지지 마'라며 2030이 직접 사 마시고 인증하자 보름 만에 매출이 두 배로 뛰고 문 닫으려던 가게까지 살아났어요.",
+      "minutes": 5,
+      "image": "https://news.nateimg.co.kr/orgImg/nt/2026/12/18/17975694846b24bbcccbd86.jpg",
+      "imageAlt": "하늘색 간판을 단 아마스빈 버블티 매장 앞에 젊은 손님들이 모여 서 있는 모습",
+      "imageCredit": "MBN (비케이컴퍼니 제공)",
+      "body": [
+        {
+          "t": "대학생 둘이 만든 팬 계정에서 시작됐어요",
+          "p": "불씨는 9월에 생겼어요. 고등학교 친구 사이인 대학생 두 명이 즐겨 가던 동네 아마스빈까지 문을 닫자 인스타그램에 팬 계정 '아마스빈아랑해'를 열었어요. 내건 목표는 '전국에 지점이 다시 생기는 그날까지'였어요. 비슷한 마음은 공식 계정에도 쌓이고 있었어요. 처음엔 어느 매장이 왜 없어졌냐는 메시지가 오더니 어느새 '제발 사라지지 마'라는 호소로 바뀌었대요. 아마스빈은 2008년 부산 서면의 7평짜리 가게에서 출발해 싼 값으로 대학가와 학원가를 사로잡은 브랜드예요. 그 시절 학원 앞에서 버블티를 사 마시던 학생들이 이제 2030이 됐어요.",
+          "s": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "img": "https://img.hankyung.com/photo/202612/01.46786334.1.jpg",
+          "alt": "아마스빈 컵홀더를 끼운 분홍색과 초록색 버블티를 손에 들고 찍은 인증 사진",
+          "credit": "한국경제 (스레드 캡처)"
+        },
+        {
+          "t": "'아붐온' 인증이 놀이가 됐어요",
+          "p": "그다음은 인증 릴레이였어요. 가까운 매장에 가서 대표 메뉴를 사 마시고 '#아마스빈되살리기운동' 해시태그를 달아 올리는 거예요. 추천 메뉴를 정리한 글도 잇따랐고 '아마스빈 붐(boom)은 온다'를 줄인 '아붐온'이라는 말까지 생겼어요. 옛 단골만 오는 것도 아니에요. 스레드에는 영상을 보고 아마스빈을 처음 먹어 봤는데 왜 이제야 알았는지 모르겠다는 글이 올라왔어요. 창원점에도 대학생 때 자주 먹었다는 손님과 운동을 보고 처음 맛보러 왔다는 손님이 함께 늘었대요. 추억을 지키자는 운동이 새 손님까지 데려온 셈이에요.",
+          "s": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "t": "A4 한 장 안내문이 폐점을 뒤집었어요",
+          "p": "가장 극적인 장면은 대구 경북대 북문점이에요. 대학가 상권이 식으면서 문을 닫기로 하고 재료를 더 주문하지 않은 채 남은 재고만 쓰던 매장이었어요. 점주가 손님들에게 미안하다는 폐점 안내문을 A4 용지에 써 붙였는데 이 사진이 인스타그램으로 퍼지면서 손님이 다시 몰려들었어요. 결국 점주는 폐점을 거둬들였고 지금은 줄을 서서 주문할 정도래요. 본사도 12일 공식 계정에 경북대점이 계속 문을 연다는 소식을 올렸어요. 앞의 사례가 브랜드를 응원한 거라면 여기선 가게 하나의 내일이 실제로 바뀌었어요.",
+          "s": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "q": "여러분의 응원이 한 매장의 내일을 지켜 냈어요.",
+          "by": "아마스빈 · 경북대점 영업 유지 공지"
+        },
+        {
+          "img": "https://img.hankyung.com/photo/202612/01.46786217.1.jpg",
+          "alt": "하늘색 외벽에 아마스빈 버블티 간판을 단 매장 입구와 키오스크가 보이는 전경",
+          "credit": "한국경제 (아마스빈 공식 스레드 캡처)"
+        },
+        {
+          "t": "본사는 배송차를 새로 샀어요",
+          "p": "숫자도 바로 움직였어요. 이달 1일부터 15일까지 같은 매장 기준 매출은 1년 전보다 100% 넘게 늘었고 배달 매출은 150% 이상 뛰었어요. 열흘 남짓 만에 지난해 12월 한 달 치 매출을 넘겼고 평일에도 평소 주말만큼 팔려요. 가맹점 재료 주문이 몰리자 본사는 배송 차량을 새로 사고 사람을 더 뽑았어요. 재료를 제때 받으려고 본사 창고까지 직접 찾아오는 점주도 있대요. 본사 운영팀이 매장에 가도 너무 바빠서 미팅을 제대로 못 할 정도라고 해요. 가맹점을 내고 싶다는 문의도 지난달의 7배쯤 들어왔어요.",
+          "s": [
+            0,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "h": "왜 하필 지금일까"
+        },
+        {
+          "p": "아마스빈은 원래 조용히 줄어들던 브랜드예요. 코로나19 전 304곳이던 매장이 지금은 104곳으로 3분의 2가 사라졌어요. 원재료비와 인건비에 임대료까지 오르고 저가 커피 브랜드와 해외 버블티 사이에서 설 자리가 좁아졌거든요. 그러니 많은 사람에게 아마스빈은 이미 우리 동네에서 사라진 가게예요. 서플 커뮤니티엔 대학 때 그렇게 자주 가던 매장은 없어졌지만 아직 남아 있는 추억의 가게라도 찾아가 보자는 글이 올라왔어요. 한 번 잃어 본 사람들이 남은 것을 지키러 나선 셈이에요.",
+          "s": [
+            0,
+            4,
+            5
+          ]
+        },
+        {
+          "p": "이번 줄은 이달 초 이삭토스트 열풍과 닮았어요. 그때도 알바생이 올린 영상 하나가 사람을 움직였고 이번에도 광고 대신 손님이 직접 올린 사진과 글이 매장을 채웠어요. 둘 다 매장이 줄어들던 익숙한 브랜드라는 점도 같아요. 다른 점은 이번엔 처음부터 '살리자'는 목적이 분명했다는 거예요. 버블티 한 잔을 사는 일이 그 가게에 던지는 응원 한 표처럼 쓰인 거예요.",
+          "s": [
+            0,
+            3
+          ]
+        },
+        {
+          "q": "소비자들은 이제 기업이 만든 광고보다 실제 소비자나 현장에서 일하는 사람이 올린 콘텐츠를 더 신뢰하는 경향이 있어요.",
+          "by": "배순영 · 한국소비자원 수석연구위원"
+        },
+        {
+          "p": "물론 오래갈지는 지켜봐야 해요. 숙명여대 소비자경제학과 최철 교수는 이런 유행이 한 번 사 보고 끝나는 구매로 그칠 수 있다며 소비자가 느끼는 가치와 브랜드 경쟁력을 키워야 한다고 봐요. 아마스빈도 몰려든 가맹 문의에 매장을 무리하게 늘리기보다 지금 있는 가맹점부터 안정시키겠다고 했어요. 그래도 버블티 한 잔 값으로 내 추억이 아직 동네에 남아 있다는 걸 확인할 수 있다면 사람들은 당분간 기꺼이 줄을 설 가능성이 커요.",
+          "s": [
+            0,
+            4
+          ]
+        }
+      ],
+      "takeaway": [
+        "버블티 한 잔이 '제발 사라지지 마'라는 응원의 한 표가 됐어요.",
+        "광고 대신 손님이 올린 인증 사진이 문 닫기로 한 가게를 다시 열게 만들었어요.",
+        "사람들은 지금 새로운 유행보다 내 학창 시절이 아직 동네에 남아 있다는 안도감에 지갑을 열어요."
+      ],
+      "sources": [
+        {
+          "label": "파이낸셜뉴스 · \"제발 사라지지 마\"…이삭토스트 이어 아마스빈까지 번진 2030 '공감 소비'의 힘",
+          "url": "https://fnnews.com/news/202612181718159783"
+        },
+        {
+          "label": "한국경제(네이트 뉴스) · 대학생 2명이 불 지폈다…사라지던 '추억의 버블티' 대반전",
+          "url": "https://news.nate.com/view/20261218n15421"
+        },
+        {
+          "label": "MBN(네이트 뉴스) · '추억의 매장' 사라지자 '되살리기 운동'…매출 폭증한 이 브랜드",
+          "url": "https://m.news.nate.com/view/20261218n17226"
+        },
+        {
+          "label": "경남신문 · \"추억의 브랜드 지켜라\"… SNS 타고 번지는 '응원 소비'",
+          "url": "https://knnews.co.kr/news/articleView.php?idxno=1557607"
+        },
+        {
+          "label": "위키트리 · 전국 매장 200곳이나 사라졌는데…보름 만에 매출 두 배로 뛴 추억의 브랜드",
+          "url": "https://www.wikitree.co.kr/articles/1184279"
+        },
+        {
+          "label": "서플 커뮤니티 · 대학 때 그렇게 자주 갔던 아마스빈, 제 추억은 사라졌지만",
+          "url": "https://supple.kr/community/society/139343303"
+        }
+      ]
+    },
+    {
+      "id": "ai-1221-chatdata",
+      "cat": "ai",
+      "title": "AI에게 한 말이|어디로|가나요",
+      "lead": "AI와 나눈 대화가 광고로, 매각 자산으로, 남의 화면으로 흘러가는 일이 며칠 새 잇따라 드러났어요. 당국과 의원들도 대화가 어디로 가는지 알리라고 해요. 이제 대화창 밖의 길까지 설계해야 해요.",
+      "minutes": 6,
+      "image": "https://ppc.land/content/images/size/w2000/2026/12/character-ai-attorneys-general-privacy-limits-ad-agency-barrier.jpg",
+      "imageAlt": "자물쇠 달린 칸막이를 사이에 두고 서류를 든 사람들과 회의실이 나뉜 일러스트",
+      "imageCredit": "PPC Land",
+      "body": [
+        {
+          "t": "Character.AI 대화는 동의해야 새 주인에게 넘어가요",
+          "p": "파산 절차를 밟는 Character.AI가 Smirks & Pangs에 팔리면서 사용자들의 대화 기록도 함께 넘어갈 뻔했어요. 17일 미국 48개 주와 지역 법무장관 연합이 인수 회사와 조건에 합의했어요. 대상은 전 세계 약 1억 9천만 계정이고 미국 계정만 2,100만 개가 넘어요. 18세 미만으로 확인된 사용자의 대화는 아예 넘길 수 없어요. 성인의 대화는 따로 보관했다가 사용자가 동의해야 다시 써요. 거절하거나 3년 동안 답이 없으면 영구 삭제해요. 상담사나 의사처럼 전문가 행세를 한 챗봇과의 대화는 넘길 수 없고 민감한 정보를 팔거나 맞춤 광고에 쓰는 것도 막혔어요. 매각 사실을 알리고 대화 내려받기와 삭제 기능은 그대로 둬야 해요. 이 회사는 8월 기준 매출의 절반 가까이를 광고로 벌고 있었어요. 대화가 회사와 함께 팔리는 자산이 될 수 있다는 걸 보여 준 셈이에요. 그 기본값이 '옮긴다'에서 '먼저 묻는다'로 바뀌었어요. 매각은 아직 파산 법원의 최종 승인을 남겨 두고 있어요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "q": "이번 합의는 아이들의 개인 정보를 지키고 사용자가 자기 비공개 대화를 더 잘 통제하게 해 줘요.",
+          "by": "Rob Bonta · 캘리포니아주 법무장관"
+        },
+        {
+          "t": "Muse에 한 말은 요약돼 광고 쪽으로 가요",
+          "p": "Meta는 18일 AI 에이전트 Muse에 Interests 기능을 붙였어요. Muse가 대화에서 사용자의 관심사와 쇼핑 취향을 뽑아 요약해요. 그리고 그 요약을 같은 Meta 계정의 Instagram과 Facebook 프로필로 보내 콘텐츠와 광고 추천에 써요. 등산 이야기를 했다면 산길 Reels나 등산 장비 광고가 더 보이는 식이에요. Meta는 대화 전체가 아니라 요약만 넘기고 매우 개인적인 정보는 뺀다고 했지만 그 기준이 무엇인지는 밝히지 않았어요. 다른 프로필이 연결된 새 Muse 사용자에게는 기본으로 켜져 있어요. 대신 설정에서 요약을 직접 보고 고칠 수 있어요. Muse에게 말로 지워 달라고 하거나 무엇을 넘기고 무엇을 막을지 규칙을 정할 수도 있어요. 광고에 쓰는 건 3월 31일 이후부터예요. 앞의 Character.AI가 동의를 먼저 받는 쪽이라면 Muse는 먼저 켜 두고 요약을 보여 주는 쪽이에요.",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": "Gemini 대화 제목은 남의 브라우저에 떴어요",
+          "p": "보안 연구자 Paul Koeck은 19일 Gemini의 대화 제목이 다른 사람에게 보였던 문제를 공개했어요. 구글의 실시간 알림 통로인 Punctual이 로그인 없이도 구독을 받아 줬어요. 그래서 Gemini가 답을 만드는 동안 보내는 알림에 다른 사용자의 대화 제목과 대화 번호, 시각이 실려 왔어요. 질문과 답 본문은 담기지 않았어요. 9월 7일 신고하자 구글은 사흘 만에 접수했고 11월 19일 고쳤다고 표시했어요. 포상금은 3만 1,337달러였어요. Hacker News에서는 '다섯 단어짜리 제목으로 뭘 할 수 있겠냐'는 댓글과 제목만으로도 민감한 사정이 드러나고 많이 모으면 더 위험하다는 반론이 맞섰어요. 앞의 두 사례가 회사가 정한 정책이었다면 이번엔 화면에 보이지도 않는 알림 통로가 샌 경우예요.",
+          "s": [
+            4,
+            5
+          ]
+        },
+        {
+          "q": "이번엔 누가 Gemini 대화를 열 수 있는지 궁금했어요. 다음엔 대화가 바뀌었다는 알림을 누가 받는지부터 확인할 거예요.",
+          "by": "Paul Koeck · 보안 연구자"
+        },
+        {
+          "t": "의원들은 AI 답 속 광고를 밝히라고 해요",
+          "p": "17일 미국 하원 의원 10명과 상원 의원 5명이 Anthropic, Google, Meta, Microsoft, SpaceXSI, OpenAI에 각각 서한을 보냈어요. 검색 결과나 쇼핑몰의 유료 자리에는 보통 광고 표시가 붙지만 AI 답 속 추천은 돈을 받은 것도 중립적인 조언처럼 보일 수 있다는 걱정이에요. 의원들은 광고와 후원 콘텐츠가 어떻게 보이는지, 사용자에게 무엇을 알리는지, 광고주가 추천이나 모델의 행동에 손댈 수 있는지 물었어요. 대화 속 민감한 정보를 어떻게 지키는지와 아이를 위한 장치도 함께 물었고 30일 안에 답하라고 했어요. 앞의 사례들이 대화가 밖으로 나가는 길이었다면 이건 광고가 대화 안으로 들어오는 길이에요.",
+          "s": [
+            6
+          ]
+        },
+        {
+          "h": "AI 기능을 디자인한다면"
+        },
+        {
+          "p": "네 사례의 공통점은 사용자가 보는 건 대화창 하나뿐인데 그 뒤로 이어진 길이 여럿이라는 점이에요. 대화가 광고 요약으로 가고 매각 자산이 되고 알림에 실려 나가요. AI와 길고 사적인 대화를 나누는 사람이 늘수록 회사는 그 대화를 쓰고 싶어지고 당국은 어디로 가는지 밝히라고 요구할 가능성이 커요. 그래서 대화창 바깥의 길도 화면에 드러내는 게 설계의 몫이 되고 있어요.",
+          "s": [
+            1,
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "p": "바로 해 볼 만한 건 세 가지예요. 첫째로 대화가 다른 곳에 쓰인다면 그 결과물을 보여 주세요. Muse처럼 대화에서 뽑은 요약을 사용자가 직접 읽고 고치게 하세요. 설정 깊은 곳 말고 해당 답 아래에 '이 대화는 관심사에 반영돼요' 같은 작은 표시를 두면 좋아요. 둘째로 기본값을 사려 깊게 정하세요. Character.AI 합의처럼 새 용도에 쓰기 전에 먼저 묻고 답이 없으면 지우는 흐름이 기준이 될 수 있어요. 상담이나 건강처럼 민감한 대화는 처음부터 빼 둔다고 화면에 적어 두는 것도 방법이에요. 셋째로 AI 답 안의 추천에 돈이 얽혀 있다면 검색 광고처럼 라벨을 붙여 일반 답과 눈으로 구분되게 하세요.",
+          "s": [
+            0,
+            2,
+            6
+          ]
+        },
+        {
+          "p": "대화 제목도 개인 정보로 다뤄야 해요. AI가 제목을 자동으로 지을 때 민감한 단어를 피하게 하고, 제목을 고치거나 숨기는 메뉴를 두고, 알림과 잠금 화면 미리보기에서는 제목을 가리는 선택지를 주는 식이에요. 한계도 있어요. 흐름을 하나하나 다 물으면 사용자는 동의 창을 읽지 않고 넘기기 쉬워요. 요약을 보여 줘도 Muse처럼 무엇을 걸렀는지 기준이 흐리면 믿음을 얻기 어려워요.",
+          "s": [
+            3,
+            4
+          ]
+        }
+      ],
+      "takeaway": [
+        "AI가 대화를 다른 곳에 쓴다면 그 요약을 사용자가 보고 고칠 수 있게 하세요.",
+        "대화를 새 용도에 쓸 때는 먼저 묻고 답이 없으면 쓰지 않는 쪽을 기본값으로 두세요.",
+        "대화 제목과 알림 미리보기도 대화만큼 조심해서 다루세요."
+      ],
+      "sources": [
+        {
+          "label": "California Attorney General · Attorney General Bonta Secures Major Privacy and AI Safety Protections in Character.AI Bankruptcy Sale",
+          "url": "https://oag.ca.gov/node/634605"
+        },
+        {
+          "label": "PPC Land · 48 attorneys general win limits on how Character.AI's buyer uses chats",
+          "url": "https://ppc.land/48-attorneys-general-win-limits-on-how-character-ais-buyer-uses-chats/"
+        },
+        {
+          "label": "Muse · Muse Interests connector",
+          "url": "https://muse.ai/blog/muse-interests-connector"
+        },
+        {
+          "label": "The Decoder · Meta turns your Muse AI chats into personalized Instagram and Facebook ads",
+          "url": "https://the-decoder.com/meta-turns-your-muse-ai-chats-into-personalized-instagram-and-facebook-ads/"
+        },
+        {
+          "label": "Paul Koeck · How I Got a Live Feed of Everyone's Gemini Chat Titles",
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+        },
+        {
+          "label": "Hacker News · I Got a Live Feed of Everyone's Gemini Chat Titles",
+          "url": "https://news.ycombinator.com/item?id=50980867"
+        },
+        {
+          "label": "Rep. Kevin Mullin · Lawmakers Demand Answers from Leading AI Companies on Hidden Advertising in AI Chatbots",
+          "url": "https://kevinmullin.house.gov/2026/12/17/lawmakers-demand-answers-from-leading-ai-companies-on-hidden-advertising-in-ai-chatbots/"
+        }
+      ]
+    },
+    {
+      "id": "p-1221-fewer-fields",
+      "cat": "product",
+      "title": "입력 칸을|지울수록|끝까지 와요",
+      "lead": "사람들이 화면을 떠나는 건 단계가 많아서보다 채울 칸이 많아서일 때가 많아요. 결제 폼부터 앱 가입, 로그인, 매장 메뉴 등록까지 칸을 지우거나 대신 채운 네 사례를 숫자로 모았어요.",
+      "minutes": 6,
+      "image": "https://cdn.sanity.io/images/eu2al0fk/prd/39b0ce11d3f24ccf10cbc7e024a142aec40700dd-1656x780.png?auto=format&fit=max&w=3840&q=85",
+      "imageAlt": "비회원 결제 버튼과 배송 선택, 주문 요약이 한 화면에 담긴 결제 화면 예시와 결제 화면 기준 다섯 가지 목록",
+      "imageCredit": "Baymard Institute",
+      "body": [
+        {
+          "t": "결제 폼은 단계보다 칸 수가 문제예요",
+          "p": "Baymard가 여러 쇼핑몰의 결제 화면을 비교 조사해 보니 입력 요소가 평균 11.3개였어요. 잘 다듬은 결제 화면은 8개까지 줄어요. 장바구니에 담고도 떠나는 비율은 평균 70%예요. 떠난 이유로는 계정을 꼭 만들라고 해서라는 답이 18%였고 과정이 너무 길고 복잡해서라는 답이 17%였어요. 모범 사례로 꼽힌 CarParts.com은 배송지 폼에서 호칭처럼 필요 없는 칸을 빼고 주소 두 번째 줄은 필요할 때만 열어요. Kohl's는 비회원 결제를 앞쪽에 크게 보여 줘서 계정 만들기 칸 묶음을 통째로 건너뛰게 해요. 단계를 하나로 합치는 것보다 칸 하나를 지우는 쪽이 사용성에 더 크게 듣는다는 게 핵심이에요.",
+          "s": [
+            0
+          ]
+        },
+        {
+          "q": "결제 과정의 사용성을 좌우하는 건 단계 수보다 입력 칸 수예요.",
+          "by": "Edward Scott · Baymard 리서치 리드"
+        },
+        {
+          "img": "https://nkymgxmctgcils1s.public.blob.vercel-storage.com/studio-uploads/resource/coverImage/drafts.e9be7aef-2bbb-47b4-bfda-e96b95f25233/1791322726205-85940421-606c-4ae0-8479-7c6736248807.webp",
+          "alt": "회색 화면들이 차례로 파란 화면으로 바뀌며 위로 꺾이는 화살표로 이어지는 가입 흐름 개선 일러스트",
+          "credit": "NetForemost"
+        },
+        {
+          "t": "사진 칸을 반으로 줄이자 가입 완료가 48명에서 70명으로",
+          "p": "개발사 NetForemost는 한 모바일 앱의 가입 흐름을 새로 만들기 전에 기존 흐름에 측정 이벤트부터 심었어요. 어디서 사람들이 빠지는지 먼저 본 거예요. 꼭 올려야 하는 사진을 4장에서 2장으로 줄였고 필수 단계는 나중에 마저 채울 수 있게 했어요. 위치는 손으로 치는 대신 자동으로 잡게 바꿨어요. 손으로 친 위치에 오타가 나면 계정이 자동으로 정지되던 문제가 있었는데 그 칸 자체를 없앤 거예요. 유료 결제 안내는 흐름 맨 끝으로 옮겼어요. 그 결과 iOS에서 가입을 시작한 100명 중 끝까지 간 사람이 48명에서 70명으로 늘었고 첫 주 가입자는 484명에서 918명이 됐어요. 하루 매출도 약 150달러에서 181달러로 21%쯤 올랐어요. 앞 사례가 칸 수의 원칙이었다면 이쪽은 그 원칙을 실제 앱 숫자로 확인한 경우예요.",
+          "s": [
+            1
+          ]
+        },
+        {
+          "img": "https://cdn.byline.network/wp-content/uploads/2026/03/03191.jpg",
+          "alt": "인터뷰에 참여한 토스플레이스 팀원 세 사람이 회의실 테이블에 앉아 웃고 있는 모습",
+          "credit": "바이라인네트워크"
+        },
+        {
+          "t": "토스플레이스는 메뉴판 사진 한 장으로 칸을 대신 채워요",
+          "p": "토스 포스기에 메뉴를 등록하려면 상품명, 가격, 분류, 옵션을 하나하나 입력해야 했어요. 보통 한 시간이 넘게 걸렸고 상품이 100개 넘는 카페라면 더 오래 걸렸어요. 사내 자원자 6명이 모인 길드 '원샷'은 메뉴판이나 기존 포스 화면을 찍어 올리면 AI가 이 칸들을 대신 채우게 만들었어요. 대신 사용자가 어떤 종류의 사진인지 직접 고르게 하고 AI가 채운 결과를 모두 훑어본 뒤 저장하게 했어요. 가격이 비었거나 메뉴 이름이 겹치면 저장을 막아요. 30분쯤 걸리던 등록이 5분 아래로 줄어든 사례가 나왔고 검토를 거쳐 등록을 마치는 비율은 83~90%예요. 앞 사례가 칸을 빼는 쪽이었다면 이쪽은 칸은 그대로 두고 채우는 손을 바꾼 경우예요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "t": "비밀번호 칸이 먼저 보이면 패스키가 있어도 안 써요",
+          "p": "FIDO Alliance는 Google과 PayPal 등 15개 서비스의 로그인 자료를 모아 10월에 올해 패스키 지표를 냈어요. 비밀번호를 치는 대신 기기 잠금 해제로 들어가는 패스키 로그인은 93%가 성공했어요. 비밀번호나 문자 인증번호 같은 기존 방식은 78%였어요. 로그인도 2.8배 빨라서 한 번에 평균 27초를 아꼈어요. 그런데 등록과 사용 비율을 모두 낸 10곳 중 8곳은 패스키를 가진 계정 비율보다 패스키 로그인 비율이 낮았어요. 패스키가 있는 사용자에게도 비밀번호나 인증번호 칸을 먼저 보여 주는 곳이 2곳 있었어요. 그중 한 곳은 패스키를 먼저 보여 주기만 해도 패스키 로그인 비율이 두 배쯤 될 거라고 봤어요. 칸을 없애는 기능을 만들어 두는 것만으로는 부족하고 화면의 순서까지 바꿔야 한다는 뜻이에요.",
+          "s": [
+            3
+          ]
+        },
+        {
+          "h": "그래서 뭐가 달라지나"
+        },
+        {
+          "p": "네 사례는 모두 사용자가 직접 쳐야 하는 칸을 줄였어요. 비회원 결제는 계정 칸을, 자동 위치는 주소 칸을, 패스키는 비밀번호 칸을, 사진 인식은 메뉴 칸을 지웠어요. 기기 잠금 해제나 위치 인식, 사진 인식처럼 칸을 대신 채울 수단이 흔해진 지금은 이 칸이 꼭 필요한지 묻고 바꾸는 비용이 어느 때보다 낮아요. 작은 차이도 돈이 돼요. Baymard가 한 달 결제 시작 1만 건인 가상의 가게로 계산해 보니 완료율이 1%p 오르면 1년 투자 수익률이 92%였고 0.5%p만 오르면 오히려 4% 손해였어요.",
+          "s": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "q": "가장 잘 만든 입력 칸은 사용자가 채울 필요가 없는 칸이에요."
+        },
+        {
+          "p": "내일 바로 해 볼 만한 건 가장 중요한 폼 하나를 골라 칸 수를 세어 보는 일이에요. 칸마다 이 정보가 없으면 주문이나 가입이 정말 막히는지 적어 보고 막히지 않으면 빼거나 필요할 때만 열리게 바꿔요. 로그인 화면이라면 패스키가 있는 사용자에게 패스키 버튼을 비밀번호 칸보다 먼저 보여 주는 시안을 만들어 볼 만해요. AI로 칸을 대신 채운다면 토스플레이스처럼 저장 전에 한눈에 훑어볼 검토 화면을 같이 그려 두는 편이 안전해요.",
+          "s": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "p": "다만 칸을 줄이면 들어오는 사람은 늘어도 남는 사람까지 늘지는 않을 수 있어요. NetForemost 사례에서 가입 완료는 크게 늘었지만 7일 뒤 사용은 100명당 8.3명에서 7.7명으로 제자리였어요. 사람을 데려오는 데는 나아졌지만 오래 붙잡는 일은 아직 남은 거예요. 칸을 뺀 뒤에는 가입률만 보지 말고 일주일 뒤 사용까지 같이 보는 게 좋아요.",
+          "s": [
+            1
+          ]
+        }
+      ],
+      "takeaway": [
+        "폼을 고칠 땐 단계를 합치기 전에 칸부터 하나씩 지워 봐요",
+        "칸을 없애는 새 방식을 만들었다면 기존 칸보다 먼저 보이게 순서까지 바꿔요",
+        "칸을 줄인 성과는 가입률과 일주일 뒤 사용을 함께 놓고 판단해요"
+      ],
+      "sources": [
+        {
+          "label": "Baymard Institute · 5 Best-in-Class Checkout Page Design Examples",
+          "url": "https://baymard.com/blog/checkout-page-design-examples"
+        },
+        {
+          "label": "NetForemost · Mobile app onboarding redesign case study",
+          "url": "https://netforemost.com/resources/mobile-app-onboarding-redesign"
+        },
+        {
+          "label": "바이라인네트워크 · 토스플레이스가 AI로 '메뉴판 등록' 시간 줄이는 법",
+          "url": "https://byline.network/2026/03/0319-2/"
+        },
+        {
+          "label": "FIDO Alliance · Passkey Index October 2026",
+          "url": "https://fidoalliance.org/wp-content/uploads/2026/10/Passkey-Index-October-2026.pdf"
+        },
+        {
+          "label": "Baymard Institute · The ROI of Good UX",
+          "url": "https://baymard.com/blog/roi-of-good-ux"
+        }
+      ]
+    }
+  ]
+}
