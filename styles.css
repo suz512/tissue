@@ -625,12 +625,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ball {
   position: fixed; left: 0; top: 0; z-index: 6;
   padding: 0; border-radius: 50%;
-  touch-action: manipulation; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
+  touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
+  cursor: grab;
   --air: 0;
-  /* 두루마리와 같은 방향(좌상단 빛)의 그림자 */
-  filter: drop-shadow(3px 4px 3px rgba(110, 125, 165, 0.32));
+  /* 두루마리와 같은 방향(좌상단 빛)의 그림자: 바짝 붙게 짧고 진하게 */
+  /* 바닥에서 뜨면(--air) 금방 사라짐 */
+  filter: drop-shadow(1px 1.5px 1.5px rgba(90, 105, 140, max(0, 0.3 - var(--air) * 2.4)));
 }
-.ball.up { z-index: 7; filter: drop-shadow(2px 8px 14px rgba(110, 125, 165, 0.14)); }
+.ball.up { z-index: 7; }
 /* 위에 얹힌 휴지는 바닥에 닿아 있지 않으니 바닥 그림자 없음 */
 .ball.up::after { display: none; }
 .ball.air { z-index: 23; pointer-events: none; }
@@ -646,10 +648,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* 바닥에 닿는 그림자: 떠 있을수록 옅고 작게 */
 .ball::after {
   content: ""; position: absolute; z-index: -1;
-  left: 14%; right: 14%; bottom: -5%; height: 14%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(90, 105, 140, 0.32), transparent);
+  left: 12%; right: 8%; bottom: 1%; height: 11%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(70, 82, 112, 0.42), rgba(70, 82, 112, 0.14) 60%, transparent);
   transform: translateY(calc(var(--air) * 160px)) scale(calc(1 - var(--air) * 0.5));
-  opacity: calc(1 - var(--air) * 0.8);
+  opacity: max(0, 1 - var(--air) * 8); /* 조금만 떠도 바닥 그림자 없음 */
 }
 @media (hover: hover) and (pointer: fine) { .ball:hover .ball-r { scale: 1.08; } }
 .ball:active .ball-r { scale: 0.94; }
@@ -662,60 +664,35 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   95% { translate: 0 -2px; }
 }
 
-/* ───────── 빗자루 ───────── */
-.broom {
-  position: fixed; z-index: 8;
-  top: clamp(24px, 4.5vh, 48px); left: calc(clamp(20px, 4vw, 56px) + 104px);
-  width: 44px; height: 56px;
-  display: grid; place-items: center;
-  touch-action: manipulation;
-  transition: opacity 0.3s;
+/* 들고 있는 휴지: 손가락 위로 떠오름 */
+.ball.held { z-index: 23; cursor: grabbing; }
+.ball.held .ball-r { scale: 1.1; animation: none; }
+/* 놓으면 버려질 자리: 살짝 작아지며 흐려짐 */
+.ball.held.out { opacity: 0.55; }
+.ball.held.out .ball-r { scale: 0.9; }
+.ball { transition: opacity 0.15s; }
+/* ───────── 바닥이 가득 찼을 때 팝업 ───────── */
+.full-pop {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  padding: 25vh 24px 37vh; /* 가운데보다 살짝 위 */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 33%, #fff 66%, rgba(255, 255, 255, 0) 100%);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s 0.25s;
 }
-.broom-art {
-  display: block; width: 22px; height: 44px;
-  transform-origin: 50% 100%; transform: rotate(-14deg);
-  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3), filter 0.3s;
-  filter: drop-shadow(2px 4px 7px rgba(110, 125, 165, 0.18));
+.full-pop.on { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
+.full-pop-text {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: -0.02em;
+  color: #000; text-align: center; word-break: keep-all;
 }
-.broom-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
-@media (hover: hover) and (pointer: fine) { .broom:not(.off):hover .broom-art { transform: rotate(-2deg); } }
-.broom:not(.off):active .broom-art { scale: 0.92; }
-/* 치울 휴지가 없으면 흐리게 */
-.broom.off { opacity: 0.38; }
-.broom.off .broom-art { filter: grayscale(1) drop-shadow(2px 4px 7px rgba(110, 125, 165, 0.14)); }
-/* 솔: 평소엔 무채색, 쓸어야 할 때·쓰는 중엔 연한 파랑 */
-.broom .bb0, .broom .bb1 { transition: stop-color 0.4s ease; }
-.broom .bb0 { stop-color: #e4e6ea; }
-.broom .bb1 { stop-color: #9a9ea6; }
-.broom:is(.full, .call, .sweeping) .bb0 { stop-color: #e3f2fd; }
-.broom:is(.full, .call, .sweeping) .bb1 { stop-color: #8ec5ef; }
-/* 쓸어야 할 때(가득 참·청소 부름): 넓게 퍼지는 연한 하늘색 빛으로 강조 */
-.broom:is(.full, .call) .broom-art { filter: drop-shadow(0 0 10px rgba(150, 205, 245, 0.9)) drop-shadow(0 4px 24px rgba(150, 205, 245, 0.8)); }
-.broom.call { z-index: 25; }
-/* 가득 차면: 커졌다 → 흔들흔들 → 다시 작아짐을 반복 */
-.broom.full:not(.sweeping):not(.call) { animation: broomGrow 3s ease-in-out 0.4s infinite; }
-.broom.full:not(.sweeping):not(.call) .broom-art { animation: itch 3s ease-in-out 0.4s infinite; }
-.broom.call:not(.sweeping) .broom-art { animation: call 0.9s ease-in-out 2; }
-.broom.sweeping .broom-art { transition: none; animation: none; }
-@keyframes broomGrow {
-  0%, 100% { scale: 1; }
-  14%, 54% { scale: 1.3; }
-  70% { scale: 1; }
+.full-pop-btn {
+  padding: 10px 20px; border-radius: 28px;
+  background: #111; color: #fff;
+  font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -0.01em; white-space: nowrap;
 }
-@keyframes itch {
-  0%, 18%, 52%, 100% { rotate: 0deg; }
-  24% { rotate: 10deg; }
-  31% { rotate: -8deg; }
-  38% { rotate: 5deg; }
-  45% { rotate: -2deg; }
-}
-@keyframes call {
-  0%, 100% { rotate: 0deg; scale: 1; }
-  20% { rotate: 14deg; scale: 1.18; }
-  40% { rotate: -12deg; scale: 1.14; }
-  60% { rotate: 8deg; scale: 1.1; }
-  80% { rotate: -4deg; scale: 1.04; }
-}
+.full-pop-text, .full-pop-btn { transform: translateY(6px); transition: transform 0.3s var(--ease); }
+.full-pop.on .full-pop-text, .full-pop.on .full-pop-btn { transform: none; }
 
 /* ───────── 실행 취소 ───────── */
 .toast {
@@ -735,6 +712,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: 0; background: none; color: var(--ink);
   -webkit-backdrop-filter: none; backdrop-filter: none;
   font-size: 13.5px; font-weight: 600;
+  white-space: pre-line; text-align: center; line-height: 1.5; /* 두 줄 안내 */
+  width: max-content; max-width: calc(100vw - 32px);
   text-shadow: 0 0 2px #fff, 0 0 6px #fff;
   isolation: isolate;
 }

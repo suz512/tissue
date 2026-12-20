@@ -49,6 +49,7 @@
   const SLOP = 10; // 제스처 방향을 정하기 전까지 무시하는 움직임(px)
   const tearDist = () => clamp(innerWidth * 0.2, 80, 130); // 칸을 이만큼 당기면 절취선이 끝까지 찢어짐
   const dragDist = () => clamp(innerWidth * 0.15, 56, 110); // 카드를 이만큼 끌면 버리기·보관 (가볍게)
+  const ROLL_K = 0.5; // 구겨진 휴지가 바닥에서 굴러갈 때 도는 정도 (공=1)
   const K_BALL_DRAG = 0.42; // 다 구겨졌을 때 손가락 아래 카드 크기
 
   const CAT = Object.fromEntries(window.CATEGORIES.map((c, i) => [c.key, { ...c, order: i }]));
@@ -57,8 +58,8 @@
   /* ───────── 저장소 ─────────
    * reads[날짜]: 끝까지 읽었거나 "다 읽었어요"를 누른 글 (읽음)
    * archive: 보관한 글 {id, date}
-   * tossed: 바닥에 구겨져 있는 글 {id, date, seed, slot, rot}
-   * gone[날짜]: 빗자루로 치운 글
+   * tossed: 바닥에 구겨져 있는 글 {id, date, seed, fx, rot} (순서 = 놓은 순서, 뒤일수록 위에 쌓임)
+   * gone[날짜]: 바닥에서 던져 치운 글
    * 두루마리에서 빠지는 글 = 오늘 보관 ∪ 오늘 버림 ∪ 오늘 치움 (읽음과는 따로 관리) */
   const STORE = "tissue-issue:v1";
   const fresh = () => ({ reads: {}, archive: [], tossed: [], gone: {}, hints: {} });
@@ -892,7 +893,6 @@
     setTimeout(() => paper.remove(), 400);
     busy = false;
     renderStatus();
-    updateBroom();
   }
 
   // 뒤 칸을 잡았을 때: 맨 앞 칸이 살짝 당겨지며 "이것부터"를 알려줌
@@ -1235,53 +1235,105 @@
   /* ───────── 바닥의 구겨진 휴지 ───────── */
   const balls = new Map(); // key → { el, r, entry, d, x, y, rot, sc, air }
   let unfolded = null; // 다시 펼쳐 읽는 중인 휴지 (그동안은 바닥 개수에서 빠짐)
-  let sweeping = false;
   const ballBase = () => Math.round(clamp(innerWidth * 0.14, 50, 84));
   const onFloor = () => store.tossed.filter((x) => entryKey(x.id, x.date) !== unfolded);
   const floorCount = () => onFloor().length;
   const floorFull = () => floorCount() >= MAX_TRASH;
-  // 자리 (공 지름 단위, 왼쪽 끝 기준): 바닥 둘 → 그 사이 위에 하나 얹고 → 옆으로
-  const FLOOR_SLOTS = [[0.62, 0], [1.68, 0], [1.15, 1], [2.74, 0], [2.21, 1], [3.8, 0]];
-  // 넓은 화면(900px 이상)에선 쌓지 않고 바닥에 한 줄로 나란히
-  const FLOOR_ROW = [0.62, 1.68, 2.74, 3.8, 4.86, 5.92].map((u) => [u, 0]);
-  const floorSlot = (entry) => { const S = innerWidth >= 900 ? FLOOR_ROW : FLOOR_SLOTS; return S[entry.slot % S.length]; };
-  // 위에 얹힌 자리는 바로 아래 양옆 두 자리가 받쳐줌
-  const SUPPORTS = FLOOR_SLOTS.map(([u, lv]) =>
-    lv ? FLOOR_SLOTS.map(([u2, l2], j) => (!l2 && Math.abs(u2 - u) < 0.6 ? j : -1)).filter((j) => j >= 0) : []);
-  // 휴지 하나를 집어 들면, 그걸 받침으로 쓰던 위 휴지는 빈자리로 굴러 떨어짐 (자리 맞바꿈)
-  // 집어 든 휴지는 떨어진 휴지의 원래 자리(위)를 갖게 되어, 다시 버리면 그 위에 얹힘
-  function collapse(entry) {
-    if (innerWidth >= 900) return [];
-    const N = FLOOR_SLOTS.length;
-    const bySlot = new Map(onFloor().map((e) => [e.slot % N, e]));
-    const fell = [];
-    let hole = entry.slot % N;
-    for (;;) {
-      const top = [...bySlot].find(([s]) => SUPPORTS[s].includes(hole));
-      if (!top) break;
-      const [s, e] = top;
-      bySlot.delete(s);
-      bySlot.set(hole, e);
-      e.slot = hole;
-      entry.slot = s;
-      fell.push(e);
-      hole = s;
-    }
-    return fell;
-  }
-  function freeSlot() {
-    const used = new Set(store.tossed.map((x) => x.slot));
-    let i = 0;
-    while (used.has(i)) i++;
-    return i;
-  }
+  const ballD = (e) => Math.round(ballBase() * (0.9 + ((e.seed >>> 4) % 17) / 100)); // 크기는 시드로
   const groundY = () => archiveBtn.offsetTop + archiveBtn.offsetHeight; // 보관함 바닥선과 같은 높이
-  function floorPos(entry, d) {
-    const base = ballBase();
-    const r = rng((entry.seed ^ 0x9e3779b9) >>> 0);
-    const [u, lv] = floorSlot(entry);
-    const left = Math.max(12, innerWidth - (archiveBtn.offsetLeft + archiveBtn.offsetWidth));
-    return { x: left + (u + (r() - 0.5) * 0.16) * base, y: groundY() - d / 2 - lv * base * 0.78 + r() * 2 };
+  const floorLeft = () => Math.max(12, innerWidth - (archiveBtn.offsetLeft + archiveBtn.offsetWidth));
+  const floorX = (d) => [floorLeft() + d / 2, archiveBtn.offsetLeft - 1 - d / 2]; // 휴지 중심이 갈 수 있는 가로 범위 (오른쪽은 보관함에 기댐)
+  // 새로 버린 휴지가 떨어질 후보 자리 (공 지름 단위, 왼쪽 끝 기준): 바닥 둘 → 그 사이 위 → 옆으로
+  const DROP_U = [0.62, 1.68, 1.15, 2.74, 2.21, 3.8];
+  const DROP_U_WIDE = [0.62, 1.68, 2.74, 3.8, 4.86, 5.92]; // 넓은 화면(900px 이상)은 한 줄로
+
+  /* 바닥 쌓기: 휴지마다 가로 위치(fx, 화면 너비 비율)만 저장하고, store.tossed 순서(놓은 순서)대로
+   * 위에서 떨어뜨려 쌓음. 먼저 놓인 휴지에 걸치면 그 위에 얹히고, 받치던 휴지가 빠지면 내려앉음 */
+  const SINK = 2; // 각진 바닥면이 바닥에 닿게 살짝 눌러 앉힘
+  const SQUISH_K = 0.22; // 각진 휴지끼리 틈 없이 맞물리게 (반지름 대비 겹침)
+  // x에 위에서 떨어뜨리면 멈추는 높이와, 그때 받쳐 주는 휴지 (바닥이면 null)
+  function restOn(x, r, placed) {
+    let y = groundY() - r + SINK, sup = null;
+    for (const q of placed) {
+      const dx = x - q.x, R = (r + q.r) * (1 - SQUISH_K / 2);
+      if (Math.abs(dx) >= R) continue;
+      const qy = q.y - Math.sqrt(R * R - dx * dx);
+      if (qy < y) { y = qy; sup = q; }
+    }
+    return { y, sup };
+  }
+  function layout(skip) {
+    const out = new Map(), placed = [];
+    for (const e of onFloor()) {
+      const key = entryKey(e.id, e.date);
+      if (skip?.(key)) continue;
+      const r = ballD(e) / 2;
+      const [lo, hi] = floorX(r * 2);
+      const hi2 = Math.max(lo, hi);
+      let x = clamp((e.fx ?? 0) * innerWidth, lo, hi2);
+      let { y, sup } = restOn(x, r, placed);
+      // 한 휴지에만 비스듬히 걸쳤고 반대편에 받쳐 줄 휴지·벽이 없으면 그쪽으로 굴러 내려감
+      for (let i = 0; sup && i < 400; i++) {
+        const dir = Math.sign(x - sup.x) || 1;
+        const wall = dir < 0 ? x <= lo + 0.5 : x >= hi2 - 0.5;
+        const held = placed.some((q) => q !== sup && Math.sign(q.x - x) === dir && Math.hypot(q.x - x, q.y - y) <= (r + q.r) * (1 - SQUISH_K / 2) + 1.5);
+        if (wall || held) break;
+        x = clamp(x + dir * 2, lo, hi2);
+        ({ y, sup } = restOn(x, r, placed));
+      }
+      placed.push({ x, y, r });
+      out.set(key, { x, y, up: y < groundY() - r + SINK - 2 });
+    }
+    return out;
+  }
+  const isHeld = (key) => !!balls.get(key)?.held;
+  const floorPos = (entry) => layout(isHeld).get(entryKey(entry.id, entry.date)) || { x: floorX(ballD(entry))[0], y: groundY() - ballD(entry) / 2, up: false };
+  // 맨 위(마지막)에 놓은 걸로
+  const toTop = (e) => { store.tossed = store.tossed.filter((t) => t !== e); store.tossed.push(e); };
+  // 새로 버린 휴지(목록 맨 끝)가 가장 낮게 내려앉는 자리 (같으면 왼쪽)
+  function dropSpot(entry) {
+    const d = ballD(entry), left = floorLeft(), base = ballBase();
+    const L0 = layout(isHeld);
+    const cands = (innerWidth >= 900 ? DROP_U_WIDE : DROP_U).map((u) => left + u * base);
+    for (const q of L0.values()) cands.push(q.x - d - 1, q.x + d + 1);
+    const [lo, hi] = floorX(d);
+    let best = null;
+    for (const c of cands) {
+      if (c < lo || c > hi) continue;
+      entry.fx = c / innerWidth;
+      const y = floorPos(entry).y;
+      if (!best || y > best.y + 2 || (Math.abs(y - best.y) <= 2 && c < best.x)) best = { x: c, y };
+    }
+    return (best ? best.x : lo) / innerWidth;
+  }
+  // 예전 저장 형식(자리 번호 slot) → 가로 위치로 한 번 바꿈. 위에 얹히던 자리(2, 4)는 나중에 쌓이게
+  function migrateFloor() {
+    if (!store.tossed.some((e) => e.fx == null)) return;
+    store.tossed.sort((a, b) => (a.fx == null && (a.slot === 2 || a.slot === 4)) - (b.fx == null && (b.slot === 2 || b.slot === 4)));
+    for (const e of store.tossed) {
+      if (e.fx != null) continue;
+      e.fx = (floorLeft() + DROP_U[(e.slot || 0) % DROP_U.length] * ballBase()) / innerWidth;
+      delete e.slot;
+    }
+    save();
+  }
+  // 받침이 바뀐 휴지는 잠깐 뒤 새 자리로 내려앉음
+  function resettle() {
+    const L = layout(isHeld);
+    for (const b of balls.values()) {
+      const q = L.get(b.key);
+      if (!q || b.held || b.air) continue;
+      b.el.classList.toggle("up", q.up);
+      if (Math.abs(q.y - b.y) < 1 && Math.abs(q.x - b.x) < 1) continue;
+      b.air = true;
+      setTimeout(async () => {
+        await dropBall(b, floorPos(b.entry), 0);
+        b.el.classList.toggle("up", floorPos(b.entry).up);
+        b.entry.rot = Math.round(b.rot % 360);
+        save();
+        resettle();
+      }, reduced ? 0 : 70);
+    }
   }
   function paintBall(b) {
     b.el.style.transform = `translate(${(b.x - b.d / 2).toFixed(1)}px, ${(b.y - b.d / 2).toFixed(1)}px)`;
@@ -1292,14 +1344,15 @@
     balls.get(key)?.el.remove();
     const a = BY_ID[entry.id];
     const el = document.createElement("button");
-    el.className = floorSlot(entry)[1] > 0 ? "ball up" : "ball"; // 위에 얹힌 휴지는 아래 휴지보다 앞에 (그림자가 가려지지 않게)
-    el.setAttribute("aria-label", `구겨진 휴지 다시 펴기: ${plain(a.title)}`);
+    el.className = "ball"; // 위에 얹히면 up: 아래 휴지보다 앞에 (그림자가 가려지지 않게)
+    el.setAttribute("aria-label", `티슈 다시 펴기: ${plain(a.title)}`);
     el.innerHTML = `<span class="ball-r">${ballSVG(entry.seed, CAT[a.cat].color)}</span><span class="ball-light"></span>`;
-    const d = Math.round(ballBase() * (0.9 + ((entry.seed >>> 4) % 17) / 100));
+    const d = ballD(entry);
     el.style.width = el.style.height = `${d}px`;
     document.body.appendChild(el);
-    const b = { el, r: el.firstElementChild, entry, key, d, x: 0, y: 0, rot: entry.rot || 0, sc: 1, air: false };
-    el.addEventListener("click", () => unfold(b));
+    const b = { el, r: el.firstElementChild, entry, key, d, x: 0, y: 0, rot: entry.rot || 0, sc: 1, air: false, held: false, dragged: false };
+    el.addEventListener("pointerdown", (e) => grabBall(b, e));
+    el.addEventListener("click", () => { if (b.dragged) b.dragged = false; else unfold(b); });
     el.addEventListener("contextmenu", (e) => e.preventDefault());
     balls.set(key, b);
     return b;
@@ -1307,14 +1360,16 @@
   function renderFloor() {
     balls.forEach((b) => b.el.remove());
     balls.clear();
-    for (const e of onFloor()) {
-      const b = makeBall(e);
-      const p = floorPos(e, b.d);
-      b.x = p.x; b.y = p.y;
+    migrateFloor();
+    for (const e of onFloor()) makeBall(e);
+    const L = layout(isHeld);
+    for (const b of balls.values()) {
+      const q = L.get(b.key);
+      b.x = q.x; b.y = q.y;
+      b.el.classList.toggle("up", q.up);
       paintBall(b);
     }
     teaseBalls();
-    updateBroom();
   }
   // 다시 펼 수 있다는 걸 아직 모르면, 맨 마지막 휴지가 가끔 들썩임
   function teaseBalls() {
@@ -1326,8 +1381,12 @@
   function dropBall(b, to, vy0 = -240) {
     b.air = true;
     b.el.classList.add("air");
+    // 다른 휴지 위에 얹힐 거면 떨어지는 동안에도 바닥 그림자 없이 (닿기 직전에 생겼다 사라지지 않게)
+    if (to.up != null) b.el.classList.toggle("up", !!to.up);
     const x0 = b.x, rot0 = b.rot, sc0 = b.sc, gy = to.y;
-    const spin = (to.x < x0 ? -1 : 1) * (60 + Math.random() * 80);
+    // 덤으로 도는 양: 던진 힘·옆으로 가는 거리·떨어지는 높이에 비례 (살포시 놓으면 거의 안 돎)
+    const push = Math.abs(to.x - x0) * 0.5 + Math.abs(vy0) * 0.12 + Math.max(0, to.y - b.y) * 0.08;
+    const spin = (to.x < x0 ? -1 : 1) * Math.min(140, push * (0.8 + Math.random() * 0.4));
     let y = Math.min(b.y, gy), vy = vy0, s = 0, u = 1, ground = false, rollT = 0;
     const dt = 1 / 120, GR = 2800, ROLL = 0.5, sm = [];
     for (let t = 0; t < 4; t += dt) {
@@ -1351,12 +1410,12 @@
     return new Promise((res) => {
       const t0 = performance.now();
       const step = (now) => {
-        const el = now - t0;
+        const el = Math.max(0, now - t0); // 첫 프레임 시각이 시작 시각보다 앞설 수 있음
         const f = sm[Math.min(sm.length - 1, Math.floor(el / (dt * 1000)))];
         const q = f.s / S;
         b.x = lerp(x0, to.x, q);
         b.y = f.y;
-        b.rot = rot0 + ((b.x - x0) / (b.d / 2)) * (180 / Math.PI) + spin * q;
+        b.rot = rot0 + ROLL_K * ((b.x - x0) / (b.d / 2)) * (180 / Math.PI) + spin * q; // 구겨진 종이라 공보다 덜 구름
         b.sc = lerp(sc0, 1, easeOut(Math.min(1, el / 280)));
         b.el.style.setProperty("--air", clamp((gy - b.y) / 160, 0, 1).toFixed(3));
         paintBall(b);
@@ -1382,7 +1441,7 @@
     const reToss = mode === "trash" && unfolded === k0;
     if (!reToss && floorFull()) {
       if (from) settleCard(from);
-      callBroom();
+      callBalls();
       return;
     }
     busy = true;
@@ -1404,9 +1463,10 @@
     const r = cardWrap.getBoundingClientRect();
     const unit = (fx?.R0 || 150) * k1; // 화면에서 공 반지름 1의 길이
     if (!entry) {
-      entry = { id: a.id, date: day, seed, slot: freeSlot(), rot: 0 };
+      entry = { id: a.id, date: day, seed, rot: 0 };
       store.tossed.push(entry);
-    }
+      entry.fx = dropSpot(entry);
+    } else toTop(entry); // 다시 버린 휴지는 원래 놓였던 가로 위치에, 맨 위로
     if (m === "reread") archiveRemove(a.id, day);
     unfolded = null;
     save();
@@ -1419,17 +1479,16 @@
     closeReaderInstant();
     renderStatus();
     renderArchive();
-    updateBroom();
-    const to = floorPos(entry, b.d);
-    await dropBall(b, to);
+    await dropBall(b, floorPos(entry));
     entry.rot = Math.round(b.rot % 360);
     save();
+    resettle();
     teaseBalls();
   }
 
   /* 구겨진 휴지를 누르면 그 자리에서 펼쳐지며 원래 글이 크게 열림 */
   async function unfold(b) {
-    if (busy || current || b.air || sweeping || drawer.classList.contains("on")) return;
+    if (busy || current || b.air || b.held || drawer.classList.contains("on")) return;
     const a = BY_ID[b.entry.id];
     if (!a) return;
     busy = true;
@@ -1457,22 +1516,8 @@
     cardWrap.style.transform = tfStr(o0);
     b.el.remove();
     balls.delete(b.key);
-    // 받침이 사라진 위 휴지는 잠깐 기우뚱하다 굴러 떨어짐
-    const fell = collapse(b.entry);
-    if (fell.length) save();
-    fell.forEach((e) => {
-      const fb = balls.get(entryKey(e.id, e.date));
-      if (!fb) return;
-      fb.air = true;
-      setTimeout(async () => {
-        await dropBall(fb, floorPos(e, fb.d), 0);
-        fb.el.classList.toggle("up", floorSlot(e)[1] > 0);
-        e.rot = Math.round(fb.rot % 360);
-        save();
-      }, reduced ? 0 : 70);
-    });
+    resettle();
     teaseBalls();
-    updateBroom();
     renderStatus();
     fadeInShadow();
     await tween(760, (t) => {
@@ -1485,115 +1530,157 @@
     busy = false;
   }
 
-  /* ───────── 빗자루 ───────── */
-  const broom = $("#broom");
-  const broomArt = broom.querySelector(".broom-art");
-  function layoutBroom() {
-    const b = $(".brand").getBoundingClientRect();
-    // 타이틀 바로 아래, 왼쪽 끝을 맞춰서
-    broom.style.left = `${Math.round(b.left - (broom.offsetWidth - broomArt.offsetWidth) / 2 + 8)}px`;
-    broom.style.top = `${Math.round(b.bottom + 4)}px`;
-  }
-  function updateBroom() {
-    const n = floorCount();
-    broom.classList.toggle("off", n === 0);
-    broom.setAttribute("aria-disabled", String(n === 0));
-    broom.classList.toggle("itch", n >= MAX_TRASH); // 가득 차면 들썩이며 청소 유도
-    broom.classList.toggle("full", n >= MAX_TRASH);
-    broom.setAttribute("aria-label", n ? `구겨진 휴지 ${n}개 치우기` : "치울 휴지가 없어요");
-  }
-  let callT = 0;
-  function callBroom() {
-    broom.classList.remove("call");
-    void broom.offsetWidth;
-    broom.classList.add("call");
-    clearTimeout(callT);
-    callT = setTimeout(() => broom.classList.remove("call"), 1800);
-    navigator.vibrate?.([10, 50, 10]);
-  }
-
-  /* 쓸기: 빗자루가 바닥으로 내려와 오른쪽에서 왼쪽으로 쓸고, 휴지는 빗자루 끝에 밀려 화면 밖으로 */
-  let lastSweep = null;
-  async function sweep() {
-    if (busy || current || sweeping || drawer.classList.contains("on")) return;
-    if (!balls.size) return;
-    sweeping = busy = true;
-    // 아직 떨어지는 휴지가 있으면 내려앉을 때까지 기다렸다가 쓸기
-    for (let i = 0; i < 40 && [...balls.values()].some((b) => b.air); i++) await new Promise((r) => setTimeout(r, 60));
-    const list = [...balls.values()];
+  /* ───────── 바닥 휴지 들고 옮기기 · 왼쪽 밖으로 던져 버리기 ───────── */
+  // 바닥이 가득 찼는데 또 버리려 하면: 팝업. "치우러 가기"는 읽던 글을 제자리에 돌려놓고 바닥을 보여줌
+  const fullPop = $("#fullPop");
+  function callBalls() {
     hideToast();
-    broom.classList.remove("itch", "call", "full");
-    broom.classList.add("sweeping");
-    const bb = broom.getBoundingClientRect();
-    const w = broomArt.offsetWidth;
-    const ox = bb.left + broomArt.offsetLeft + w / 2, oy = bb.top + broomArt.offsetTop + broomArt.offsetHeight;
-    const SC = 1.7, HOME = -14, SW = 24;
-    const frontOff = (15 / 40) * w * SC; // 빗자루 축 → 솔 왼쪽 끝
-    const ground = groundY();
-    const maxD = Math.max(...list.map((b) => b.d));
-    const fx0 = Math.max(...list.map((b) => b.x + b.d / 2)) + frontOff + 16;
-    const fx1 = -(w * SC + maxD + 40);
-    const T = (x, y, rot, sc) => `translate(${(x - ox).toFixed(1)}px, ${(y - oy).toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-    // 1) 바닥으로 내려옴
-    await tween(480, (e) => {
-      broomArt.style.transform = T(lerp(ox, fx0, e), lerp(oy, ground, e) - Math.sin(Math.PI * e) * 50, lerp(HOME, SW, e), lerp(1, SC, e));
-    }, easeInOut);
-    // 2) 쓸기: 솔 끝에 닿은 휴지는 그만큼 밀리며 굴러감 (얹힌 휴지는 밀리며 바닥으로 떨어짐)
-    await tween(1050, (e, t) => {
-      const x = lerp(fx0, fx1, e);
-      const brush = Math.sin(t * Math.PI * 7);
-      broomArt.style.transform = T(x, ground - Math.abs(brush) * 3, SW + brush * 4 * (1 - t), SC);
-      const front = x - frontOff;
-      for (const b of list) {
-        const rr = b.d / 2;
-        if (b.x + rr * 0.8 > front) {
-          const nx = front - rr * 0.8;
-          b.rot += ((nx - b.x) / rr) * (180 / Math.PI);
-          b.x = nx;
-          const gy = ground - rr;
-          if (b.y < gy) b.y = Math.min(gy, b.y + (gy - b.y) * 0.25 + 2);
-          paintBall(b);
-        }
+    fullPop.classList.add("on");
+    fullPop.setAttribute("aria-hidden", "false");
+    $("#fullPopGo").focus({ preventScroll: true });
+  }
+  const fullPopOpen = () => fullPop.classList.contains("on");
+  function closeFullPop() {
+    fullPop.classList.remove("on");
+    fullPop.setAttribute("aria-hidden", "true");
+  }
+  $("#fullPopGo").addEventListener("click", () => {
+    closeFullPop();
+    if (current && !busy) putBack();
+  });
+  // 버튼 밖을 누르면 팝업만 닫음
+  fullPop.addEventListener("click", (e) => { if (!e.target.closest(".full-pop-btn")) closeFullPop(); });
+  // 휴지가 왼쪽 가장자리에 반쯤 걸치면 놓는 순간 버려짐
+  const inOutZone = (b) => b.x < b.d * 0.6;
+  const anyMoving = () => [...balls.values()].some((b) => b.air || b.held);
+
+  // 휴지를 누른 채 끌면 손가락을 따라오고, 그냥 톡 누르면 (click) 다시 펴짐
+  function grabBall(b, e) {
+    b.dragged = false;
+    if (e.button > 0 || busy || current || b.air || b.held || drawer.classList.contains("on")) return;
+    const g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, ox: b.x - e.clientX, oy: b.y - e.clientY, on: false, hist: [] };
+    try { b.el.setPointerCapture(e.pointerId); } catch {}
+    const move = (ev) => {
+      if (ev.pointerId !== g.id) return;
+      if (!g.on) {
+        if (Math.hypot(ev.clientX - g.x0, ev.clientY - g.y0) < SLOP) return;
+        g.on = b.dragged = true;
+        pickUp(b);
       }
-    }, easeInOut);
-    // 3) 제자리로
-    await tween(560, (e) => {
-      broomArt.style.transform = T(lerp(fx1, ox, e), lerp(ground, oy, e), lerp(SW, HOME, e), lerp(SC, 1, e));
-    }, easeOut);
-    broomArt.style.transform = "";
-    broom.classList.remove("sweeping");
-
-    // 상태: 치움 (버림 목록에서 빠지고, 실행 취소를 위해 잠깐 기억)
-    const swept = onFloor();
-    store.tossed = store.tossed.filter((x) => !swept.includes(x));
-    for (const x of swept) {
-      const gl = store.gone[x.date] || (store.gone[x.date] = []);
-      if (!gl.includes(x.id)) gl.push(x.id);
-    }
-    save();
-    list.forEach((b) => { b.el.remove(); balls.delete(b.key); });
-    lastSweep = swept;
-    sweeping = busy = false;
-    updateBroom();
-    showToast(`구겨진 휴지 ${swept.length}개를 치웠어요`, "되돌리기", undoSweep);
+      const gy = groundY() - b.d / 2 + SINK;
+      const nx = ev.clientX + g.ox, ny = Math.min(ev.clientY + g.oy, gy);
+      // 바닥에 대고 끌면 굴러가고, 들고 있으면 살짝만 기울어짐
+      b.rot += (ny < gy - 1 ? 0.12 : ROLL_K) * ((nx - b.x) / (b.d / 2)) * (180 / Math.PI);
+      b.x = nx; b.y = ny;
+      b.el.classList.toggle("out", inOutZone(b));
+      b.el.style.setProperty("--air", clamp((gy - ny) / 160, 0, 1).toFixed(3));
+      paintBall(b);
+      g.hist.push({ t: ev.timeStamp, x: nx, y: ny });
+      if (g.hist.length > 6) g.hist.shift();
+    };
+    let done = false;
+    const end = (ev) => {
+      if (done || ev.pointerId !== g.id) return;
+      done = true;
+      removeEventListener("pointermove", move);
+      removeEventListener("pointerup", end);
+      removeEventListener("pointercancel", end);
+      b.el.removeEventListener("lostpointercapture", end);
+      if (!g.on) return;
+      // 놓기 직전 0.1초의 속도
+      const h = g.hist.length ? g.hist : [{ t: 0, x: b.x, y: b.y }], last = h[h.length - 1];
+      const first = h.find((p) => last.t - p.t < 100) || h[0];
+      const dt = Math.max(16, last.t - first.t) / 1000;
+      releaseBall(b, (last.x - first.x) / dt, (last.y - first.y) / dt);
+    };
+    addEventListener("pointermove", move);
+    addEventListener("pointerup", end);
+    addEventListener("pointercancel", end);
+    b.el.addEventListener("lostpointercapture", end);
   }
 
-  // 실행 취소: 치운 휴지가 왼쪽에서 굴러 들어와 원래 자리로
-  function undoSweep() {
+  // 집어 들면: 그 휴지가 받치던 위 휴지는 빈자리로 굴러 떨어짐
+  function pickUp(b) {
+    if (!lastThrown) hideToast(); // 되돌리기가 떠 있으면 그대로 둠 (연달아 던진 휴지를 함께 되돌리게)
+    b.held = true;
+    b.el.classList.remove("up", "tease");
+    b.el.classList.add("held");
+    resettle();
+    if (!store.hints.throw) showHint("왼쪽 밖으로 던지면 버려져요");
+  }
+
+  async function releaseBall(b, vx, vy) {
+    b.held = false;
+    b.el.classList.remove("held", "out");
+    const e = b.entry;
+    // 왼쪽 가장자리까지 밀었거나, 왼쪽으로 휙 던졌으면 버림
+    if (inOutZone(b) || (vx < -380 && -vx > Math.abs(vy) * 0.6)) return throwAway(b, Math.min(vx, -520), vy);
+    // 아니면 놓은 자리(던진 힘만큼 조금 더)에 떨어져 바닥에 머묾
+    const [lo, hi] = floorX(b.d);
+    toTop(e);
+    e.fx = clamp(b.x + clamp(vx, -900, 900) * 0.12, lo, hi) / innerWidth;
+    save();
+    await dropBall(b, floorPos(e), clamp(vy, -900, 900));
+    e.rot = Math.round(b.rot % 360);
+    save();
+    resettle();
+  }
+
+  // 날아가며 바닥에 한두 번 튀고 화면 왼쪽 밖으로 사라짐
+  let lastThrown = null;
+  function throwAway(b, vx, vy) {
+    learnHint("throw");
+    b.air = true;
+    b.el.classList.add("air");
+    const gy = groundY() - b.d / 2 + SINK, GR = 2800;
+    let { x, y } = b, last = performance.now();
+    return new Promise((res) => {
+      const step = (now) => {
+        const dt = Math.min(0.033, (now - last) / 1000);
+        last = now;
+        vy += GR * dt;
+        x += vx * dt; y += vy * dt;
+        if (y > gy) { y = gy; vy = Math.abs(vy) > 260 ? -Math.abs(vy) * 0.42 : 0; vx *= 0.92; }
+        b.rot += ((vx * dt) / (b.d / 2)) * (180 / Math.PI);
+        b.x = x; b.y = y;
+        b.el.style.setProperty("--air", clamp((gy - y) / 160, 0, 1).toFixed(3));
+        paintBall(b);
+        if (x > -b.d && !reduced) return requestAnimationFrame(step);
+        // 상태: 치움 (두루마리에도 돌아오지 않음, 잠깐 되돌리기 가능)
+        const en = b.entry;
+        store.tossed = store.tossed.filter((t) => t !== en);
+        const gl = store.gone[en.date] || (store.gone[en.date] = []);
+        if (!gl.includes(en.id)) gl.push(en.id);
+        save();
+        b.el.remove();
+        balls.delete(b.key);
+        resettle();
+        const pile = lastThrown || [];
+        pile.push(en);
+        lastThrown = pile;
+        showToast(pile.length > 1 ? `티슈 ${pile.length}개를 버렸어요` : "티슈를 버렸어요", "되돌리기", undoThrow);
+        teaseBalls();
+        res();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // 실행 취소: 버린 휴지가 왼쪽에서 굴러 들어와 원래 자리로
+  function undoThrow() {
+    const back = lastThrown;
     hideToast();
-    if (!lastSweep || busy || sweeping) return;
-    const back = lastSweep;
-    lastSweep = null;
+    if (!back) return;
     let room = MAX_TRASH - floorCount();
     for (const x of back) {
       if (room <= 0) break;
       if (store.tossed.some((t) => t.id === x.id && t.date === x.date)) continue;
       room--;
       store.gone[x.date] = (store.gone[x.date] || []).filter((id) => id !== x.id);
-      if (store.tossed.some((t) => t.slot === x.slot)) x.slot = freeSlot();
       store.tossed.push(x);
       const b = makeBall(x);
-      const to = floorPos(x, b.d);
+      const to = floorPos(x);
+      b.el.classList.toggle("up", to.up);
       const x0 = -b.d, rot0 = (x.rot || 0) - ((to.x - x0) / (b.d / 2)) * (180 / Math.PI);
       b.y = to.y;
       b.air = true;
@@ -1601,17 +1688,11 @@
         b.x = lerp(x0, to.x, e);
         b.rot = rot0 + ((b.x - x0) / (b.d / 2)) * (180 / Math.PI);
         paintBall(b);
-      }, easeOut).then(() => { b.air = false; });
+      }, easeOut).then(() => { b.air = false; resettle(); });
     }
     save();
     teaseBalls();
-    updateBroom();
   }
-
-  broom.addEventListener("click", () => {
-    if (broom.classList.contains("off")) return;
-    sweep();
-  });
 
   /* ───────── 안내 (말풍선 · 제스처 힌트 · 실행 취소) ───────── */
   const toast = $("#toast");
@@ -1625,19 +1706,20 @@
     btn.onclick = fn;
     toast.classList.add("on");
     clearTimeout(toastT);
-    toastT = setTimeout(() => { hideToast(); lastSweep = null; }, 5000);
+    toastT = setTimeout(hideToast, 5000);
   }
   // 버튼 없는 짧은 안내: 글자만 (실행 취소가 떠 있는 동안엔 덮지 않음)
-  function showHint(text) {
-    if (lastSweep && toast.classList.contains("on")) return;
+  function showHint(text, ms = 2600) {
+    if (lastThrown && toast.classList.contains("on")) return;
     toast.querySelector("span").textContent = text;
     toast.querySelector("button").hidden = true;
     toast.classList.add("hint", "on");
     clearTimeout(toastT);
-    toastT = setTimeout(hideToast, 2600);
+    toastT = setTimeout(hideToast, ms);
   }
   function hideToast() {
     toast.classList.remove("on");
+    lastThrown = null; // 되돌리기 안내가 닫히면 되돌릴 목록도 끝
     clearTimeout(toastT);
   }
 
@@ -1686,9 +1768,8 @@
         let p = Math.min(1, prog);
         s.blocked = floorFull() && !(mode === "trash");
         if (s.blocked) {
-          // 바닥이 가득: 조금만 구겨지다 버티고, 빗자루가 청소를 부름
+          // 바닥이 가득: 조금만 구겨지다 버티고, 바닥 휴지들이 치워 달라고 들썩임
           p = 0.22 * (1 - Math.exp(-prog * 2.4));
-          if (prog > 0.7 && !s.called) { s.called = true; callBroom(); }
         }
         if (s.q) archiveCatch(0);
         ensureCrumple(s.seed);
@@ -1778,7 +1859,7 @@
         finishReading(last);
       } else {
         settleCard(last);
-        if (st.blocked && !cancel && !st.called) callBroom();
+        if (st.blocked && !cancel && st.p > 0.15) callBalls();
       }
     };
     cardWrap.addEventListener("pointerup", () => up(false));
@@ -1867,7 +1948,7 @@
   const drawer = $("#drawer");
   const drawerVeil = $("#drawerVeil");
   const openDrawer = () => {
-    if (busy || current || sweeping) return;
+    if (busy || current) return;
     renderDrawer();
     drawer.classList.add("on");
     drawerVeil.classList.add("on");
@@ -1882,14 +1963,14 @@
   const isLocal = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(location.hostname);
   if (!isLocal) $("#resetBtn")?.remove();
   $("#resetBtn")?.addEventListener("click", () => {
-    if (busy || sweeping) return;
+    if (busy) return;
     if (current) closeReaderInstant();
     closeDrawer();
     hideToast();
     store = fresh();
     save();
     unfolded = null;
-    lastSweep = null;
+    lastThrown = null;
     renderFloor();
     rollIn();
     renderArchive();
@@ -1914,6 +1995,10 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.target.closest?.("input, textarea")) return;
+    if (fullPopOpen()) {
+      if (e.key === "Escape") { e.preventDefault(); closeFullPop(); }
+      return;
+    }
     if (e.key === "Escape") {
       if (drawer.classList.contains("on")) closeDrawer();
       else if (current) putBack();
@@ -1995,8 +2080,8 @@
     const pulls = (t) => 0.75 * (0.5 - 0.5 * Math.cos(4 * Math.PI * t)) + 0.25 * Math.sin(Math.PI * t);
     let t = 0, run = 0;
     const nudge = async () => {
-      // 바닥이 가득 차 빗자루질이 먼저일 땐 휴지는 가만히
-      if (busy || current || sweeping || floorFull() || !G || !pages.length || drawer.classList.contains("on") || wheelTarget != null) return schedule(AGAIN_MS);
+      // 바닥이 가득 차 치우기가 먼저일 땐 휴지는 가만히
+      if (busy || current || floorFull() || !G || !pages.length || drawer.classList.contains("on") || wheelTarget != null) return schedule(AGAIN_MS);
       const id = ++run, base = restH, to = Math.min(base + DROP, pages.length * G.P);
       await animateH(to, 900, pulls);
       if (id !== run) return;
@@ -2011,15 +2096,14 @@
     schedule(IDLE_MS);
   })();
 
-  // 창 크기 바뀌면 축소 시트·바닥 휴지·빗자루 다시 배치
+  // 창 크기 바뀌면 축소 시트·바닥 휴지 다시 배치
   let rz = 0;
   addEventListener("resize", () => {
     clearTimeout(rz);
     rz = setTimeout(() => {
       applyCardSize();
-      layoutBroom();
       if (!busy && !current) { buildRoll(); renderArchive(); }
-      if (!sweeping && ![...balls.values()].some((b) => b.air)) renderFloor();
+      if (!anyMoving()) renderFloor();
     }, 150);
   });
 
@@ -2035,7 +2119,5 @@
   setupDay();
   buildRoll();
   renderArchive();
-  layoutBroom();
-  document.fonts?.ready.then(layoutBroom);
   renderFloor();
 })();

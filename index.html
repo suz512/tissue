@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261218h" />
+  <link rel="stylesheet" href="styles.css?v=20261220a" />
 </head>
 <body>
   <!-- 상단 -->
@@ -17,25 +17,6 @@
     </div>
     <div class="foot" id="foot" aria-live="polite"></div>
   </header>
-
-  <!-- 빗자루: 바닥의 구겨진 휴지 치우기 -->
-  <button class="broom off" id="broom" aria-label="치울 휴지가 없어요" aria-disabled="true">
-    <span class="broom-art" aria-hidden="true">
-      <svg viewBox="0 0 40 80">
-        <defs>
-          <linearGradient id="bmH" x1="0" x2="1"><stop offset="0" stop-color="#f7f9fc" /><stop offset=".55" stop-color="#dfe4ec" /><stop offset="1" stop-color="#b9c2d1" /></linearGradient>
-          <linearGradient id="bmF" x1="0" x2="1"><stop offset="0" stop-color="#eef1f6" /><stop offset="1" stop-color="#aab4c4" /></linearGradient>
-          <linearGradient id="bmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="bb0" /><stop offset="1" class="bb1" /></linearGradient>
-        </defs>
-        <circle cx="20" cy="4" r="2.6" fill="none" stroke="#c3cad6" stroke-width="1.4" />
-        <rect x="18" y="6" width="4" height="41" rx="2" fill="url(#bmH)" />
-        <path d="M13 46h14l1.5 7h-17z" fill="url(#bmF)" />
-        <path d="M11.5 53h17l7.4 23.4c.3 1-.4 1.6-1.4 1.6H5.5c-1 0-1.7-.6-1.4-1.6z" fill="url(#bmB)" />
-        <path d="M15 56l-4 20M17.5 56l-2 20M20 56v20M22.5 56l2 20M25 56l4 20" stroke="rgba(255,255,255,.55)" stroke-width=".8" stroke-linecap="round" />
-        <path d="M8.8 62h22.4" stroke="rgba(60,64,72,.22)" stroke-width="1.2" />
-      </svg>
-    </span>
-  </button>
 
   <!-- 두루마리 -->
   <section class="stage" aria-label="오늘의 이슈 두루마리">
@@ -86,11 +67,20 @@
   <div class="peeks" id="peeks" aria-hidden="true"></div>
 
   <!-- 청소 후 실행 취소 -->
+  <!-- 바닥이 가득 찼는데 또 버리려 할 때 -->
+  <div class="full-pop" id="fullPop" role="alertdialog" aria-modal="true" aria-labelledby="fullPopMsg" aria-hidden="true">
+    <div class="full-pop-text">
+      <p aria-hidden="true">!!!</p>
+      <p id="fullPopMsg">바닥에 더 버릴 자리가 없어요<br />바닥 티슈를 왼쪽 밖으로 던져 치워 주세요</p>
+    </div>
+    <button type="button" class="full-pop-btn" id="fullPopGo">치우러 가기</button>
+  </div>
+
   <div class="toast" id="toast" role="status"><span></span><button type="button"></button></div>
 
   <div class="cursor" id="cursor" aria-hidden="true"></div>
 
   <script src="data.js?v=202612192243"></script>
-  <script src="app.js?v=20261218h"></script>
+  <script src="app.js?v=20261220a"></script>
 </body>
 </html>
