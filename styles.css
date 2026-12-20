@@ -75,7 +75,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: fixed; inset: 0;
   display: grid; place-items: center;
   padding-bottom: 16vh;
-  z-index: 2;
+  z-index: 8; /* 바닥의 구겨진 휴지(6~7)보다 앞: 길게 풀린 휴지가 바닥 휴지를 가림 */
   pointer-events: none;
   transition: padding-bottom 0.8s cubic-bezier(.4,0,.2,1);
 }
@@ -393,6 +393,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none; /* 꾹 누르기는 카드 들기 (길게 누르기 메뉴 대신) */
 }
 .card-wrap.lifted { filter: drop-shadow(36px 34px 34px rgba(110, 125, 165, 0.34)); }
 .card-wrap .hero, .card-wrap .hero img { -webkit-user-drag: none; }
@@ -573,7 +574,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   left: 50%;
   transform: translateX(-50%);
   bottom: clamp(32px, 6vh, 60px);
-  z-index: 7;
+  z-index: 9;
   padding: 10px 16px; border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.7);

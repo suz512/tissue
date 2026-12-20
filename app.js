@@ -49,6 +49,8 @@
   const SLOP = 10; // 제스처 방향을 정하기 전까지 무시하는 움직임(px)
   const tearDist = () => clamp(innerWidth * 0.2, 80, 130); // 칸을 이만큼 당기면 절취선이 끝까지 찢어짐
   const dragDist = () => clamp(innerWidth * 0.15, 56, 110); // 카드를 이만큼 끌면 버리기·보관 (가볍게)
+  const LIFT_MS = 380; // 이만큼 꾹 누르고 있으면 카드가 떠올라 자유롭게 옮겨짐
+  const LIFT_K = 1.03; // 떠올랐을 때 카드 크기
   const ROLL_K = 0.5; // 구겨진 휴지가 바닥에서 굴러갈 때 도는 정도 (공=1)
   const K_BALL_DRAG = 0.42; // 다 구겨졌을 때 손가락 아래 카드 크기
 
@@ -1749,7 +1751,10 @@
     };
     cardWrap.addEventListener("touchmove", (e) => {
       const t = e.touches[0];
-      if (s && !s.decided && s.claim == null && t) s.claim = claimOf(t.clientX - s.x0, t.clientY - s.y0);
+      if (s && !s.decided && s.claim == null && t) {
+        s.claim = claimOf(t.clientX - s.x0, t.clientY - s.y0);
+        if (s.claim != null) clearTimeout(s.hold);
+      }
       if (s?.decided || s?.claim) e.preventDefault();
     }, { passive: false });
     cardWrap.addEventListener("contextmenu", (e) => { if (s?.decided) e.preventDefault(); });
@@ -1786,23 +1791,75 @@
       }
     }
 
+    /* 꾹 누르기: 움직이지 않고 잠깐 누르고 있으면 카드가 살짝 떠올라 방향 상관없이 손가락을 따라감.
+     * 보관함 위에 놓으면 보관, 바닥(화면 아래쪽)에 놓으면 구겨서 버림, 그 밖엔 제자리로 */
+    function startLift() {
+      if (!s || s.decided || busy || !current) return;
+      s.decided = "lift";
+      s.k = 1; s.tilt = 0; s.zone = null;
+      s.seed = (mode === "trash" && tossedOf(unfolded)?.seed) || newSeed();
+      try { cardWrap.setPointerCapture(s.id); } catch {}
+      cardWrap.classList.add("lifted");
+      // 떠오르는 순간만 부드럽게
+      cardWrap.style.transition = "transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2)";
+      liftMove(s.cx, s.cy);
+      setTimeout(() => { if (s?.decided === "lift") cardWrap.style.transition = "none"; }, 180);
+      navigator.vibrate?.(8);
+    }
+    function liftMove(x, y) {
+      const dx = x - s.x0, dy = y - s.y0;
+      const ar = archiveBtn.getBoundingClientRect(), PAD = 36;
+      const overKeep = x > ar.left - PAD && y > ar.top - PAD;
+      const overFloor = !overKeep && y > groundY() - 120;
+      const blocked = floorFull() && mode !== "trash";
+      let target = LIFT_K - Math.min(0.4, Math.hypot(dx, dy) / 1000); // 멀리 옮길수록 조금씩 작아짐
+      if (overKeep) {
+        s.zone = "keep";
+        target = Math.min(target, 0.42);
+        archiveCatch(1, CAT[current.cat].color, true);
+      } else {
+        archiveCatch(0);
+        s.zone = overFloor ? (blocked ? "blocked" : "toss") : null;
+        if (s.zone === "toss") target = Math.min(target, 0.6);
+      }
+      // 바닥 위에선 구겨질 준비로 살짝 구김
+      const p = s.zone === "toss" ? 0.3 : 0;
+      if (p || s.p) { ensureCrumple(s.seed); setCrumple(p); }
+      s.p = p;
+      s.k = lerp(s.k, target, 0.3);
+      const h = s.hist, a = h[0], b = h[h.length - 1];
+      const vx = a && b && b.t > a.t ? (b.x - a.x) / (b.t - a.t) : 0;
+      s.tilt = lerp(s.tilt, clamp(vx * 6, -7, 7), 0.25); // 옮기는 방향으로 살짝 기울어짐
+      s.last = place(dx, dy, s.k, s.tilt, 0);
+    }
+
     cardWrap.addEventListener("pointerdown", (e) => {
       if (busy || !current || e.button > 0 || s) return;
       justDragged = false;
       const r = cardWrap.getBoundingClientRect();
       s = {
-        id: e.pointerId, x0: e.clientX, y0: e.clientY, decided: null, hist: [], p: 0, q: 0,
+        id: e.pointerId, x0: e.clientX, y0: e.clientY, cx: e.clientX, cy: e.clientY, decided: null, hist: [], p: 0, q: 0,
         gx: e.clientX - (r.left + r.width / 2), gy: e.clientY - (r.top + r.height / 2), // 잡은 지점 (카드 중심 기준)
       };
+      s.hold = setTimeout(startLift, LIFT_MS);
     });
 
     cardWrap.addEventListener("pointermove", (e) => {
       if (!s || e.pointerId !== s.id) return;
+      s.cx = e.clientX; s.cy = e.clientY;
+      if (s.decided === "lift") {
+        const now = performance.now();
+        s.hist.push({ x: e.clientX, y: e.clientY, t: now });
+        while (s.hist.length > 2 && now - s.hist[0].t > 90) s.hist.shift();
+        liftMove(e.clientX, e.clientY);
+        return;
+      }
       let dx = e.clientX - s.x0;
       const dy = e.clientY - s.y0;
       if (!s.decided) {
         if (s.claim == null) s.claim = claimOf(dx, dy);
         if (s.claim == null) return;
+        clearTimeout(s.hold); // 움직이기 시작하면 꾹 누르기 아님
         // 세로가 앞서면 스크롤에 맡기고 이 터치는 끝까지 무시
         if (!s.claim) { s = null; return; }
         // 보관함에서 꺼낸 글: 아래로 기운 대각선은 끌기(구기기·보관), 가로는 옆 글로 넘기기
@@ -1832,6 +1889,7 @@
       if (!s) return;
       const st = s;
       s = null;
+      clearTimeout(st.hold);
       if (!st.decided) return;
       justDragged = true;
       setTimeout(() => (justDragged = false), 60);
@@ -1839,6 +1897,18 @@
       const recent = b && performance.now() - b.t < 120; // 멈췄다 놓은 건 던지기 아님
       const vx = a && b && recent ? (b.x - a.x) / Math.max(16, b.t - a.t) : 0;
 
+      if (st.decided === "lift") {
+        cardWrap.classList.remove("lifted");
+        cardWrap.style.transition = "none";
+        const last = { ...st.last, p: st.p };
+        if (!cancel && st.zone === "keep") { learnHint("keep"); finishReading(last); }
+        else if (!cancel && st.zone === "toss") { learnHint("toss"); tossCurrent(last); }
+        else {
+          settleCard(last);
+          if (!cancel && st.zone === "blocked") callBalls();
+        }
+        return;
+      }
       if (st.decided === "swipe") {
         const sx = st.sx || 0;
         const dir = -Math.sign(Math.abs(vx) > 0.4 ? vx : sx);
