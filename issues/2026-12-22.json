@@ -1,0 +1,738 @@
+{
+  "date": "2026-12-22",
+  "articles": [
+    {
+      "id": "l-1222-darkroom",
+      "cat": "launch",
+      "title": "오늘의 신규 출시 뉴스",
+      "lead": "경기 흐름을 문장으로 정리하는 티빙 AI 요약과 맛집 방문 기록을 배지로 바꾼 캐치테이블이 나왔어요. 해외에선 X가 iPhone 앱을 유리 질감으로 새로 입었고 Darkroom은 보정 전후를 선 하나로 비교해요.",
+      "minutes": 4,
+      "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/darkroom-7-8-compare.jpg",
+      "imageAlt": "Mac 화면 속 설경 사진이 가운데 세로선을 기준으로 왼쪽은 원본, 오른쪽은 보정본으로 나뉜 Darkroom 7.8 분할 비교",
+      "imageCredit": "9to5Mac (Darkroom)",
+      "body": [
+        {
+          "h": "국내"
+        },
+        {
+          "img": "https://www.ddaily.co.kr/photos/2026/12/21/2026122115201043493_l.png",
+          "alt": "KCC와 LG 경기 화면 오른쪽에 경기 볼거리와 관전 포인트를 문장으로 정리한 티빙 AI 요약 탭",
+          "credit": "디지털데일리 (티빙)"
+        },
+        {
+          "t": "티빙 AI 요약, 늦게 들어와도 경기 흐름을 읽어요",
+          "p": "티빙이 KBL 프로농구 중계의 경기 상세 화면에 'AI 요약' 탭을 더했어요. 경기 전엔 볼거리를, 경기 중엔 흐름을, 경기 후엔 활약한 선수를 문장으로 정리해 줘요. 21일 KCC와 LG 경기에선 영남 더비의 순위 판도를 제목으로 걸고 순위 시나리오, 예상 선발 명단, 승리 확률 55% 예측을 한 화면에 모았어요. 숫자는 서버가 계산하고 AI는 그 데이터를 문장으로만 바꿔요. 원래 기록에 없는 숫자나 틀린 선수 이름은 자동 검사로 걸러내요. 중간에 들어온 시청자가 문자 중계를 거슬러 읽지 않고도 지금까지의 흐름을 바로 따라잡는 게 달라진 점이에요.",
+          "s": [
+            0
+          ]
+        },
+        {
+          "img": "https://www.ddaily.co.kr/photos/2026/12/21/2026122115440907422_l.jpg",
+          "alt": "휴대폰 화면 속 다이아몬드 모양의 프리미엄 다이너 플래티넘 배지와 상위 1% 고객 예약 방문 13배 그래프가 놓인 캐치미식가 소개 이미지",
+          "credit": "디지털데일리 (캐치테이블)"
+        },
+        {
+          "t": "캐치미식가, 맛집 방문 기록이 배지가 돼요",
+          "p": "캐치테이블이 예약과 방문 기록으로 배지를 주는 '캐치미식가'를 내놨어요. 프리미엄 다이너, 스시 오마카세 고수, 미쉐린 스타 컬렉터 같은 배지를 브론즈부터 플래티넘까지 등급으로 나눠요. 가장 높은 프리미엄 다이너 플래티넘은 상위 0.005%에게만 돌아가요. 배지는 마이페이지에 모이고 프로필에 걸거나 이미지로 공유할 수 있어요. 손님이 동의하면 식당의 예약 관리 패드에도 배지가 떠서 직원이 취향에 맞춰 미리 준비해요. 리뷰를 꾸준히 믿을 만하게 쓴 사람에게 주는 '신뢰 리뷰어' 배지는 베타로 먼저 열었어요. 같은 기록이 내 자랑거리도 되고 식당의 응대 정보도 되는 설계예요.",
+          "s": [
+            1
+          ]
+        },
+        {
+          "h": "해외"
+        },
+        {
+          "t": "Darkroom 7.8, 선 하나를 밀며 보정 전후를 비교해요",
+          "p": "사진 편집 앱 Darkroom이 iPhone과 iPad 그리고 Mac용 7.8 업데이트를 내놨어요. 새로 생긴 분할 비교는 사진 위에 움직이는 선을 하나 두고 한쪽엔 원본을 다른 쪽엔 보정본을 보여 줘요. 화이트 밸런스 같은 슬라이더를 움직이면 그 차이가 실시간으로 바뀌어요. iPad와 Mac에선 두 장을 나란히 띄우는 보기도 생겼어요. iPhone에선 내보내기 버튼 자리를 저장이나 복사 같은 바로가기로 바꿔 한 번에 저장해요. 프리셋을 커뮤니티 전체가 아닌 특정한 한 사람에게 AirDrop으로 건네는 기능도 더했어요. 앱은 무료이고 유료 구독인 Darkroom+는 1월 4일까지 첫해 30% 할인해 27.99달러예요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "t": "X, iPhone 앱이 유리 질감으로 바뀌었어요",
+          "p": "X가 iPhone 앱에 Liquid Glass 디자인을 모든 사용자에게 열었어요. 지난주 12.52 버전에서 일부 계정에만 보이던 모습이 이제 전체로 퍼지는 중이에요. 아래 탭 막대는 타임라인 위에 반투명 유리처럼 떠 있어요. 스크롤하면 홈과 글쓰기 버튼만 남기고 작게 줄어들어요. 답글 창에선 대화를 벗어나지 않고 바로 사진을 붙일 수 있어요. iOS 26에 Liquid Glass가 나온 지 15개월 만이라 Chrome, Slack, WhatsApp보다 한참 늦은 편이에요. 디자인 책임자 Benji Taylor는 더 아름답고 매끄럽고 즐거운 X라고 소개했어요. 아직 옛 화면이 보이면 앱을 최신으로 올리고 완전히 껐다 켜면 돼요.",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/proton-translate-english-french.png",
+          "alt": "왼쪽 영어 문장과 오른쪽 프랑스어 번역이 좌우로 나란히 놓인 Proton Translate 입력 창",
+          "credit": "9to5Mac (Proton)"
+        },
+        {
+          "t": "Proton Translate, 기록을 남기지 않는 번역기",
+          "p": "Proton이 21일 웹 번역 서비스 Proton Translate를 내놨어요. 75개 언어를 지원하고 계정 없이도 한 번에 2,000자까지 무료로 번역해요. 원문과 번역문을 좌우로 나란히 놓아요. PDF, Word, PowerPoint 문서는 레이아웃을 지킨 채 옮기고 반복되는 용어도 같은 말로 맞춰요. 맥락을 적는 칸이 따로 있고 존댓말 수준, 직역과 의역, 성별 표현을 고르는 스타일 설정도 있어요. 시간을 더 들여 뜻을 따지는 신중 모드도 골라요. 입력은 브라우저에서 암호화되고 서버에 요청 기록을 남기지 않으며 AI 학습에도 쓰지 않아요. 휴대폰 앱은 아직 없고 원하는 사람이 많으면 만들 계획이에요.",
+          "s": [
+            5,
+            6
+          ]
+        }
+      ],
+      "takeaway": [
+        "보정 전후를 버튼 대신 끌 수 있는 선 하나로 보여 주면 변화가 손끝에서 바로 읽혀요.",
+        "실시간 중계 화면에 지금까지의 흐름을 문장으로 요약하는 탭을 두면 늦게 온 사람도 바로 합류해요.",
+        "활동 기록을 등급 배지로 바꾸면 자랑할 거리와 서비스 쪽 정보가 한 화면에서 같이 생겨요."
+      ],
+      "sources": [
+        {
+          "label": "디지털데일리 · 수치는 서버가, 문장은 AI가…티빙, 스포츠 중계에 'AI 요약' 도입",
+          "url": "https://www.ddaily.co.kr/page/view/2026122115252076107"
+        },
+        {
+          "label": "디지털데일리 · 캐치테이블, 취향 기반 서비스 출시",
+          "url": "https://www.ddaily.co.kr/page/view/2026122115451342624"
+        },
+        {
+          "label": "9to5Mac · Darkroom adds live before-and-after views and one-tap saving for photo edits",
+          "url": "https://9to5mac.com/2026/12/21/darkroom-7-8-split-compare-quick-save/"
+        },
+        {
+          "label": "9to5Mac · X for iPhone gets its long-overdue Liquid Glass redesign",
+          "url": "https://9to5mac.com/2026/12/21/x-liquid-glass-iphone/"
+        },
+        {
+          "label": "iThinkDifferent · X app starts rolling out Liquid Glass on iPhone",
+          "url": "https://www.ithinkdiff.com/x-app-liquid-glass-iphone/"
+        },
+        {
+          "label": "Proton · Proton Translate",
+          "url": "https://proton.me/blog/proton-translate"
+        },
+        {
+          "label": "9to5Mac · Proton built a translator around privacy, but Apple still has one big advantage",
+          "url": "https://9to5mac.com/2026/12/21/proton-translate-vs-apple-translate-iphone-privacy/"
+        }
+      ]
+    },
+    {
+      "id": "g-1222-pandoro",
+      "cat": "graphic",
+      "title": "연말 포장이|장식을 덜거나|확 더해요",
+      "lead": "판도로 상자는 눈송이 하나 없이 금박 글자만 둘렀고 Lindt 달력은 눈 덮인 산장을 통째로 그렸어요. 올해 연말 그래픽은 장식을 덜어 내는 쪽과 옛 크리스마스를 끝까지 꺼내는 쪽으로 갈라져요.",
+      "minutes": 5,
+      "image": "https://i0.wp.com/thedieline.com/wp-content/uploads/2026/12/6b0810a8b11a6f8f1c319813_Pandoro-Gustificio_case_study_nju_06-p-3200-scaled.jpg",
+      "imageAlt": "짙은 파란 배경 앞에 위로 갈수록 좁아지는 노란 Gustificio 판도로 상자가 서 있고 커다란 T와 G 글자가 모서리를 감싸요",
+      "imageCredit": "DIELINE (nju:design · Gustificio)",
+      "body": [
+        {
+          "t": "Gustificio, 눈송이 대신 로고 글자를 둘렀어요",
+          "p": "이탈리아 식품 브랜드 Gustificio의 판도로 상자에는 눈송이도 장식 공도 호랑가시나무도 없어요. 판도로는 베로나에서 온 버터 향 빵이고 수십 년 동안 꼭대기를 자른 피라미드 상자에 담겨 왔어요. nju:design은 이 모양을 위로 갈수록 가늘어지는 길쭉한 탑으로 다시 짰어요. 로고는 앞면에 찍지 않고 GUSTIFICIO 글자를 크게 키워 상자 모든 면에 감았어요. 커다란 G는 한 모서리를 휘감고 T는 다른 모서리에서 넘어가서 상자를 돌려 봐야 이름이 맞춰져요. 글자는 브랜드 고유의 노란색 위에 금박으로 눌렀고 빛에 따라 또렷해졌다가 상자에 녹아들어요. 판도로라는 이름 자체가 황금빛 빵이라는 뜻이라 금박 하나로 축제 분위기와 제품 설명을 같이 해낸 셈이에요. 꼭대기에는 리본 손잡이를 꿰어 선물 가방처럼 들 수 있게 했어요.",
+          "s": [
+            0
+          ]
+        },
+        {
+          "q": "연말 포장은 보통 장식을 얼마나 쌓느냐로 경쟁하지만 이 상자는 모양과 글자만으로 충분하다는 걸 보여 줘요.",
+          "by": "Chloe Cordover · DIELINE 필자"
+        },
+        {
+          "img": "https://i0.wp.com/thedieline.com/wp-content/uploads/2026/12/1797429977995.jpeg",
+          "alt": "흰 사선 줄무늬가 그려진 빨간 Coca-Cola 상자들 위에 산타가 그려진 캔과 유리병이 놓여 있고 캔에는 리본 모양 꼬리표가 달려 있어요",
+          "credit": "DIELINE (Coca-Cola)"
+        },
+        {
+          "t": "Coca-Cola, 원래 있던 네모와 리본으로 선물을 쌌어요",
+          "p": "Coca-Cola는 올해 연말 포장을 새 그림 대신 이미 가진 브랜드 자산을 다시 섞어 만들었어요. 빨간 네모 로고인 Arden Square는 포장지가 되고 흰 물결 띠인 Dynamic Ribbon은 그 포장지를 묶는 리본이 됐어요. 오리지널과 제로 슈거 그리고 다이어트 콜라에는 기간 한정 산타 포장이 붙고 산타는 유리병을 손에 들고 있어요. Gustificio가 로고 글자로 장식을 대신했다면 Coca-Cola는 로고를 둘러싼 도형까지 장식으로 바꿨어요. 다만 평가는 엇갈려요. 깔끔하고 영리하지만 예년보다 온기가 부족하고 몇몇 요소는 기계처럼 차갑게 느껴진다는 비판이 나왔어요. 덜어 낸 연말 포장이 세련돼 보이는 대신 정을 잃을 수 있다는 걸 보여 주는 사례예요.",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "img": "https://i0.wp.com/thedieline.com/wp-content/uploads/2026/12/Screenshot-2026-12-15-at-10.16.49-AM.png",
+          "alt": "펼친 Lindt Teddy 어드벤트 캘린더 도면에 눈 덮인 빨간 산장과 창문마다 곰 초콜릿이 보이고 양옆에 반짝이는 트리가 서 있어요",
+          "credit": "DIELINE (Derek&Eric · Lindt)"
+        },
+        {
+          "t": "Lindt, 달력 세 개를 그림책 장면으로 채웠어요",
+          "p": "반대쪽 끝에는 Lindt가 있어요. Lindt는 올해 어드벤트 캘린더를 세 종류 냈고 스튜디오 Derek&Eric은 상자마다 그림책 한 장면을 그려 넣었어요. 눈 내린 스위스 풍경을 손으로 칠한 뒤 금박에 싸인 실제 초콜릿을 실물처럼 렌더링해 그 안에 앉혔어요. Teddy 상자에서는 빨간 산장의 덧문마다 작은 곰이 내다보고 문 위에는 울새가 앉아 있어요. Santa 상자에서는 썰매 뒤로 별똥별이 지나가고 금빛 순록 셋이 이름 쓰는 칸이 달린 표지판 옆에 내려앉아요. Festive 상자는 빨간 리본을 감은 금빛 전나무에 Lindor 트러플을 장식 공처럼 매달았어요. 덜어 낸 앞의 두 사례와 달리 여기선 초콜릿 자체가 장식이 되고 받는 사람 이름까지 그림 안에 들어가요.",
+          "s": [
+            3
+          ]
+        },
+        {
+          "img": "https://cdn.mos.cms.futurecdn.net/8UrpEHWyYauSbrxpxNKxRW-1920-80.jpg",
+          "alt": "반짝이는 빨간 배경에 유리처럼 매끈한 분홍 크리스마스 장식 공 세 개가 나란히 놓여 있어요",
+          "credit": "Creative Bloq (Neptunio via Fandom)"
+        },
+        {
+          "t": "Frutiger Jolly, 반짝이는 옛 인터넷 크리스마스가 돌아왔어요",
+          "p": "온라인에서는 Frutiger Jolly라는 이름이 다시 돌고 있어요. 초기 인터넷 시절을 대표하는 유리처럼 매끈한 Frutiger Aero 감성에 크리스마스 소재를 얹은 스타일이에요. Frutiger Holiday나 Frutiger Christmas로도 불려요. 빨강과 초록에 금색을 더하고 차가운 하늘색까지 섞은 색에 흐르는 곡선이 깔리고 꿈결 같은 질감이 얹혀요. 그 위에 장식 공과 눈송이 그리고 트리가 실물처럼 반들반들하게 그려져요. 조금 촌스럽지만 연말 향수를 한껏 불러온다는 평이 나와요. Lindt가 그림책 속 옛 크리스마스를 꺼냈다면 이쪽은 옛 인터넷 화면 속 크리스마스를 꺼낸 셈이에요.",
+          "s": [
+            4
+          ]
+        },
+        {
+          "h": "왜 연말 그래픽이 둘로 갈라질까"
+        },
+        {
+          "p": "두 갈래 모두 흔한 크리스마스 그림과 거리를 두려는 시도로 볼 수 있어요. 덜어 내는 쪽은 눈송이와 트리 대신 로고 글자나 브랜드 도형으로 연말을 말하고 더하는 쪽은 아예 누구나 기억하는 옛 크리스마스를 끝까지 밀어붙여요. 어중간한 장식이 가장 쉽게 묻힌다는 걸 둘 다 알고 있는 셈이에요. 여기에 올해는 AI가 만든 것 같은 그림을 향한 거부감이 겹쳤어요. London Eye의 연말 그림은 받침 없이 떠 있는 관람차 칸 때문에 AI로 만들었다는 의심을 받았고 Coca-Cola는 지난해 AI 광고로 비판을 받은 뒤 올해는 사람이 직접 찍은 것으로 보이는 광고를 내놨어요.",
+          "s": [
+            0,
+            1,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "q": "드디어 AI 없는 광고예요. 콜라가 현실로 돌아온 걸 환영해요.",
+          "by": "Coca-Cola 연말 광고에 달린 YouTube 댓글"
+        },
+        {
+          "p": "그래서 연말 그래픽을 고를 때 기준은 깔끔함보다 사람 손이 느껴지느냐가 될 가능성이 커요. 연말 배너나 앱 아이콘을 바꿀 때 눈송이를 덧붙이기보다 Gustificio처럼 로고 글자를 크게 잘라 화면 가장자리에 걸치게 해 보세요. 금색 같은 색 하나로 제품 이야기까지 묶으면 더 좋아요. 반대로 따뜻함을 원하면 Lindt처럼 받는 사람 이름 칸 하나를 그림 안에 넣는 것만으로도 개인적인 선물처럼 보여요. 다만 Coca-Cola 사례처럼 덜어 내기만 하면 차갑게 보일 수 있으니 질감이나 손그림 한 군데는 남겨 두는 편이 안전해요.",
+          "s": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "takeaway": [
+        "연말 장식이 필요할 때 먼저 우리 로고와 브랜드 색으로 할 수 있는지 따져 봐요.",
+        "어중간하게 꾸미기보다 덜어 내든 더하든 한쪽 끝까지 가야 눈에 남아요.",
+        "덜어 낸 화면일수록 손으로 그린 흔적 하나가 온기를 지켜 줘요."
+      ],
+      "sources": [
+        {
+          "label": "DIELINE · This Pandoro Box Turns Its Logo Into a Puzzle You Have to Walk Around",
+          "url": "https://thedieline.com/this-pandoro-box-turns-its-logo-into-a-puzzle-you-have-to-walk-around/"
+        },
+        {
+          "label": "DIELINE · Coca-Cola Shows Off 2026 Holiday System",
+          "url": "https://thedieline.com/coca-cola-shows-off-2026-holiday-system/"
+        },
+        {
+          "label": "The Coca-Cola Company · 2026 holiday campaign",
+          "url": "https://www.coca-colacompany.com/media-center/coca-cola-2026-holiday-campaign"
+        },
+        {
+          "label": "DIELINE · Derek&Eric Gave Lindt's Advent Calendars the Christmas Nostalgia We All Crave",
+          "url": "https://thedieline.com/derekeric-gave-lindts-advent-calendars-the-christmas-nostalgia-we-all-crave/"
+        },
+        {
+          "label": "Creative Bloq · What is Frutiger Jolly, the tacky Y2K trend we love to hate",
+          "url": "https://www.creativebloq.com/news/what-is-frutiger-jolly-the-tacky-y2k-trend-we-love-to-hate"
+        },
+        {
+          "label": "Creative Bloq · Looks like Coca-Cola really doesn't want another AI Christmas ad controversy",
+          "url": "https://www.creativebloq.com/news/looks-like-coca-cola-really-doesnt-want-another-ai-christmas-ad-controversy"
+        },
+        {
+          "label": "Creative Bloq · Even the London Eye is getting AI slop allegations",
+          "url": "https://www.creativebloq.com/news/even-the-london-eye-is-getting-ai-slop-allegations"
+        }
+      ]
+    },
+    {
+      "id": "m-1222-real-joke",
+      "cat": "marketing",
+      "title": "말도 안 되는 걸|진짜로|만들었어요",
+      "lead": "커피 컵 모양 안테나로 메뉴를 우주에 쏘고, 패딩 밈을 진짜 수납 재킷으로 짓고, 트리 꼭대기 별 자리에 사람을 올렸어요. 영상으로 그리면 넘길 농담을 실제로 세워서 '진짜야?'를 끌어내요.",
+      "minutes": 5,
+      "image": "https://www.gadgetreview.com/wp-content/uploads/Dunkins-menu.jpg",
+      "imageAlt": "별이 가득한 밤하늘 아래 천문대 건물 위에 주황 띠를 두른 거대한 Dunkin' 커피 컵 모양 안테나가 서 있고 옆에 둥근 돔이 있는 모습",
+      "imageCredit": "Gadget Review · Dunkin' Chile",
+      "body": [
+        {
+          "t": "Dunkin'은 커피 컵 모양 안테나로 메뉴를 우주에 보내요",
+          "p": "칠레의 Dunkin'은 북부 비쿠냐의 마말루카 천문대에 높이 8미터가 넘는 안테나를 세웠어요. 생김새는 Dunkin' 커피 컵 그대로예요. 이 안테나는 메뉴와 레시피를 이진 코드로 바꿔 초고주파 전파에 실어 쉬지 않고 우주로 쏘아 보내요. 브랜드 가이드라인과 디자인 자료까지 담아서 외계 문명이 직접 가맹점을 열 수 있게 하겠다는 설정이에요. 24시간 생중계도 열어서 누구나 우주로 보낼 메시지를 남길 수 있고 칠레 매장에서도 우주 콘셉트 행사가 함께 열렸어요. 현지 대행사 The Plan이 만들었어요. '커피가 그렇게 맛있다면 왜 지구인만 마셔야 하나'라는 농담 한 줄을 광고 영상 속 장면으로 그리지 않고 진짜 장비로 세웠다는 점이 달라요. 별밤 아래 선 컵 사진 한 장만으로 이야기가 다 전해져요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "q": "우리가 바란 반응은 '잠깐 저 사람들 진짜로 하는 거야?'였어요.",
+          "by": "Tomas Alumna · The Plan 공동창업자 겸 크리에이티브 총괄"
+        },
+        {
+          "img": "https://www.bandt.com.au/information/uploads/2026/12/05_IKEA_Press.jpg",
+          "alt": "회색 배경 앞에서 남자가 발목까지 내려오는 거대한 노란 패딩을 펼쳐 입고 걸어가고 안감 칸마다 신발과 세면도구 같은 소지품이 들어 있는 모습",
+          "credit": "B&T · IKEA Alsulaiman"
+        },
+        {
+          "t": "IKEA는 패딩 밈을 수납 재킷으로 지었어요",
+          "p": "사우디아라비아와 바레인에서 IKEA를 운영하는 IKEA Alsulaiman은 Droga5 London과 함께 'Storage Jacket'을 만들었어요. 출발점은 Z세대가 즐겨 돌려 보던 '말도 안 되게 큰 패딩' 밈이었어요. 파리 디자이너 Gilles Asquin이 손으로 지은 거대한 패딩 안감에는 SKUBB와 PAX 같은 IKEA 수납 제품을 본뜬 칸이 줄지어 있어요. 앞 지퍼 손잡이는 육각 렌치 모양이고 손잡이 끈은 파란 FRAKTA 가방에서 가져왔어요. 옷걸이에 건 일주일 치 옷에 신발까지 들어가요. 60초 영상은 무대처럼 꾸민 공항 보안 검색대에서 패션 광고처럼 찍었어요. 재킷은 팔지 않는 시제품 한 벌이고 매장에서 파는 건 그 안에 든 수납함이에요. Dunkin'이 말장난 같은 설정을 장비로 만들었다면 IKEA는 인터넷 농담을 진짜 옷으로 만들었어요.",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "img": "https://campaignbrief.com/wp-content/uploads/2026/12/be_a_star_1.jpg",
+          "alt": "시드니 고층 빌딩을 배경으로 주황 장식이 달린 커다란 크리스마스트리 꼭대기에 별 모양 머리 장식을 쓴 사람이 서 있고 광장에서 사람들이 올려다보는 모습",
+          "credit": "Campaign Brief · Jetstar"
+        },
+        {
+          "t": "Jetstar는 트리 꼭대기 별 자리에 사람을 올렸어요",
+          "p": "호주 항공사 Jetstar는 시드니 해외여객터미널 앞에 8미터짜리 크리스마스트리를 세우고 꼭대기 별 자리에 사람을 올렸어요. 별 찾기 이벤트에서 뽑힌 Tamika McCoy가 그 자리에 서서 4시간 동안 생중계에 나섰어요. 목표는 '좋아요' 18만 개였고 다 채우면 1년 치 무료 항공권을 받아요. 좋아요가 하나 늘 때마다 상품에 한 걸음씩 가까워지는 구조예요. 결과는 4시간 만에 420만 개였고 3시간째에 이미 목표의 20배를 넘겼어요. 시작은 이름 속 별과 트리 꼭대기 별을 잇는 말장난이었어요. 앞의 두 사례가 물건을 만들었다면 Jetstar는 사람을 장식으로 세웠어요. 보는 사람이 누르는 숫자가 결말을 정하니 농담이 참여로 바뀌었어요.",
+          "s": [
+            4
+          ]
+        },
+        {
+          "q": "Jetstar 이름에도 별이 있고 크리스마스트리 꼭대기에도 별이 있어요. 거기에 뭔가 있을 것 같았어요.",
+          "by": "Brad Scott · Thinkerbell 소셜 총괄"
+        },
+        {
+          "h": "농담을 진짜로 세우면 뭐가 달라지나"
+        },
+        {
+          "p": "세 사례 모두 시작은 한 줄짜리 농담이에요. 영상이나 합성 이미지로 그렸다면 금방 넘겼을 설정을 진짜 안테나와 진짜 옷으로 옮겼고 진짜 사람을 트리에 올렸어요. 생성 이미지가 넘치는 지금은 화면 속 그림만으로 놀라게 하기 어려워요. 실제로 세웠다는 사실 자체가 볼거리가 되고 '진짜야?'라는 물음이 공유할 이유가 될 가능성이 커요.",
+          "s": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "p": "디자이너가 바로 해 볼 만한 것도 있어요. 브랜드 이름이나 제품 모양에서 말장난 하나를 찾아 실물 크기로 키워 보는 거예요. Dunkin'처럼 로고가 박힌 컵을 그대로 구조물로 키우면 사진 한 장에 브랜드가 다 들어가요. 실물을 만들 예산이 없다면 Jetstar처럼 목표 숫자와 현재 숫자를 가장 크게 띄운 생중계 화면부터 설계해 볼 만해요. 상세페이지 첫 화면에 IKEA처럼 제품 쓰임새를 엉뚱하게 부풀린 컷 하나를 두는 것도 방법이에요.",
+          "s": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "p": "한계도 있어요. 세 브랜드 모두 판매가 얼마나 늘었는지는 밝히지 않았어요. Jetstar의 좋아요 420만 개가 항공권 예약으로 이어졌는지도 알 수 없어요. IKEA 재킷처럼 실물이 팔지 않는 시제품이면 보고 찾아온 사람이 허탈할 수도 있어요. 진짜로 만든 물건 옆에 실제로 살 수 있는 제품으로 가는 길을 함께 그려 두는 게 안전해요.",
+          "s": [
+            2,
+            4
+          ]
+        }
+      ],
+      "takeaway": [
+        "화면 속에 그리면 넘길 농담도 실제로 세우면 이야깃거리가 돼요",
+        "브랜드 이름과 제품 모양 안에 이미 말장난 재료가 들어 있어요",
+        "참여형이라면 목표 숫자와 현재 숫자를 가장 크게 보여 줘요"
+      ],
+      "sources": [
+        {
+          "label": "Gadget Review · Dunkin' Is Broadcasting Instructions Into Space So Aliens Can Open Their Own Donut Franchise",
+          "url": "https://www.gadgetreview.com/dunkin-is-broadcasting-instructions-into-space-so-aliens-can-open-their-own-donut-franchise"
+        },
+        {
+          "label": "Muse by Clios · Dunkin' Donuts Beams Its Menu Into Space",
+          "url": "https://musebyclios.com/advertising/dunkin-beams-its-menu-into-space/"
+        },
+        {
+          "label": "B&T · Droga5 London turns IKEA storage into couture for Saudi Arabia and Bahrain",
+          "url": "https://www.bandt.com.au/droga5-london-turns-ikea-storage-into-couture-for-saudi-arabia-bahrain/"
+        },
+        {
+          "label": "Muse by Clios · IKEA Steps Onto the Couture Runway With Its Ludicrously Large Storage Jackets",
+          "url": "https://musebyclios.com/advertising/ikea-steps-onto-the-couture-runway-with-its-ludicrously-large-storage-jacket/"
+        },
+        {
+          "label": "Campaign Brief · Jetstar puts a human on top of a Christmas tree in new 'Be a Star' activation via Thinkerbell",
+          "url": "https://campaignbrief.com/jetstar-puts-a-human-on-top-of-a-christmas-tree-in-new-be-a-star-activation-via-thinkerbell/"
+        }
+      ]
+    },
+    {
+      "id": "t-1222-scarf",
+      "cat": "trend",
+      "title": "사지 말라는 가게에|3시간|줄을 서요",
+      "lead": "\"너네 지금 과소비야\" 하고 손님을 말리는 남대문 스카프 가게 앞에 번호표를 받고 3시간씩 줄을 서요. 6장에 1만 원짜리 스카프 하나 덕분에 연말 남대문시장 골목 전체가 다시 북적이고 있어요.",
+      "minutes": 6,
+      "image": "https://cdnweb01.wikitree.co.kr/webdata/editor/202611/12/img_20261112103350_141a3aec.jpg",
+      "imageAlt": "남대문시장 상가 골목을 가득 메운 채 스카프 가게 쪽으로 몰려든 사람들",
+      "imageCredit": "위키트리 (유튜브 WIKIPICKY 위키피키 캡처)",
+      "body": [
+        {
+          "t": "\"과소비야\" 한마디가 숏폼을 탔어요",
+          "p": "주인공은 남대문시장 중앙상가 골목의 잡화점 '한양사' 사장님이에요. 수십 년 동안 어머니와 함께 스카프를 6장에 1만 원씩 팔아 온 상인이에요. 그런데 이 사장님은 물건을 팔지 않으려고 해요. 손님이 스카프를 고르면 \"너네 지금 과소비야. 사가도 집에 가면 안 써\"라고 하고 \"비닐에 있을 때가 제일 예쁘다\"며 손사래를 쳐요. 이 장면이 짧은 영상으로 퍼지면서 '스카프리오'에 '남대문 임영웅'이라는 별명까지 붙었어요. 사람들은 스카프보다 사장님의 핀잔을 직접 들으러 시장에 가요. 물건을 사는 일이 만담 한 편을 보고 오는 일이 된 셈이에요.",
+          "s": [
+            1,
+            3
+          ]
+        },
+        {
+          "img": "https://newsimg.hankookilbo.com/2026/11/03/97eb313b-057f-4080-91e8-4b30ee3832ae.jpg",
+          "alt": "스카프 가게 셔터에 붙은 '영업 종료 (일요일까지 휴무)' 손글씨 안내문과 손님을 응대하는 사장님 영상 장면",
+          "credit": "한국일보 (남대문다다구리 인스타그램·유튜브 캡처)"
+        },
+        {
+          "t": "돈 벌 때인데 셔터를 내렸어요",
+          "p": "손님이 한꺼번에 몰리자 사장님은 10월 31일 '영업 종료' 안내문을 붙이고 가게를 닫았어요. 주변 상인들에게 본의 아니게 불편을 주고 있다는 이유였어요. 11월 4일 다시 문을 열자 100명 안팎이 몰렸고 경찰까지 출동했어요. 사장님은 다음 날 또 하루를 쉬었어요. 그러고는 사비로 경호 인력 3명을 불러 가게 앞에 차단선을 쳤어요. 보통은 사람이 몰릴 때 바짝 팔기 마련인데 이 가게는 거꾸로 문을 닫았어요. 누리꾼들은 \"돈보다 사람을 더 중요하게 생각하는 분 같다\"며 오히려 더 큰 응원을 보냈어요.",
+          "s": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "q": "저도 물 들어올 때 돈 벌고 싶어요. 하지만 이건 아니에요. 제 손을 벗어났어요.",
+          "by": "남대문 스카프 아저씨 · 한양사 사장"
+        },
+        {
+          "t": "온라인 가게엔 하루 13만 명이 몰렸어요",
+          "p": "줄을 못 서는 사람들을 위해 11월 12일 네이버 스마트스토어를 열었는데 이것도 난리가 났어요. 그날 오후 1시 15분까지 13만 2,000명이 들어왔고 상품은 몽땅 품절됐어요. 파는 건 6장에 1만 원 세트 하나예요. 무늬는 손님이 못 고르고 사장님이 알아서 골라 보내요. 상세 페이지에는 '과소비 절대 금지'라고 적혀 있어요. 문의 게시판은 사장님 말투를 따라 하는 응원 글로 800개 가까이 찼어요. \"초심 잃었네\"와 \"이럴 때 노 저어야지\"로 반응이 갈리기도 했어요. 그래도 사장님은 유튜브 후원 기능을 닫으며 \"돈 쓰지 말랬는디 그런댜\"라고 했어요. 후원은 사양하고 장사로만 만나겠다는 거예요.",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "img": "https://cdn.gukjenews.com/news/photo/202611/3764001_3948199_144.png",
+          "alt": "남대문시장 숭례문수입상가 앞 인도를 따라 길게 늘어선 스카프 가게 대기 줄",
+          "credit": "국제뉴스 (독자 유수진 제공)"
+        },
+        {
+          "t": "이제는 번호표 받고 3시간 기다려요",
+          "p": "11월 10일엔 가게가 문을 닫았는데도 골목에 사람이 꽉 차서 압사가 걱정된다는 신고까지 들어갔어요. 그래서 11월 20일부터는 번호표가 생겼어요. 표를 받은 손님이 10명 안팎씩 줄로 구획한 구역에 들어가 고르고 계산하는 방식이에요. 서울 중구는 남대문시장을 정부 인파 관리 시스템 지역에 넣어 달라고 요청했어요. 12월 7일엔 사장님이 SNS에 \"웬만하면 나오지들 말어! 병나!\"라고 올렸어요. 빗속에서 줄 서다 다 젖은 손님들을 보고 마음이 안 좋았대요. 그래도 줄은 줄지 않았어요. 21일 방송에선 한 손님이 \"10시 반부터 3시간째 줄 서 있다\"고 했어요.",
+          "s": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "img": "https://news.nateimg.co.kr/orgImg/hs/2026/12/21/6b175e09-2772-4adb-80d4-76ce695ec544.jpg",
+          "alt": "SBS 생활의 달인 연말 특집에서 스카프 더미 앞에 선 남대문 스카프 아저씨",
+          "credit": "MHN스포츠 (SBS 생활의 달인 방송 화면)"
+        },
+        {
+          "t": "옆집 그릇 가게까지 바빠졌어요",
+          "p": "21일 SBS '생활의 달인'은 연말 특집 '2026 화제의 달인' 첫 순서로 스카프 아저씨를 다시 불렀어요. 이 프로그램 역대 최고 시청률을 찍은 주인공이에요. 같은 방송에 나온 그릇 가게 달인은 스카프 가게 구경 온 손님들이 자기 가게에도 들르고 먹자골목까지 간다며 고마워했어요. 줄이 너무 길거나 휴업한 날엔 손님들이 호떡집과 칼국수 골목으로 흩어졌어요. 갈치조림 식당도 덕을 봤어요. 젊은 손님도 늘었어요. 올해 1~8월 남대문 상권 주말 결제 건수는 2년 전보다 20대 이하에서 44% 늘었고 30대에서는 53% 늘었어요. 때타월과 옥반지를 찾는 손님도 많아졌어요. 비녀를 사러 오는 손님도 생겼어요. 앞 장면들이 가게 하나의 줄이었다면 여기선 그 줄이 시장 전체로 번졌어요.",
+          "s": [
+            7,
+            3,
+            1
+          ]
+        },
+        {
+          "h": "왜 하필 지금일까"
+        },
+        {
+          "p": "지금은 다들 지갑을 꽉 닫은 겨울이에요. 10월 옷과 신발 같은 준내구재 소매판매는 1년 전보다 6.6% 줄어 넉 달째 내리막이에요. 패딩 한 벌에 40만 원이 부담스러워 있는 옷을 겹쳐 입고 버티겠다는 사람이 늘었어요. 명동 옷 가게에선 10만 원만 넘어도 손님이 발길을 돌린대요. 이런 때 \"지금 돈 쓰지 마라\"는 말은 꾸중이 아니라 내 형편을 알아주는 말로 들려요. 1만 원으로 6장을 사면서 과소비라고 혼나는 경험은 미안함 없이 누리는 작은 사치에 가까워요.",
+          "s": [
+            9,
+            6
+          ]
+        },
+        {
+          "p": "물건보다 사람을 보러 간다는 점도 커요. 줄 선 손님들은 사장님 입담이 좋다고 입을 모으고 \"집에서 심심하니까 이 아저씨랑 즐겁게 얘기하고 가는 것\"이라고 했어요. 백화점 팝업이 브랜드가 기획한 공간으로 사람을 부른다면 여기선 시장 상인의 평소 말투가 방문 이유가 됐어요. 커뮤니티 정리 글에도 \"하루에도 스카프리오 영상을 여러 번 본다\"거나 \"스카프만 사고 가셔요\" 같은 댓글이 줄줄이 달렸어요. 웃기는 아저씨를 넘어 지켜 주고 싶은 단골 사장님이 된 거예요.",
+          "s": [
+            6,
+            1,
+            8
+          ]
+        },
+        {
+          "q": "사지 말라고 말려 주는 가게라서 사람들은 마음 놓고 지갑을 열어요."
+        },
+        {
+          "p": "물론 그늘도 있어요. 조회수를 노린 촬영객이 몰려 사장님 얼굴에 카메라를 들이대거나 몸에 손을 대는 일까지 생겼어요. 주변 상인들은 사람이 늘어 반갑다는 반응과 가게 앞이 막혀 장사가 안 된다는 걱정을 함께 내놨어요. 그래서인지 사장님은 다른 방송을 모두 거절하고 '생활의 달인'이 처음이자 마지막이길 바란다고 했어요. 겨울 목도리까지 나왔으니 연말 동안 이 줄은 쉽게 줄지 않을 가능성이 커요.",
+          "s": [
+            8,
+            1,
+            6
+          ]
+        }
+      ],
+      "takeaway": [
+        "\"사지 마\"라는 한마디가 어떤 할인 행사보다 멀리 사람을 불러 모았어요.",
+        "가게 하나에 생긴 줄이 그릇 가게와 칼국수 골목으로 번지며 시장 전체를 깨웠어요.",
+        "지갑이 얼어붙은 겨울에 사람들은 더 사라는 말보다 내 형편을 먼저 챙겨 주는 다정한 핀잔에 기꺼이 줄을 서요."
+      ],
+      "sources": [
+        {
+          "label": "한국일보 · 남대문 '스카프 아저씨'의 휴업 사연… \"돈 벌고 싶지만 이건 아냐\"",
+          "url": "https://www.hankookilbo.com/news/article/A2026110309180000512"
+        },
+        {
+          "label": "한국경제 · \"사지 마\" 말리는데도 산다…요즘 SNS 뒤집어놓은 '이 가게'",
+          "url": "https://www.hankyung.com/article/202611069848i"
+        },
+        {
+          "label": "중앙일보(네이트 뉴스) · 남대문 스카프리오 또 일냈다…온라인몰 품절 대란",
+          "url": "https://m.news.nate.com/view/20261112n27848"
+        },
+        {
+          "label": "위키트리 · \"초심 잃었네\" vs \"이럴 때 노 저어야지\"…남대문 스카프 아저씨 뜻밖의 '소식' 떴다",
+          "url": "https://www.wikitree.co.kr/articles/1173995"
+        },
+        {
+          "label": "국제뉴스 · 추위도 못 막은 남대문시장 '스카프 아저씨' 열풍… 별도 대기장소까지",
+          "url": "https://www.gukjenews.com/news/articleView.html?idxno=3764001"
+        },
+        {
+          "label": "마이데일리 · 남대문 스카프 아저씨 · 비 맞고 선 줄에 \"이번 주 나오지 마! 병나!\"",
+          "url": "https://www.mydaily.co.kr/page/view/2026120810183163129"
+        },
+        {
+          "label": "TV리포트(네이트 연예) · '남대문 스카프 아저씨' 방송 후 안전요원·대기표까지 등장",
+          "url": "https://m.news.nate.com/view/20261221n35054"
+        },
+        {
+          "label": "MHN스포츠(네이트 연예) · 번호표까지 받아야 살 수 있다…'남대문 스카프 아저씨' 방송 후 근황",
+          "url": "https://m.news.nate.com/view/20261221n34164"
+        },
+        {
+          "label": "서플 커뮤니티 · 남대문 임영웅 된 스카프 아저씨 대박터지고도 문닫은 이유 정리",
+          "url": "https://supple.kr/community/culture/138003617"
+        },
+        {
+          "label": "한국경제 · \"패딩에 40만원 쓰느니 차라리\"…올겨울 이렇게 버틴다",
+          "url": "https://www.hankyung.com/article/202612023766g"
+        }
+      ]
+    },
+    {
+      "id": "ai-1222-3dparts",
+      "cat": "ai",
+      "title": "AI 3D를|사람이|마저 다듬어요",
+      "lead": "AI가 만든 3D가 한 장짜리 그림이 아니라 뜯어 고칠 수 있는 부품으로 나오기 시작했어요. 조각과 조절값이 남아 있으니 마지막 손질은 사람이 해요. AI 결과물도 고칠 수 있게 설계할 때예요.",
+      "minutes": 5,
+      "image": "https://the-decoder.com/wp-content/uploads/2026/12/gpt-ada_critterz.png",
+      "imageAlt": "숲속 마을 개울가를 걸어가는 하얀 털복숭이 캐릭터의 게임 장면",
+      "imageCredit": "OpenAI · The Decoder",
+      "body": [
+        {
+          "t": "GPT-Ada는 나무 오리를 53조각으로 나눠 만들어요",
+          "p": "OpenAI가 21일 공개한 GPT-Ada는 Voyager라는 사전 체험 프로그램으로 일부 기업과 연구기관에만 열린 실험 모델이에요. AMD, Shopify, Epic Games, Higgsfield가 먼저 써요. OpenAI는 이 모델로 2주 만에 게임 두 편을 만들었어요. 영화 CRITTERZ의 섬은 영상과 콘셉트 아트를 보고 Unreal Engine 안에 다시 지었어요. 눈여겨볼 건 결과물이 쪼개진 채로 나온다는 점이에요. 게임 Bite Size Town의 나무 오리는 큰 조각 16개와 작은 파편 37개로 나뉘어 있어요. 겉에선 안 보이는 안쪽 면도 계산했고 갈라진 면을 따라 나뭇결이 끊기지 않게 이었어요. 아티스트라면 며칠에서 일주일 걸릴 일을 4시간에 끝냈고 같은 방식으로 물건 600여 개를 더 만들었어요. 그래도 움직임과 조명은 아티스트가 정해요. 캐릭터 얼굴은 눈썹, 눈꺼풀, 입을 따로 움직이는 Character Studio라는 도구로 다듬어요. AI가 완성본을 던지는 게 아니라 사람이 손댈 구조까지 함께 만드는 셈이에요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "q": "AI가 다 만들어 줘도 마지막 손질은 사람이 할 수 있어야 해요."
+        },
+        {
+          "img": "https://assets.claude.com/b851aa3f6f6efb48b296e393cc87530ebccc73be.jpg",
+          "alt": "Claude Opus 5.6이 Blender 화면을 직접 조작해 3D 장면을 만드는 모습",
+          "credit": "Anthropic"
+        },
+        {
+          "t": "Claude는 3D 모델을 결과물 칸에 따로 띄워요",
+          "p": "Anthropic은 21일 Opus 5.6과 Sonnet 5.6을 내놓으며 3D Builds라는 새 결과물 형식을 붙였어요. 만들고 싶은 물건을 말로 설명하면 Claude가 3D 모델을 만들어요. 그 자리에서 고치고 움직임을 시뮬레이션해 본 뒤 건축이나 3D 프린팅용으로 내보내요. 따로 CAD 프로그램으로 옮겨 이어서 작업할 수도 있어요. 표나 슬라이드를 띄우던 칸에 3D가 들어온 거예요. Anthropic이 예로 든 요청은 모터 없이 밀면 걸으면서 날개를 퍼덕이는 날개 달린 유니콘을 집 3D 프린터로 뽑게 해 달라는 것이었어요. Opus 5.6은 이미지와 영상도 전용 생성 모델 없이 코드를 짜서 만들고 Blender를 직접 조작해 금문교 장면을 새벽부터 밤까지 만드는 시연도 보여 줬어요. 3D 모델링 자체가 처음은 아니지만 그런 요청을 담는 정해진 틀이 생겼어요. Hacker News에서는 참고 디자인을 화면 코드로 옮기는 시험에서 Opus가 거의 완벽했다는 평가에 '참고 디자인은 참고 디자인이지 그 90%가 아니에요'라는 반박이 붙었어요. 앞의 GPT-Ada가 스튜디오의 제작 도구라면 Claude는 일반 구독자 화면 안으로 3D를 가져왔어요. Pro, Max, Ultra 구독자에게 베타로 열렸어요.",
+          "s": [
+            2,
+            3,
+            4,
+            5,
+            8
+          ]
+        },
+        {
+          "img": "https://google.github.io/GNM/assets/hero-splash.png",
+          "alt": "격자선이 그려진 파란 3D 사람 얼굴 모델이 웃고 있는 모습",
+          "credit": "Google"
+        },
+        {
+          "t": "Google GNM은 얼굴을 조절판으로 나눠 건네요",
+          "p": "Google이 공개한 GNM은 사람 머리와 몸을 수치로 조절하는 3D 모델 모음이에요. 머리 모델은 생김새, 표정, 자세를 서로 떼어 놓아 하나만 바꿔도 나머지는 그대로예요. 눈, 이빨, 혀까지 따로 움직여요. 사진이나 영상 한 편에서 이 조절값을 거꾸로 읽어 3D 얼굴을 만드는 모듈도 함께 나왔어요. 코드와 모델은 Apache 2.0 라이선스로 열려 있어 상업용으로도 쓸 수 있어요. 학습에는 동의받았거나 합성한 데이터만 썼고 사람을 알아보는 데 쓰라고 만든 게 아니라고 적었어요. Hacker News에서는 턱이 늘어나고 이빨이 휘는 시연이 섬뜩하다는 반응과 신원 확인 절차를 피하는 데 쓰겠다는 댓글이 함께 나왔어요. 앞의 두 사례가 AI가 직접 만드는 쪽이라면 GNM은 AI와 사람이 함께 잡을 조절판 자체예요.",
+          "s": [
+            6,
+            7
+          ]
+        },
+        {
+          "h": "AI 기능을 디자인한다면"
+        },
+        {
+          "p": "세 사례는 결과를 한 장의 완성본으로 끝내지 않아요. 조각과 조절값 또는 코드처럼 다시 손댈 수 있는 형태로 남겨요. 3D는 게임 엔진이나 3D 프린터처럼 실제 제작으로 바로 이어지니 겉모습만 맞는 그림으로는 쓸 데가 없어요. 생성에 드는 시간도 길어요. OpenAI는 GPT-Ada에 제작 단계마다 약 12시간을 줬고 3분짜리 결과보다 훨씬 정교했다고 했어요. 한 군데가 마음에 안 들 때마다 처음부터 다시 만들기는 부담스러우니 부분만 고치는 길이 중요해질 가능성이 커요.",
+          "s": [
+            0,
+            2,
+            6
+          ]
+        },
+        {
+          "q": "디자이너는 무엇을 만들지 정하는 대신 AI 도구가 만들어 낸 기능 가운데 무엇을 뺄지 정하게 될 거예요.",
+          "by": "Hang Xu · LinkedIn 글에서"
+        },
+        {
+          "p": "바로 해 볼 만한 건 세 가지예요. 첫째로 생성 결과 아래 '다시 만들기' 버튼만 두지 말고 부품 목록을 보여 주세요. GPT-Ada의 오리처럼 조각 단위로 고르고 그 조각만 다시 만들게 하면 좋아요. 둘째로 말로 고치는 길과 손으로 끄는 조절판을 함께 주세요. Character Studio의 눈썹 조절이나 GNM의 표정과 자세 분리처럼 자주 바꾸는 값은 슬라이더로 꺼내 두는 식이에요. 셋째로 결과물이 어디로 갈지 첫 화면에서 보여 주세요. Claude 3D Builds처럼 CAD나 3D 프린터로 내보내는 버튼이 결과 바로 옆에 있으면 사용자가 다음 단계를 떠올리기 쉬워요.",
+          "s": [
+            0,
+            2,
+            6
+          ]
+        },
+        {
+          "p": "한계도 있어요. 조절판이 너무 많으면 처음 쓰는 사람은 어디부터 만져야 할지 몰라요. GNM 같은 수치 모델은 아직 전문가 쪽 도구에 가까워요. 또 Hacker News의 90% 논쟁처럼 AI가 거의 다 맞혀도 남은 10%를 채우는 일은 사람 몫이에요. 그 10%를 고칠 손잡이를 남겨 두는 게 AI 결과물 화면의 기본이 될 거라고 봐요.",
+          "s": [
+            6,
+            8,
+            9
+          ]
+        }
+      ],
+      "takeaway": [
+        "AI 결과물 옆에는 다시 만들기 버튼보다 고칠 수 있는 부품 목록을 먼저 두세요.",
+        "말로 고치는 길과 손으로 끄는 조절판을 함께 주세요.",
+        "결과물이 어디로 내보내질지부터 정하고 그 형태에 맞게 화면을 짜세요."
+      ],
+      "sources": [
+        {
+          "label": "The Decoder · OpenAI unveils GPT-Ada · an experimental AI model that can speed up video game development",
+          "url": "https://the-decoder.com/openai-unveils-gpt-ada-an-experimental-ai-model-that-can-speed-up-video-game-development/"
+        },
+        {
+          "label": "AI타임스 · 오픈AI 미공개 내부 모델 'GPT-에이다' 기업에 제한 개방",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218727"
+        },
+        {
+          "label": "Anthropic · Claude Opus 5.6 and Claude Sonnet 5.6",
+          "url": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "TechCrunch · Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+        },
+        {
+          "label": "The Decoder · Anthropic launches Claude Opus 5.6 and Sonnet 5.6 with improved computer use and spatial reasoning",
+          "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/"
+        },
+        {
+          "label": "AI타임스 · 앤트로픽 '오퍼스·소네트 5.6' 출시 · 성능 높이고 가격은 그대로",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218726"
+        },
+        {
+          "label": "Google · GNM",
+          "url": "https://google.github.io/GNM/"
+        },
+        {
+          "label": "Hacker News · GNM · Google's new open-source 3D digital human head engine",
+          "url": "https://news.ycombinator.com/item?id=50997015"
+        },
+        {
+          "label": "Hacker News · Opus 5.6 and Sonnet 5.6",
+          "url": "https://news.ycombinator.com/item?id=50995718"
+        },
+        {
+          "label": "Simon Willison · Quoting Hang Xu",
+          "url": "https://simonwillison.net/2026/Dec/18/hang-xu/"
+        }
+      ]
+    },
+    {
+      "id": "p-1222-drip-pricing",
+      "cat": "product",
+      "title": "수수료는|가격 옆에|같이 둬요",
+      "lead": "수수료를 결제 직전에 보여 주면 당장은 더 팔려요. 하지만 사람들은 바로 그 순간 가장 많이 떠나고 법원과 규제 기관도 그 순서를 문제 삼아요. 가격 옆에 수수료를 둔 화면이 왜 버티는지 네 사례로 봐요.",
+      "minutes": 6,
+      "image": "https://newsroom.haas.berkeley.edu/wp-content/uploads/2021/02/StubHub_AP-image-1100x712.jpg",
+      "imageAlt": "밤거리에서 불이 켜진 StubHub 사무실 입구 앞을 마스크 쓴 두 사람이 지나가는 모습",
+      "imageCredit": "Berkeley Haas News",
+      "body": [
+        {
+          "t": "숨긴 수수료는 지출을 21% 늘렸어요",
+          "p": "StubHub은 2015년 가을 미국 사용자의 절반을 무작위로 나눠 실험했어요. 한쪽은 첫 화면부터 수수료를 포함한 가격을 봤고 다른 쪽은 티켓 가격만 보다가 결제 화면에서야 수수료를 봤어요. 수수료는 보통 티켓값의 15%에 배송비가 더해지는 수준이었어요. 수수료를 늦게 본 쪽은 티켓에 21% 더 많은 돈을 썼고 구매를 끝낼 가능성도 14% 높았어요. 고른 좌석도 5%쯤 더 비쌌어요. 열 번 넘게 방문한 단골도 처음부터 총액을 본 단골보다 15% 더 썼어요. 숨기는 방식이 쉽게 사라지지 않는 이유가 숫자로 드러난 셈이에요. 다만 이 숫자는 그 순간의 구매만 잰 결과예요.",
+          "s": [
+            0
+          ]
+        },
+        {
+          "q": "사람들은 지나고 보면 하지 않았을 구매를 하게 돼요.",
+          "by": "Steven Tadelis · UC 버클리 하스 경영대학원 교수"
+        },
+        {
+          "img": "https://baymard-assets-cdn.imgix.net/research/media_files/attachments/178640/original/research-media-file-6c186f49293e75af830481ce40b0891a.png?auto=format&dpr=2&fit=max&q=50&w=880",
+          "alt": "음식 배달 주문을 멈추게 하는 수수료 종류별 응답 비율 막대그래프. 예상 못 한 수수료 54%가 가장 길어요",
+          "credit": "Baymard Institute"
+        },
+        {
+          "t": "배달 앱 사용자 54%는 뜻밖의 수수료에서 멈춰요",
+          "p": "Baymard가 최근 3개월 안에 음식을 온라인으로 주문한 미국인 1,113명에게 물었어요. 주문을 그만두게 만드는 수수료로 예상 못 한 수수료를 꼽은 사람이 54%로 가장 많았어요. 서비스 수수료는 48%, 옵션 추가 요금은 38%, 배달비는 37%였어요. 세금은 17%에 그쳤어요. 금액보다 예상하지 못했다는 사실이 사람을 멈추게 하는 거예요. 게다가 응답자의 55%는 먹고 싶다고 생각한 뒤 15분 안에 주문을 끝냈어요. 이렇게 빨리 결정하는 흐름에서는 마지막에 붙는 수수료가 더 크게 걸려요. Baymard는 적용되는 수수료를 결제 전 가능한 한 이른 단계에 보여 주고 서비스 수수료는 어디에 쓰이는지 설명하라고 권해요. 앞 사례가 숨긴 쪽의 이득을 보여 줬다면 이쪽은 그 대가를 사용자 입장에서 보여 줘요.",
+          "s": [
+            1
+          ]
+        },
+        {
+          "t": "같은 화면에 굵게 쓰면 숨긴 게 아니에요",
+          "p": "캐나다 연방법원은 9월 Ticketmaster를 상대로 낸 집단소송을 받아들이지 않았어요. 문제가 된 건 총 190캐나다달러 주문에 붙은 2.5캐나다달러 주문 처리 수수료였어요. 이 수수료는 티켓 가격 바로 위에 굵은 검은 글씨로 같은 화면에 있었어요. 스크롤하거나 다음 페이지로 넘길 필요가 없었고 설명은 15단어도 안 됐어요. 법원은 수수료를 감추는 것에 더해 나중 단계에 붙이는 것까지 있어야 문제가 되는 가격 표시라고 봤어요. 화면을 내려야 보이거나 장바구니에 담은 뒤에야 보이면 해당하지만 나란히 놓인 금액은 사람들이 직접 더할 수 있다는 판단이에요. 앞 두 사례가 언제 보여 주느냐의 문제였다면 이 판결은 어디에 얼마나 잘 보이게 두느냐까지 기준을 그었어요.",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "img": "https://www.ddaily.co.kr/photos/2026/07/06/2026070617043607228_l.JPG",
+          "alt": "방송미디어통신위원회 위원들이 회의실 테이블에 둘러앉아 전체회의를 하는 모습",
+          "credit": "디지털데일리"
+        },
+        {
+          "t": "국내에선 환불 조건을 수하물 링크에 숨겨 24억",
+          "p": "방송미디어통신위원회는 7월 아고다에 과징금 24억2400만 원을 매겼어요. 항공권 기본 예약 화면에는 환불 가능 여부도 취소·변경 수수료도 없었어요. 이 정보는 '수하물 허용량 및 정책'이라는 엉뚱한 링크 안에만 있었어요. 숙소를 '나중에 결제하기'로 고르면 최대 5%가 더 붙을 수 있는데 결제 전 화면에는 '현재 요금'만 보였어요. 금액은 원화가 아닌 통화로 보였고 '5% 조정 포함'이라는 알기 어려운 문구가 붙었어요. 공정위도 10월 다크패턴 가이드라인에서 검색 단계에선 필수 비용을 빼 두고 결제 때 더하는 방식을 금지 유형으로 꼽았어요. 한국소비자원 2023년 조사에선 제주 호텔 패키지가 36만3000원으로 보였다가 결제 땐 39만9300원이 됐어요. 캐나다 판결이 같은 화면에 나란히 두면 된다고 봤다면 국내 가이드라인은 검색 결과의 가격부터 필수 비용을 넣으라는 쪽이에요.",
+          "s": [
+            4,
+            5
+          ]
+        },
+        {
+          "h": "가격 화면을 그린다면"
+        },
+        {
+          "p": "네 사례는 같은 질문으로 모여요. 사용자가 낼 돈 전부를 언제 어디서 처음 보게 되느냐예요. StubHub 실험처럼 늦게 보여 주면 당장은 더 팔리지만 Baymard 조사에선 절반 넘는 사람이 바로 그 순간을 주문을 멈출 이유로 꼽았어요. 캐나다 법원과 한국 규제 기관은 이제 그 순서를 화면 단위로 따지기 시작했어요. 숨겨서 얻는 이득은 줄고 위험은 커질 가능성이 커요.",
+          "s": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "q": "사용자가 낼 돈은 처음 본 화면에 모두 있어야 해요."
+        },
+        {
+          "p": "내일 해 볼 만한 건 상품 목록 첫 화면을 캡처해 실제 결제 금액과 나란히 놓아 보는 일이에요. 차이가 나는 항목마다 가격 바로 옆에 같은 크기로 올릴 수 있는지 따져 봐요. 배달처럼 주문마다 금액이 바뀌면 메뉴 화면에 수수료 범위를 먼저 두고 장바구니에서 확정하는 방식을 시안으로 만들어 볼 만해요. 수수료 옆에 무엇에 쓰이는지 한 줄을 붙이는 것도 Baymard가 권하는 방법이에요. 다만 캐나다 판결도 '최대' 같은 범위 표현이 안전한지는 판단하지 않았으니 문구는 법무 검토를 같이 받는 편이 좋아요.",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "p": "가격을 안 보여 주면 사람들은 다른 길을 찾아요. Baymard가 미국 기업 구매 담당자 1,061명에게 물어보니 53%가 가격이나 재고를 확인하려고 메일을 보내거나 전화를 했어요. 쓰던 거래처를 바꾼 이유도 가격이 26%로 1위였어요. 숨긴 정보는 결국 상담 업무로 돌아오거나 떠나는 고객으로 돌아와요. 한계도 있어요. 수수료를 모두 앞에 두면 첫 화면 가격이 경쟁사보다 비싸 보여서 먼저 바꾼 회사만 손해를 볼 수 있어요. 그래서 화면 개선만큼 업계 전체에 같은 기준이 생기는 흐름도 함께 봐야 해요.",
+          "s": [
+            6,
+            0
+          ]
+        }
+      ],
+      "takeaway": [
+        "목록 첫 화면 가격과 결제 금액을 나란히 놓고 차이부터 세어 봐요",
+        "필수 수수료는 가격 바로 옆에 같은 화면 같은 굵기로 둬요",
+        "수수료마다 무엇에 쓰이는지 한 줄 설명을 붙여 낯섦을 줄여요"
+      ],
+      "sources": [
+        {
+          "label": "Berkeley Haas News · Buyer beware: Massive experiment shows why ticket sellers hit you with last-second fees",
+          "url": "https://newsroom.haas.berkeley.edu/research/buyer-beware-massive-experiment-shows-why-ticket-sellers-hit-you-with-hidden-fees-drip-pricing/"
+        },
+        {
+          "label": "Baymard Institute · Food Delivery & Takeout Quantitative UX",
+          "url": "https://baymard.com/research-articles/food-delivery-and-takeout-quantitative-ux-insights-2026"
+        },
+        {
+          "label": "Gowling WLG · Drip pricing after Kuling v Ticketmaster",
+          "url": "https://gowlingwlg.com/en/insights-resources/articles/2026/drip-pricing-after-kuling-v-ticketmaster"
+        },
+        {
+          "label": "Bennett Jones · Federal Court Interprets Drip Pricing: No Drip, No Class",
+          "url": "https://www.bennettjones.com/Insights/Blogs/2026/10/Federal-Court-Interprets-Drip-Pricing-No-Drip-No-Class"
+        },
+        {
+          "label": "디지털데일리 · 방미통위, 아고다에 과징금 24억원",
+          "url": "https://www.ddaily.co.kr/page/view/2026070617063565874"
+        },
+        {
+          "label": "My Korean News · 호텔 검색 땐 싸더니 결제할 땐 비싸게, 공정위 다크패턴 가이드라인",
+          "url": "https://mykornews.com/en/news/dark-patterns-guideline-hotel-drip-pricing-2026/"
+        },
+        {
+          "label": "Baymard Institute · B2B General Ecommerce Quantitative UX",
+          "url": "https://baymard.com/research-articles/b2b-quantitative-ux-insights-2026"
+        }
+      ]
+    }
+  ]
+}
