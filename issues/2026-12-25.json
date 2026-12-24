@@ -1,0 +1,746 @@
+{
+  "date": "2026-12-25",
+  "articles": [
+    {
+      "id": "l-1225-prismfold",
+      "cat": "launch",
+      "title": "오늘의 신규 출시 뉴스",
+      "lead": "접는 각도로 만화경을 돌리는 카메라 Prismfold가 나왔어요. 코딩 에이전트에 디자인 취향을 가르치는 21st와 쇼핑몰 데이터를 AI 채팅으로 묻는 데이터라이즈 MCP도 오늘 소식이에요.",
+      "minutes": 4,
+      "image": "https://ph-files.imgix.net/16fb2f83-cabf-4936-a77e-9f12f5aa101d.jpeg",
+      "imageAlt": "반쯤 접힌 폴더블 iPhone 위쪽 화면에 보라색 만화경 무늬가, 아래쪽 화면에 거울 수와 색 팔레트 조절 버튼이 놓인 Prismfold 소개 이미지",
+      "imageCredit": "Product Hunt (Prismfold)",
+      "body": [
+        {
+          "h": "국내"
+        },
+        {
+          "img": "https://cdn.bloter.net/news/photo/202612/682425_298479_274.png",
+          "alt": "노트북 화면 왼쪽에 니트, 트렌치코트, 가방 상품 사진과 매출 그래프가, 오른쪽에 AI 채팅 대화창이 놓인 데이터라이즈 MCP 설명 이미지",
+          "credit": "블로터 (ChatGPT로 만든 이미지)"
+        },
+        {
+          "t": "데이터라이즈 MCP, 쇼핑몰 성과를 AI 채팅에서 물어봐요",
+          "p": "AI 마케팅 플랫폼 데이터라이즈가 24일 쇼핑몰 데이터를 생성형 AI에 이어 주는 데이터라이즈 MCP를 내놨어요. ChatGPT, Claude, Claude Code, Codex에 연결한 뒤 '이번 달 클릭이 가장 많은 캠페인은?'처럼 말로 물으면 답이 돌아와요. 최근 180일 동안의 메시지 캠페인 성과, 광고 문구, 주문, 상품, 배너, 이메일 데이터를 볼 수 있어요. 배너마다 성과를 바로 물어볼 수 있어서 마케팅 디자이너가 어떤 시안이 먹혔는지 확인하기 쉬워져요. 회원 이름이나 연락처는 넘기지 않고, 연결 하나에 쇼핑몰 하나만 열려요. AI 쪽에서 캠페인을 만들거나 설정을 바꾸는 일은 막아 뒀어요. 11월에 나온 리포팅 API도 이번 달 메시지 캠페인에서 구매 단계별 전환율 등 20여 종 데이터로 넓어졌고, 개발자 없이 Google Sheets로 보낼 수 있어요.",
+          "s": [
+            0
+          ]
+        },
+        {
+          "h": "해외"
+        },
+        {
+          "img": "https://ph-files.imgix.net/9ecbe554-b51c-4b30-b723-122545e08d07.png",
+          "alt": "실제 앱 화면, 랜딩 페이지, 컴포넌트 캡처가 격자로 놓인 21st 검색 화면과 'Find it in real products' 문구",
+          "credit": "Product Hunt (21st)"
+        },
+        {
+          "t": "21st, 코딩 에이전트에 내 디자인 취향을 가르쳐요",
+          "p": "21st는 Claude Code, Codex, Cursor 같은 코딩 에이전트에 디자인 취향을 알려 주는 도구예요. 실제 앱, 랜딩 페이지, 영상, 컴포넌트를 화면에서 일어나는 동작으로 찾고, 마음에 드는 것을 이유와 함께 저장해요. '이 여유로운 간격은 휴대폰에서 잘 읽혀서 유지해요' 같은 메모가 프로젝트의 취향 노트로 쌓여요. 에이전트는 디자인하기 전에 이 노트를 먼저 읽고, 여러 방향을 캔버스에 나란히 펼쳐 보여 줘요. 캔버스에 핀 댓글을 달면 그걸 반영한 다음 버전이 나와요. 이유를 붙여야만 메모가 저장되고 언제든 지우라고 할 수 있어요. Figma에서 바로 가져오는 기능은 아직 없어서 프레임을 이미지로 내보내 붙여야 해요. Product Hunt에서 하루 1위에 올랐고 무료로 시작할 수 있으며 유료는 편집자 한 명당 월 10달러예요.",
+          "s": [
+            1
+          ]
+        },
+        {
+          "img": "https://ph-files.imgix.net/55ebe0e4-8c55-4613-accf-e1e3201c0fd3.jpeg",
+          "alt": "검은 배경 위 반쯤 접힌 휴대폰 세 대에 거울 3개, 4개, 6개로 만든 만화경 무늬가 각각 떠 있는 Prismfold 이미지",
+          "credit": "Product Hunt (Prismfold)"
+        },
+        {
+          "t": "Prismfold, 휴대폰을 접는 각도가 거울 수가 돼요",
+          "p": "Prismfold는 카메라 화면이나 사진을 실시간 만화경으로 바꾸는 iPhone 앱이에요. 폴더블 iPhone인 Duo에선 경첩 각도가 가상 거울 사이 각도가 돼요. 120도에선 잔잔한 3겹 별이 나오고 더 접을수록 거울이 늘어 최대 24개까지 가요. 거울 수가 딱 떨어질 때마다 '딸깍' 소리와 종소리가 나요. 일반 iPhone에선 두 손가락 회전이나 기기 기울기로 무늬를 돌려요. 스타일 18가지, 팔레트 13가지가 있고 텍스처와 소리는 모두 코드로 만들었어요. 무료로 쓰다가 한 번 결제하면 스타일과 4K 영상, 반복 영상이 열려요. 한 사용자는 숫자마다 걸리는 이 감각이 '필터와 악기를 가르는 차이'라고 했어요. 접는 동작 자체를 입력 장치로 쓴 점이 새로워요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "img": "https://ph-files.imgix.net/launch-image-uploads/d0359334-e698-46c6-9e71-58015f76ea3d/14e2d6743c128ec0e735bc39c4651c0921ae66d69471f26fdb6e9a30eb19aa8b.jpeg",
+          "alt": "구름 사진이 깔린 데스크톱 화면 위쪽에 앨범 아트와 재생 버튼이 담긴 검은 섬 모양 창이 펼쳐진 Skylight 화면",
+          "credit": "Product Hunt (Skylight)"
+        },
+        {
+          "t": "Skylight, Windows와 Mac에도 다이내믹 아일랜드가 생겨요",
+          "p": "Skylight는 화면 위쪽에 작은 막대로 있다가 마우스를 올리면 펼쳐지는 무료 오픈소스 앱이에요. Windows 11, macOS 13 이상, Ubuntu 22.04 이상에서 돌아가요. 떠 있는 섬 모양이나 노치 모양 중에 고를 수 있고 테마가 10가지예요. 음악 재생 버튼과 가사, 앱별 음량을 섬 안에서 다뤄요. Claude Code와 Codex 사용 한도를 보여 주고, AI가 명령 실행을 물으면 섬에서 바로 허락해요. 마우스를 올리기만 해선 아무것도 허락되지 않고, 요청이 뜬 뒤 0.5초 동안은 클릭도 무시해요. 출시 날 나온 0.8.4에선 할 일 목록과 시간, 날짜, 배터리 표시가 더해졌어요. iPhone에서 익숙한 형태를 데스크톱 알림 자리로 옮겨 온 사례예요.",
+          "s": [
+            3
+          ]
+        },
+        {
+          "img": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/image_d4b650.png",
+          "alt": "네모난 Pebble 시계와 둥근 Pebble 시계 화면에 시간 아래로 다음 일정 'Design review'가 함께 표시된 워치페이스 두 종류",
+          "credit": "9to5Google"
+        },
+        {
+          "t": "Pebble, 워치페이스에 정보 조각을 끼워요",
+          "p": "다시 살아난 Pebble 시계가 24일 큰 소프트웨어 업데이트를 받았어요. 가장 눈에 띄는 건 워치페이스 플러그인이에요. 따로 연동 코드를 짜지 않아도 달의 위상, 기차 시간표, Google Home 정보를 시계 화면에 띄워요. 다크 모드를 항상 켜거나 시간을 정해 켤 수 있고 Pebble Time 2엔 눈이 편한 빨간 조명이 생겼어요. 손바닥으로 화면을 덮으면 조명이 꺼지고, 글자 크기는 더 작게나 더 크게로 바꿔요. 왼손잡이와 오른손잡이용 화면 방향을 따로 정할 수 있어요. 알림엔 사진이 붙고, Android에선 같은 사람이 보낸 알림을 한 화면에 묶어요. 배터리도 Pebble 2 Duo 기준 19.5일에서 35.4일로 늘었어요.",
+          "s": [
+            4
+          ]
+        }
+      ],
+      "takeaway": [
+        "AI에게 시안을 맡길 땐 좋아하는 화면을 '왜 좋은지'와 함께 모아 두면 결과가 내 취향에 가까워져요.",
+        "접기, 기울이기 같은 몸짓을 숫자 단위로 딸깍 걸리게 만들면 조작이 장난감이 아니라 악기처럼 느껴져요.",
+        "작은 화면일수록 정보를 다 넣지 말고 플러그인처럼 끼웠다 뺄 수 있는 조각으로 설계해 보세요."
+      ],
+      "sources": [
+        {
+          "label": "블로터 · 데이터라이즈, 챗GPT·클로드서 자사몰 데이터 분석하는 'MCP' 출시",
+          "url": "https://www.bloter.net/news/articleView.html?idxno=682425"
+        },
+        {
+          "label": "Product Hunt · 21st",
+          "url": "https://www.producthunt.com/products/21st-dev-the-npm-for-design-engineers"
+        },
+        {
+          "label": "Product Hunt · Prismfold",
+          "url": "https://www.producthunt.com/products/prismfold"
+        },
+        {
+          "label": "Product Hunt · Skylight",
+          "url": "https://www.producthunt.com/products/skylight-5"
+        },
+        {
+          "label": "9to5Google · Pebble smartwatch reboot gets a major update with Find My Phone, dark mode, more",
+          "url": "https://9to5google.com/2026/12/24/pebble-smartwatch-major-update/"
+        }
+      ]
+    },
+    {
+      "id": "g-1225-logobackseat",
+      "cat": "graphic",
+      "title": "로고는|뒤로 물러나고|글씨가 일했어요",
+      "lead": "올해 큰 브랜드들은 로고를 새로 그리기보다 서체를 다듬고 말투를 만들고 소리를 입혔어요. 2026년 결산에 오른 작업들도 개성을 마크 밖에서 찾아요. 로고는 물러나고 글씨와 목소리가 일한 한 해였어요.",
+      "minutes": 6,
+      "image": "https://cdn.mos.cms.futurecdn.net/PwdGjvJU36buVZNaP3haP6-1200-80.jpg",
+      "imageAlt": "위아래로 놓인 예전 Google 로고와 새 Google 로고가 거의 똑같아 보여요",
+      "imageCredit": "Creative Bloq (Google)",
+      "body": [
+        {
+          "t": "Google, 11년 만에 고친 로고를 아무도 몰랐어요",
+          "p": "Google은 2015년 이후 처음으로 로고 글자를 다시 그렸어요. 네 가지 색 구성은 그대로 두고 색만 살짝 밝혔고 글자는 더 가늘어졌어요. 대문자와 소문자의 크기 차이도 줄여 한결 고르게 보여요. 바탕 서체는 10년 가까이 쓴 Product Sans 대신 작년부터 대표 서체가 된 Google Sans Flex예요. 소문자 높이가 올라가 작은 화면에서 더 잘 읽히고 기울어진 e의 굵기와 각도도 다시 맞췄어요. 새 로고는 5월부터 조용히 바뀌어 왔는데 대부분은 최근 Google이 바뀐 점을 자세히 풀어 설명하고 나서야 알아챘어요. 로고를 갈아엎지 않고 서체를 먼저 바꾼 뒤 로고가 그 서체를 따라가게 한 거예요. 소프트웨어, 기기, 서비스를 하나의 살아 있는 체계로 묶으려는 큰 개편의 한 조각이기도 해요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "img": "https://m.itsnicethat.com/original_images/TINDER_Press-INT_07.jpg?class=w1080",
+          "alt": "노을 진 하늘 아래 광고판 두 개에 빨간 세리프 글씨 Happily TBD와 대문자 TINDER 로고가 걸려 있어요",
+          "credit": "It's Nice That (Porto Rocha · Tinder)"
+        },
+        {
+          "t": "Tinder, 로고보다 연애 칼럼니스트의 말투가 앞에 섰어요",
+          "p": "Tinder는 거의 10년 만의 큰 개편을 Porto Rocha와 함께했어요. 소문자 워드마크는 대문자로 바뀌고 불꽃은 더 날렵해졌지만 정작 눈길을 끈 건 말투예요. 팀은 T라는 가상의 연애 칼럼니스트를 만들고 그녀에게 브랜드의 목소리를 맡겼어요. 1990년대 영국 잡지의 연애 상담 칼럼과 Carrie Bradshaw를 참고했고 유머와 솔직함 사이를 오가요. 영원히 행복하게 같은 상투어는 행복은 아직 미정이라는 뜻의 Happily TBD로 뒤집어 광고판에 올렸어요. 새 세리프 제목 서체와 파랑 초록을 더한 색 규칙이 이 말투를 받쳐요. It's Nice That 독자들이 고른 올해의 브랜딩 25선에서도 맨 앞에 놓였어요. Google이 글자를 다듬었다면 Tinder는 글자에 목소리를 입혔어요.",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "q": "모두를 위해 디자인한다고 해서 의견을 가질 수 없는 건 아니에요.",
+          "by": "Natalee Ranii-Dropcho · Porto Rocha 전략 및 카피 디렉터"
+        },
+        {
+          "img": "https://m.itsnicethat.com/original_images/music_thumbnail_final.jpg?class=w1440",
+          "alt": "투명한 기름 물결 너머로 Apple Music 로고 글자가 굴절돼 일그러져 보여요",
+          "credit": "It's Nice That (TBWA\\Media Arts Lab · Apple Music)"
+        },
+        {
+          "t": "Apple Music, 소리가 직접 그림을 그렸어요",
+          "p": "Apple Music은 10월 TBWA\\Media Arts Lab과 새 아이덴티티를 내놨어요. 출발점은 음악이 직접 만든 Apple Music이라는 질문이었어요. 제작 스튜디오 Optical Arts가 음을 사인파로 바꿔 기계에 넣고 그 진동으로 기름을 흔들어 물결과 굴절을 찍었어요. 점도가 다른 기름을 8주에서 10주 동안 시험했고 마지막 영상은 하나씩 찍은 100장 넘는 프레임을 이어 붙였어요. 화음을 넣으면 무늬가 지저분해져서 원하는 무늬에서 거꾸로 음을 찾아냈고 그 몇 개의 음이 Fred Again과 NEST Acoustics가 다듬은 소리 로고가 됐어요. 사과 마크는 손대지 않았고 워드마크도 Apple 서체 SF Pro를 넓게 쓴 정도예요. 밝은 분홍빛 빨강도 버리고 흑백으로 비워 소리가 만든 무늬가 주인공이 되게 했어요. Tinder가 말로 개성을 냈다면 Apple Music은 움직임과 소리로 냈어요.",
+          "s": [
+            4
+          ]
+        },
+        {
+          "img": "https://m.itsnicethat.com/original_images/pac-polar-graphic-design-project-itsnicethat-8.png?class=w1080",
+          "alt": "은색 쟁반 위에 커피 한 잔과 빵 조각 옆으로 영업시간 7h30 16h가 적힌 흑백 전단이 놓여 있어요",
+          "credit": "It's Nice That (Polar · P.A.C.)"
+        },
+        {
+          "t": "P.A.C., 로고를 따로 만들지 않고 이름을 조판했어요",
+          "p": "브라질 상파울루 스튜디오 Polar는 수제 빵집 P.A.C.에 로고 마크를 따로 만들지 않았어요. 세 글자와 마침표만으로 이미 개성이 충분하다고 보고 이름을 Gronland 서체로 그냥 짜 넣었어요. 대신 일상 도구가 브랜드의 얼굴이 됐어요. 영수증 프린터로 그날그날 메뉴를 뽑고 빵집 단골인 Beatriz Batisteli가 장난스러운 선 그림을 그려요. 가게가 아주 작은 공간에서 훨씬 큰 곳으로 옮겨 가면서 아이덴티티도 일부러 덜 완성된 채 함께 자라요. Polar 창립자 네 명 중 두 명이 이 빵집의 동업자라서 필요를 알아채고 디자인으로 답하기까지의 거리가 아주 짧았어요. 큰 브랜드가 로고를 덜 건드리는 흐름이 작은 가게에서는 아예 로고를 만들지 않는 선택으로 나타났어요.",
+          "s": [
+            5
+          ]
+        },
+        {
+          "h": "로고가 물러난 자리에서 무엇이 달라지나"
+        },
+        {
+          "p": "올해 새 로고 소식은 유난히 조용했지만 브랜드 작업이 줄어든 건 아니에요. 힘이 들어간 곳이 서체, 움직임, 사진 연출, 말투로 옮겨 갔을 뿐이에요. 사람들이 새 로고를 공개 직후에 바로 판정해 버리는 분위기가 이어졌고 2024년과 2025년의 리브랜딩 논란을 지켜본 디자이너들도 조심스러워졌을 수 있어요. 화면 속에서 움직이고 말하는 브랜드가 늘면서 개성을 기호 하나에 몰아 담을 필요도 줄었어요. 로고가 사라지지는 않겠지만 맡는 일은 점점 가벼워질 가능성이 커요.",
+          "s": [
+            6
+          ]
+        },
+        {
+          "p": "크리스마스의 산타도 같은 이야기를 해요. 1823년 시 한 편이 굴뚝과 썰매를 줬고 Thomas Nast의 그림이 빨간 옷을 입혔고 Coca-Cola 광고가 흰 수염과 발그레한 볼을 굳혔어요. 요즘은 근육질 산타부터 젊은 여성 산타까지 저마다 다른 산타가 나오지만 누구나 한눈에 산타를 알아봐요. 핵심은 지키고 채널마다 말투는 바꾸는 것이 올해 브랜드들이 해낸 일이에요.",
+          "s": [
+            7
+          ]
+        },
+        {
+          "q": "로고는 그대로 둬도 괜찮아요. 개성은 글씨, 말투, 움직임에서 나와요."
+        },
+        {
+          "p": "내일 바로 해 볼 수 있는 것도 있어요. 앱 리뉴얼을 앞두고 있다면 로고 시안보다 제목 서체와 숫자 서체를 먼저 정해 보세요. Google처럼 서체가 정해지면 로고는 그 서체를 따라 다듬기만 해도 돼요. 푸시 알림과 빈 화면 문구를 한 사람의 목소리로 다시 써 보는 것도 좋아요. Tinder의 T처럼 가상의 화자를 한 줄로 정해 두면 팀의 누가 써도 말투가 흔들리지 않아요. 작은 가게나 사이드 프로젝트라면 P.A.C.처럼 이름을 좋은 서체로 짜 넣고 남은 힘을 메뉴판과 포장에 쓰는 편이 나아요. 다만 받쳐 줄 체계가 약하면 로고를 덜 건드린 개편은 그냥 바뀐 게 없는 개편으로 보일 수 있어요.",
+          "s": [
+            0,
+            2,
+            5
+          ]
+        }
+      ],
+      "takeaway": [
+        "리뉴얼은 로고 시안보다 서체와 말투를 먼저 정하는 데서 시작해요.",
+        "가상의 화자를 한 줄로 정해 두면 알림 문구부터 광고판까지 한 목소리가 돼요.",
+        "로고를 덜 건드릴수록 그 빈자리를 채울 체계는 더 탄탄해야 해요."
+      ],
+      "sources": [
+        {
+          "label": "Creative Bloq · The Google logo redesign is so subtle that almost nobody noticed",
+          "url": "https://www.creativebloq.com/news/google-wins-the-award-for-2026s-most-subtle-logo-redesign"
+        },
+        {
+          "label": "디자인 나침반 · 조용하게 업데이트된 구글 워드마크",
+          "url": "https://designcompass.org/2026/05/28/google-redesigned-wordmark/"
+        },
+        {
+          "label": "It's Nice That · Tinder's first rebrand in nearly a decade channels the voice of a dating columnist",
+          "url": "https://www.itsnicethat.com/features/porto-rocha-tinder-rebrand-graphic-design-spotlight-140726"
+        },
+        {
+          "label": "It's Nice That · Review of the Year 2026: Top 25 Branding",
+          "url": "https://www.itsnicethat.com/features/review-of-the-year-2026-top-25-branding-141226"
+        },
+        {
+          "label": "It's Nice That · Exactly how Apple Music used sound to build its new brand identity",
+          "url": "https://www.itsnicethat.com/features/apple-music-rebrand-graphic-design-spotlight-281026"
+        },
+        {
+          "label": "It's Nice That · Polar's logo for bakery P.A.C. is just typed out, and all the better for it",
+          "url": "https://www.itsnicethat.com/articles/polar-pac-graphic-design-project-041126"
+        },
+        {
+          "label": "Creative Bloq · 2026 was the year the logo took a back seat in brand design",
+          "url": "https://www.creativebloq.com/news/2026-was-the-year-the-logo-took-a-back-seat-in-brand-design"
+        },
+        {
+          "label": "Creative Bloq · What Santa Claus can teach brands about staying true without standing still",
+          "url": "https://www.creativebloq.com/features/what-santa-claus-can-teach-brands-about-staying-true-without-standing-still"
+        }
+      ]
+    },
+    {
+      "id": "m-1225-nosnow",
+      "cat": "marketing",
+      "title": "눈이 없어도|우리 동네가|크리스마스예요",
+      "lead": "플로리다엔 눈이 오지 않고 칠레의 12월은 한여름이에요. 부쿠레슈티의 쇼핑몰은 공사 중이고요. 올해 연말 광고는 늘 빌려 쓰던 눈 풍경을 내려놓고 지금 우리 동네 모습 그대로 크리스마스를 그려요.",
+      "minutes": 5,
+      "image": "https://aor-images-prod.s3.amazonaws.com/lu1ykspeeo1g1oujyidjuj0vsy96",
+      "imageAlt": "파란 하늘 아래 초록 나무가 선 따뜻한 주택가에서 흰 티셔츠 차림의 소녀가 손바닥을 내밀고 쏟아지는 눈을 올려다보는 Publix 광고 장면",
+      "imageCredit": "Ads of the World · Publix",
+      "body": [
+        {
+          "t": "Publix는 눈이 없다는 사실에서 시작해요",
+          "p": "미국 남동부 슈퍼마켓 Publix의 연말 광고 'Let it Snow'는 남쪽으로 이사 온 소녀 Josie의 첫 따뜻한 크리스마스에서 시작해요. 눈 내리던 고향이 그리운 Josie가 왜 이사를 왔느냐고 묻자 아빠는 보이지 않는 눈덩이를 던지는 시늉을 해요. 그 눈덩이가 진짜가 되면서 동네가 눈밭으로 바뀌고 이웃 아이들까지 눈싸움에 끼어들어요. 90초 영상은 11월 18일 CMA 시상식 중계에서 처음 나왔고 12월 말까지 TV와 온라인에 걸려요. 설정에는 근거가 있어요. Publix가 매장을 둔 8개 주에는 다른 지역에서 옮겨 온 사람이 많고 자체 조사에서 플로리다 주민 84%가 눈 오는 크리스마스를 바란다고 답했어요. 그래서 캠페인은 영상 밖으로 이어져요. 전용 사이트에서 '모두를 위한 눈 오는 날 하루'를 요구하는 청원에 이름을 올릴 수 있고 서명이 충분히 모이면 '특별한 걸 준비해 뒀을지도' 모른다고 예고해요. 매장 빵 코너에서는 버터크림에 코코넛 조각을 얹어 눈덩이처럼 꾸민 컵케이크를 한정으로 팔아요. 눈이 없다는 아쉬움을 감추지 않고 사람들이 함께 서명하고 사 먹는 이유로 바꾼 셈이에요.",
+          "s": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "q": "누군가를 특별하게 느끼게 해 줄 수 있을 때 연휴는 더 의미 있어져요.",
+          "by": "Mark Nielsen · Publix 크리에이티브 디렉터"
+        },
+        {
+          "img": "https://aor-images-prod.s3.amazonaws.com/quvta3ee2mivokfdd8mdk384g8x8",
+          "alt": "조개껍데기 코를 단 모래 눈사람이 어두운 방 안에서 눈 덮인 겨울 마을이 펼쳐진 태블릿 게임 화면을 들여다보는 Mall Marina 애니메이션 장면",
+          "credit": "Ads of the World · Mall Marina"
+        },
+        {
+          "t": "Mall Marina는 눈을 아예 부르지 않아요",
+          "p": "칠레 비냐델마르의 쇼핑몰 Mall Marina는 대행사 Puerto Chile와 함께 이 도시를 배경으로 한 크리스마스 애니메이션을 만들었어요. 남미에서는 오랫동안 북반구에서 빌려 온 눈과 벽난로 그리고 눈사람이 연말 그림을 차지해 왔어요. 이 영상은 그 자리에 실제 12월을 채우는 여름 해안을 넣고 '정원의 도시'로 불리는 오래된 동네의 거리와 해변 그리고 건물을 따라가요. 시청과 관광 기관 Visita Viña가 함께 만들었고 YouTube와 Instagram Reels로 퍼뜨렸어요. 캠페인이 내건 말은 마법이 살아나는 데 눈이 꼭 필요하지는 않다는 거예요. Publix가 눈을 마법처럼 불러왔다면 Mall Marina는 눈을 기다리지 않고 지금 있는 계절을 그대로 주인공으로 세웠어요. 우리 크리스마스는 남들과 달라도 우리 것이라는 메시지가 쇼핑몰 광고를 동네 자랑으로 바꿔 놓아요.",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "img": "https://aor-images-prod.s3.amazonaws.com/qyltwknx9o81sgf7lw8ig5seqged",
+          "alt": "앙상한 나무와 낡은 아파트를 배경으로 꽃무늬 플리스를 입은 여성이 빈손으로 보이지 않는 눈덩이를 뭉치는 Zoommer 광고 장면",
+          "credit": "Ads of the World · Zoommer"
+        },
+        {
+          "t": "Zoommer는 보이지 않는 눈으로 눈싸움을 해요",
+          "p": "조지아의 전자제품 판매점 Zoommer는 새해 영상 'No snow day'에서 눈이 오기를 왜 기다려야 하느냐고 물어요. 트빌리시의 한 동네 사람들이 눈 한 송이 없는 거리에서 상상만으로 눈덩이를 뭉치고 던지며 눈싸움을 벌여요. 좋은 건 기다릴 필요가 없다는 브랜드의 믿음을 조지아 말로 풀어낸 점도 재미있어요. '못 기다리겠어'라는 조지아 표현은 글자 그대로 옮기면 '우리는 영혼이 하나'라는 뜻이라 조급함이 함께 나누는 마음이 돼요. Publix의 아빠도 보이지 않는 눈덩이를 던졌지만 그 눈은 특수효과로 진짜가 됐어요. Zoommer는 끝까지 눈을 보여 주지 않고 사람들의 몸짓만으로 겨울을 만들어요. 빈 화면을 채우는 건 소품이 아니라 노는 사람들이라는 걸 보여 줘요.",
+          "s": [
+            5
+          ]
+        },
+        {
+          "q": "눈이 와서 즐거워지는 게 아니에요. 즐거우니까 눈이 와요.",
+          "by": "Zoommer · 캠페인 문구"
+        },
+        {
+          "img": "https://aor-images-prod.s3.amazonaws.com/6hkk6ticdhcj42hqz9gvxc3mp7fj",
+          "alt": "거친 콘크리트 벽 앞에서 빨간 니트를 입은 모델이 빨간 용접면을 들고 불꽃 막대를 든 Promenada 화보 위로 HOLIDAYS UNDER CONSTRUCTION 글자가 얹힌 모습",
+          "credit": "Ads of the World · Promenada București"
+        },
+        {
+          "t": "Promenada는 공사장을 연말 화보로 찍었어요",
+          "p": "루마니아 부쿠레슈티의 쇼핑몰 Promenada는 확장 공사가 한창인 시기에 연말을 맞았어요. 대행사 RXM Creative와 만든 'Holidays Under Construction'은 가림막 뒤로 공사를 숨기는 대신 그대로 꺼내 보여 줘요. 쇼핑몰을 짓는 일과 연말을 준비하는 일 모두 계획과 꼼꼼함 그리고 손발을 맞추는 일이 필요하다는 비유예요. 안전모와 공구 그리고 건축 자재를 패션 화보의 연출과 섞어서 빨간 옷의 모델이 용접면을 들고 불꽃 막대를 켜는 식이에요. 소셜 미디어와 디지털 광고 그리고 옥외 광고는 물론 몰 안의 디지털 화면까지 같은 그림으로 채웠어요. 앞의 세 사례가 눈이 없는 날씨를 받아들였다면 여기서는 한창 공사 중인 건물이 받아들일 현실이에요. 마무리 문장은 완벽한 크리스마스는 그냥 오지 않고 함께 짓는 거라고 말해요.",
+          "s": [
+            6
+          ]
+        },
+        {
+          "h": "빌려 온 눈 대신 우리 동네를 쓰면"
+        },
+        {
+          "p": "네 사례 모두 연말 광고의 기본값처럼 쓰이던 눈 풍경이 자기 동네와 맞지 않는다는 데서 출발해요. 플로리다의 따뜻한 겨울과 칠레의 여름 해변 그리고 트빌리시의 눈 없는 골목이 그래요. 모두가 같은 눈 결정과 벽난로를 쓰는 시즌에는 그 틈을 솔직하게 인정하는 쪽이 더 눈에 띌 가능성이 커요. 플로리다 주민 84%가 눈을 바란다는 숫자처럼 그 아쉬움 자체가 많은 사람이 공감하는 이야기이기도 해요.",
+          "s": [
+            0,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "p": "디자이너가 내일 바로 해 볼 만한 것도 있어요. 연말 배너에서 눈 결정 소스를 빼고 실제 매장이나 사용자가 사는 동네의 12월 사진을 넣어 볼 만해요. 날씨나 계절의 아쉬움은 Publix의 청원처럼 누를 수 있는 장치로 바꿔 볼 수 있어요. 앱 안에 '눈 오는 날 투표'나 눈덩이 모양 스탬프를 두는 식이에요. 리뉴얼이나 점검 중인 화면도 Promenada처럼 숨길 대상이 아니라 시즌 비주얼의 재료가 될 수 있어요. 공사 중 안내 배너를 화보처럼 연출하는 거예요.",
+          "s": [
+            1,
+            6
+          ]
+        },
+        {
+          "p": "한계도 있어요. Mall Marina는 성과 자료를 내지 않았고 Publix의 청원 서명 수도 공개되지 않았어요. 눈 풍경이 여전히 많은 사람의 기대라는 점도 분명해요. Publix도 결국 화면 속에서는 눈을 내렸으니까요. 동네를 보여 주는 방식은 그 동네를 아는 사람에게 가장 잘 통하는 만큼 넓은 지역을 겨냥한 캠페인에서는 효과가 작을 수 있어요.",
+          "s": [
+            0,
+            1,
+            4
+          ]
+        }
+      ],
+      "takeaway": [
+        "시즌 비주얼의 기본값이 우리 상황과 맞지 않으면 그 틈을 이야기로 써요",
+        "아쉬움은 청원이나 투표처럼 사용자가 누를 수 있는 장치로 바꿔 봐요",
+        "공사 중이나 점검 중 같은 불완전한 상태도 연출하면 비주얼이 돼요"
+      ],
+      "sources": [
+        {
+          "label": "Ads of the World · Publix: Let it Snow",
+          "url": "https://www.adsoftheworld.com/campaigns/let-it-snow"
+        },
+        {
+          "label": "P2PI · Publix turns its holiday campaign into a snow day petition",
+          "url": "https://p2pi.com/publix-turns-its-holiday-campaign-snow-day-petition"
+        },
+        {
+          "label": "The Shelby Report · Publix bakery adds Snowball Cupcakes to Let It Snow holiday campaign",
+          "url": "https://theshelbyreport.com/2026/11/20/publix-bakery-adds-snowball-cupcakes-to-let-it-snow-holiday-campaign/"
+        },
+        {
+          "label": "Ads of the World · Mall Marina: Viña del Mar Christmas",
+          "url": "https://www.adsoftheworld.com/campaigns/vina-del-mar-christmas"
+        },
+        {
+          "label": "The Drum · Mall Marina",
+          "url": "https://www.thedrum.com/creative-works/mall-marina"
+        },
+        {
+          "label": "Ads of the World · Zoommer: No snow day",
+          "url": "https://www.adsoftheworld.com/campaigns/no-snow-day-27543c57-01a6-42ce-9893-c05d4908ff69"
+        },
+        {
+          "label": "Ads of the World · Promenada București: Holidays Under Construction",
+          "url": "https://www.adsoftheworld.com/campaigns/holidays-under-construction"
+        }
+      ]
+    },
+    {
+      "id": "t-1225-saju",
+      "cat": "trend",
+      "title": "2030이|맛집 대신|점집에 줄 서요",
+      "lead": "연말이 되자 2030이 맛집 대신 점집 앞에 줄을 서요. 성수에선 부족한 기운을 채우려 돌을 만지고 홍대엔 벌써 2027년 운세 간판이 붙었어요. 다 믿진 않지만 내년엔 괜찮을 거란 한마디가 듣고 싶어요.",
+      "minutes": 5,
+      "image": "https://img.hankyung.com/photo/202612/01.46714267.1.jpg",
+      "imageAlt": "서울 성수동 풍수 소품 매장 명퉤에서 패딩 차림의 손님들이 원석과 소품을 구경하며 북적이는 모습",
+      "imageCredit": "한국경제",
+      "body": [
+        {
+          "t": "부족한 기운을 손으로 만지러 가요",
+          "p": "성수동 풍수 소품 브랜드 명퉤는 12월 8일부터 나흘간 가오픈을 했는데 첫날부터 긴 줄이 늘어섰어요. 12일엔 경주에 이어 두 번째 매장인 플래그십 스토어를 정식으로 열었어요. 손님의 절반 넘게가 30대이고 20대도 30%쯤이에요. 키오스크로 사주를 본 뒤 내게 부족한 기운에 맞는 원석을 찾아 만져 보고 인증샷을 남기는 식이에요. 성수동의 다른 사주 팝업도 평일인데 북적였어요. 토는 안정을 뜻하고 금은 재물을 뜻한다는 설명을 듣고 저마다 원하는 돌을 쓰다듬어요. 한 손님은 돌에 대고 \"하이닉스가 하이할 수 있도록\" 돈 좀 많이 벌게 해 달라고 빌었고 일행끼리 \"우리 내후년이 삼재잖아\"라며 금 돌부터 챙기기도 했어요. 무겁고 어두웠던 점집이 친구랑 놀러 가는 쇼룸이 된 장면이에요.",
+          "s": [
+            0,
+            1
+          ]
+        },
+        {
+          "q": "사는 게 어려워지고 앞길이 막막하잖아요. 그래서 좀 더 의지할 곳이 필요해서요.",
+          "by": "오승환 · 성수동 사주 팝업 방문객"
+        },
+        {
+          "img": "https://image.fnnews.com/resource/media/image/2026/11/24/202611241458026285_l.jpg",
+          "alt": "서울 홍대입구역 근처 사주 카페 입구에 '2027년도 사주운세 상담합니다' 안내문과 타로 3,000원 사주 10,000원 가격판이 붙어 있는 모습",
+          "credit": "파이낸셜뉴스"
+        },
+        {
+          "t": "홍대엔 벌써 2027년 간판이 붙었어요",
+          "p": "홍대입구역 9번 출구 앞 300m 남짓한 거리엔 점집과 사주·타로 카페가 10곳 넘게 모여 있어요. 11월인데도 \"2027년도 사주 운세 상담합니다\"라는 안내문을 붙인 가게가 많았어요. 오전 10시에 문을 열자마자 예약 손님이 들어갔어요. 27살 취업준비생 김서연 씨는 올해 20곳 넘게 지원했지만 최종 면접에서 세 번 떨어졌고 내년 취업운을 물으러 왔어요. 이 골목의 70살 역술가는 요즘 2030 손님이 부쩍 늘었고 대부분 취업 시기나 회사에 남을지를 묻는대요. 상담하다 우는 청년도 많아요. 간판엔 5천 원에서 1만 원이라고 적혀 있지만 이 골목 다섯 곳은 실제로 더 받았어요. 1만 원은 한 가지만이고 카드로 내면 부가세까지 3만 3천 원이라는 곳도 있었어요. 그래도 손님들은 그러려니 해요. 성수가 놀이터라면 홍대는 내년이 걱정돼서 찾아오는 곳이에요.",
+          "s": [
+            2,
+            1
+          ]
+        },
+        {
+          "img": "https://news.nateimg.co.kr/orgImg/ch/2026/12/22/ch_1797902226436_124585_0.jpg",
+          "alt": "서울 익선동 AI 사주 카페에서 한 손님이 유리 부스 안 로봇 관상가가 로봇 팔로 자신의 얼굴을 그리는 모습을 지켜보는 장면",
+          "credit": "조선일보"
+        },
+        {
+          "t": "익선동에선 로봇이 부적을 뽑아 줘요",
+          "p": "익선동 AI 사주 카페엔 '아미'라는 로봇 무당이 있어요. 사랑, 재물, 직업 중 하나를 고르고 수화기를 들어 고민을 말하면 신용카드만 한 부적을 건네줘요. 돈 걱정을 털어놓은 손님에겐 이번 달 약속을 절반으로 줄이고 대출 상환 계획을 엑셀로 정리하라는 현실 조언까지 해 줬어요. 옆의 AI 관상가 '단군'은 카메라로 얼굴을 보며 로봇 팔로 초상화를 그려 주고 QR코드로 자세한 풀이를 보여 줘요. 포토부스처럼 칸칸이 나뉜 공간이라 완성된 그림은 캐리커처처럼 챙겨 가요. 집에서도 마찬가지예요. 31살 직장인 김승연 씨는 ChatGPT에 자기 만세력을 넣어 두고 궁금한 걸 언제든 물어봐요. 홍대 역술가 앞에선 털어놓기 어려운 약점도 AI한텐 편하게 말할 수 있다는 게 다른 점이에요.",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "t": "인기 사주집은 내년 예약까지 꽉 찼어요",
+          "p": "인사동의 한 상담소는 일반사주는 15분에 3만 원이고 종합사주는 30분에 5만 원이에요. \"30분 넘게 기다려야 한다\"는 안내에도 줄이 줄지 않았어요. 무속 예능 '운명전쟁49'가 무당 인플루언서를 키워 내면서 2030 예약 대란도 벌어졌어요. 일부 출연자는 상담 예약이 2029년까지 마감됐을 정도예요. 김승연 씨도 치열한 경쟁을 뚫고 잡은 인기 사주집에 내년에 가요. 서점도 들썩여서 올해 초부터 11월까지 예스24의 사주·명리 책 판매량이 1년 전보다 31.6% 늘었어요. 네이트판엔 크리스마스이브 아침에 \"요즘 회사 사람들 다 사주앱 깔았던데\" MBTI랑 사주 중 뭘 믿냐는 글이 올라왔어요. 앞의 사례가 동네 하나의 풍경이었다면 이건 줄이 온라인 예약창과 내 폰 속까지 이어졌다는 신호예요.",
+          "s": [
+            2,
+            5,
+            3,
+            7
+          ]
+        },
+        {
+          "h": "왜 하필 지금일까"
+        },
+        {
+          "p": "한 해가 끝나는 12월은 원래 새해 운세를 보는 때예요. 올해는 그 불안이 유독 커요. 인사동에서 만난 33살 장준혁 씨는 남양주, 김포, 화성 아파트를 알아보다 집값에 엄두를 못 내고 재물운을 보러 왔어요. 대기업에 간 동기의 초봉 얘기에 속이 상한 25살 신입도 내년 이직운을 물었어요. 점술 사업체도 2024년 1만 950곳으로 2021년보다 21% 늘었어요. 취업과 집 걱정이 큰 시기에 내 탓이 아니라는 말을 들을 곳을 찾는 것일 가능성이 커요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "q": "삶이 힘든 게 내 탓이 아니라고 얘기해 줘요. 지금은 운때가 아니라서 안 풀리는 거라는 마인드 컨트롤의 한 방법이에요.",
+          "by": "한민 · 숙명여대 사회심리학과 교수"
+        },
+        {
+          "p": "그렇다고 다 믿는 건 아니에요. 엠브레인 조사에서 20대의 60%는 사주와 타로를 MBTI 같은 자기분석 콘텐츠로 봤고 72%는 친구와 함께 보는 놀이에 가깝다고 했어요. 73.3%는 들을 만한 조언만 참고하고 실제로 삶에 반영한다는 사람은 19.9%뿐이에요. 운을 적극적으로 만들어 간다는 뜻의 '럭키 맥싱'이란 말이 붙은 것도 그래서예요. 다만 기자와 인턴이 각각 본 사주에서 똑같은 풀이가 반복된 것처럼 검증할 길이 없다는 한계는 그대로예요. 재미로 시작한 게 과몰입으로 넘어가지 않게 조심하자는 목소리도 함께 나와요.",
+          "s": [
+            0,
+            3,
+            6,
+            1
+          ]
+        }
+      ],
+      "takeaway": [
+        "성수에선 원석을 만지고 익선동에선 로봇이 부적을 뽑아 주며 점집이 친구랑 노는 체험 공간이 됐어요.",
+        "취업과 집 걱정이 큰 연말엔 홍대 골목부터 인기 사주집 예약창까지 줄이 길어져요.",
+        "2030이 점집에 줄 서는 건 미래를 다 믿어서가 아니라 내년엔 나아질 거라는 한마디로 버틸 힘을 얻고 싶어서예요."
+      ],
+      "sources": [
+        {
+          "label": "한국경제 · '맛집 대신 점집 간다고?'…요즘 2030 우르르 몰려간 곳",
+          "url": "https://www.hankyung.com/article/202612113540g"
+        },
+        {
+          "label": "JTBC(네이트 뉴스) · [밀착카메라] \"의지할 곳이 필요해\"…'바가지' 알고도 점집 찾는 2030",
+          "url": "https://news.nate.com/view/20261218n29207"
+        },
+        {
+          "label": "파이낸셜뉴스 · \"내년엔 취업될까요\"…막막한 앞날에 점집 찾는 청년들",
+          "url": "https://www.fnnews.com/news/202611241315208753"
+        },
+        {
+          "label": "조선일보(네이트 뉴스) · 내년 운세, AI 역술·관상가에게 물어볼까…로봇이 부적도 그려줘",
+          "url": "https://m.news.nate.com/view/20261222n00437"
+        },
+        {
+          "label": "캐릿 · 아침 김밥 모임부터 AI 관상가까지, 요즘 오프라인 공간이 사람을 모으는 법",
+          "url": "https://www.careet.net/2015"
+        },
+        {
+          "label": "머니투데이 · \"2029년까지 예약 꽉 찼어요\" 점집 '바글바글'...2030 몰려가는 이유",
+          "url": "https://www.mt.co.kr/culture/2026/04/06/2026040510423748300"
+        },
+        {
+          "label": "머니투데이 · \"좋은 기운 받자\" 관악산 오르고 폰에 거북이 붙이는 MZ들",
+          "url": "https://www.mt.co.kr/society/2026/09/29/2026092810202030282"
+        },
+        {
+          "label": "네이트판 · MBTI vs 사주 뭐 믿어?",
+          "url": "https://pann.nate.com/talk/375789807"
+        }
+      ]
+    },
+    {
+      "id": "ai-1225-sound",
+      "cat": "ai",
+      "title": "AI 소리는|파일로 주고|악보는 안 줘요",
+      "lead": "ChatGPT가 효과음과 배경음을 말로 만들어 줘요. 그런데 같은 때 Codex는 고칠 수 있는 MIDI와 악보 쓰기를 막았어요. AI가 소리를 낼수록 완성 파일보다 손댈 수 있는 재료를 누가 쥐는지가 중요해져요.",
+      "minutes": 6,
+      "image": "https://storage.ghost.io/c/33/cf/33cf5dc6-7a57-4fd0-8b82-4a8235e5247b/content/images/2026/12/openai-sound-generation-announcement-frame-bridge.jpg",
+      "imageAlt": "안개에 잠긴 금문교 상판 일부가 구름 속으로 무너져 내린 OpenAI 소리 생성 발표 영상의 한 장면",
+      "imageCredit": "OpenAI · Bottle Rocket",
+      "body": [
+        {
+          "t": "ChatGPT는 소리를 만들고 말로만 고치게 해요",
+          "p": "OpenAI가 23일 ChatGPT와 Codex에 소리 만들기를 넣었어요. 효과음, 배경 소리, 악기 연주, 말소리를 모두 스테레오로 만들어요. 유료 요금제 사용자에게 웹과 데스크톱으로 차례로 풀리고 있어요. '장면 내내 조용한 비를 깔고 하늘이 번쩍일 때 천둥을 넣어 줘'처럼 어떤 소리를 언제 낼지 말로 적으면 돼요. 고칠 때도 말로 해요. 비를 더 작게 하고 천둥을 2초 늦춰 달라고 다시 부탁하는 식이에요. 대신 올린 녹음 파일을 다듬거나 참고 소리로 쓰는 건 안 돼요. 노래와 가사도 막혔고 특정 가수 스타일의 음악이나 목소리 복제도 안 돼요. 만든 소리마다 귀에 들리지 않는 SynthID 워터마크가 들어가요. 소리는 손에 쥐여 주지만 고치는 손잡이는 말 한 줄뿐인 셈이에요.",
+          "s": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "t": "Codex는 고칠 수 있는 MIDI 쓰기를 막았어요",
+          "p": "같은 때 Codex 사용자들은 낯선 거절을 겪었어요. 24일 GitHub에 올라온 이슈를 보면 MIDI를 부탁하자 거절하거나 소리 파일을 만든 뒤 그걸 받아 적어 내놓았어요. 소리 기능을 꺼도 MIDI를 직접 짜는 일은 여전히 막혔어요. 한 사용자는 시스템 지시에 '악보나 MIDI 또는 코드로 합성하는 방식까지 포함해 음악을 직접 작곡하지 말라'는 문장이 있다고 올렸어요. 이 글은 Hacker News에서 340점을 넘기며 화제가 됐어요. 영상에 음악을 붙이는 데 써 왔다는 사용자는 크게 실망했다고 했어요. 기대던 도구가 하루아침에 할 수 있는 일을 바꾸는 게 싫다는 반응도 많았어요. 첫 사례가 완성된 소리를 열었다면 여기서는 고칠 수 있는 재료를 닫은 거예요.",
+          "s": [
+            4,
+            5
+          ]
+        },
+        {
+          "q": "만들어 준 소리 파일은 고칠 수 있는 MIDI나 악보를 대신하지 못해요.",
+          "by": "jasonaicardi · Codex GitHub 이슈 작성자"
+        },
+        {
+          "img": "https://cdn.aitimes.com/news/photo/202612/218848_223613_1326.png",
+          "alt": "GPT-Ada와 사람 제작진이 함께 만든 3D 애니메이션 속 공룡 무리와 로봇 공룡이 있는 들판 장면",
+          "credit": "OpenAI · AI타임스"
+        },
+        {
+          "t": "GPT-Ada는 3D 장면을 요소마다 고치게 해요",
+          "p": "OpenAI는 23일 GPT-Ada로 만든 2분짜리 3D 애니메이션과 게임 두 편을 공개했어요. 지난번 나무 오리를 조각으로 나눠 만들던 그 모델이에요. 영상을 통째로 뽑지 않고 코드를 써서 3D 도구 안에 캐릭터와 배경을 하나씩 세워요. 그래서 공룡 장면을 그대로 둔 채 배경에 숲을 심고 비나 눈을 내리고 카메라 각도만 바꿀 수 있어요. 아티스트가 직접 손대는 것도 돼요. 게임 'Bite Size Town'에서는 물체 약 600개에 저마다 다른 부서짐 효과를 넣었어요. 같은 회사인데 3D는 요소마다 고칠 수 있게 주고 음악은 완성 파일로만 주는 거예요. 다만 직접 해 보면 화면은 인상적이어도 조작이 매끄럽지 않다는 평도 나왔어요.",
+          "s": [
+            6
+          ]
+        },
+        {
+          "t": "Google은 에이전트에게 음표를 쥐여 줘요",
+          "p": "Google Creative Lab은 AI 에이전트에게 음악을 가르치는 기술 묶음 GemJam을 무료로 풀었어요. 여덟 가지 중에는 MIDI 다루기, 악보 그리기, 피아노 롤 그리기, 건반 입력, 연주 녹음과 채점이 들어 있어요. 소리 파일이 아니라 음표 단위로 음악을 다루는 도구예요. 재생 위치 표시나 앞뒤로 훑기 같은 화면 요소까지 안내해요. 예제 앱도 다섯 개 같이 나왔는데 지휘할 수 있는 3D 합창단이나 함께 연주하는 재즈 트리오가 있어요. 코드는 Apache 2.0으로 풀었지만 쓰거나 만든 음악의 권리는 사용자가 챙겨야 해요. 공식 Google 제품은 아니에요. Codex가 닫은 재료를 Google은 에이전트 손에 쥐여 주는 쪽으로 간 거예요.",
+          "s": [
+            7,
+            8
+          ]
+        },
+        {
+          "h": "AI 기능을 디자인한다면"
+        },
+        {
+          "p": "네 사례를 묶는 건 결과물을 어떤 모양으로 건네느냐예요. 완성 파일은 바로 쓰기 좋지만 고치려면 다시 부탁해야 해요. 음표나 장면 요소처럼 쪼갠 재료는 사람이 이어서 다듬을 수 있어요. 음악에서 재료를 막은 건 저작권 부담 때문일 가능성이 커요. 소리 기능이 노래나 가수 스타일을 처음부터 막아 둔 것과 같은 결이에요. 그래서 당분간 AI 음악은 파일로 받고 말로 고치는 방식이 기본이 될 가능성이 커요.",
+          "s": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "q": "AI가 만든 결과물은 들어 보는 데서가 아니라 고쳐 보는 데서 쓸모가 갈려요."
+        },
+        {
+          "p": "내일 해 볼 만한 건 세 가지예요. 첫째로 말로 고치는 소리 기능이라면 고친 내역을 타임라인 위에 남겨 보세요. '비 소리 작게'나 '천둥 2초 뒤로' 같은 요청이 트랙 위 꼬리표로 남으면 무엇이 바뀌었는지 한눈에 보여요. 둘째로 내보낼 때 완성 파일 말고 나눈 재료도 고를 수 있게 하세요. 효과음 따로 배경음 따로 받으면 영상 편집기에서 이어서 만질 수 있어요. 셋째로 막아 둔 기능은 요청하기 전에 화면에 미리 적어 두세요. Codex 사용자들이 화난 건 거절 자체보다 어제 되던 일이 말없이 바뀐 탓이 커 보여요.",
+          "s": [
+            1,
+            4,
+            5,
+            8
+          ]
+        },
+        {
+          "p": "한계도 있어요. 쪼갠 재료를 주면 남의 곡을 베끼는 길도 같이 열려요. 워터마크는 아주 짧은 소리나 여러 소리를 섞은 결과에서 잘 안 잡힐 수 있어요. 재료를 어디까지 열지는 권리 문제와 함께 정해야 해요.",
+          "s": [
+            2,
+            3
+          ]
+        }
+      ],
+      "takeaway": [
+        "AI가 만든 소리는 완성 파일만 주지 말고 나눠 받을 수 있는 선택지를 붙여 주세요.",
+        "말로 고친 내역은 대화창에만 두지 말고 타임라인 위에 남겨 주세요.",
+        "막아 둔 기능은 거절 문구로 알리기 전에 화면에서 먼저 보여 주세요."
+      ],
+      "sources": [
+        {
+          "label": "The Decoder · ChatGPT and Codex now turn text prompts into layered stereo audio tracks",
+          "url": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/"
+        },
+        {
+          "label": "OpenAI 고객센터 · Generating sound in ChatGPT and Codex",
+          "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+        },
+        {
+          "label": "Bottle Rocket · ChatGPT Sound Generation: What OpenAI's New Model Does",
+          "url": "https://www.bottlerocketcontent.com/openai-sound-generation-chatgpt-codex-effects-ambience-music-speech-what-it-does/"
+        },
+        {
+          "label": "Voice Over Herald · ChatGPT Now Generates Speech, Music and Sound",
+          "url": "https://www.voiceoverherald.com/chatgpt-codex-sound-generation-speech-narration-voice-actors/"
+        },
+        {
+          "label": "GitHub · openai/codex 이슈 #70477",
+          "url": "https://github.com/openai/codex/issues/70477"
+        },
+        {
+          "label": "Hacker News · OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+          "url": "https://news.ycombinator.com/item?id=51042083"
+        },
+        {
+          "label": "AI타임스 · GPT-에이다, '편집 가능' 애니메이션·게임 공개",
+          "url": "https://www.aitimes.com/news/articleView.html?idxno=218848"
+        },
+        {
+          "label": "The Decoder · Google Creative Lab open-sources eight skills that teach AI agents music theory and browser audio",
+          "url": "https://the-decoder.com/google-creative-lab-open-sources-eight-skills-that-teach-ai-agents-music-theory-and-browser-audio/"
+        },
+        {
+          "label": "GitHub · googlecreativelab GemJam Music Skills",
+          "url": "https://github.com/googlecreativelab/agent-skills/blob/main/gemjam/README.md"
+        }
+      ]
+    },
+    {
+      "id": "p-1225-sliders",
+      "cat": "product",
+      "title": "AI 초안은|말 대신|슬라이더로 다듬어요",
+      "lead": "AI가 만든 초안을 다시 말로 고치면 원하는 지점을 자꾸 지나쳐요. 그래서 마지막 손질은 값을 슬라이더로 꺼내 직접 돌리는 쪽으로 옮겨 가요. 16명 실험에선 수정 시간이 5.7분에서 3.2분으로 줄었어요.",
+      "minutes": 7,
+      "image": "https://static.toss.im/disposables/static/bankbook-techblog-thumb.png",
+      "imageAlt": "하늘색 배경 위에 떠 있는 흰 종이 통장이 살짝 열려 있고 표지에 분홍과 파랑 그라디언트가 번진 토스 3D 그래픽",
+      "imageCredit": "토스테크",
+      "body": [
+        {
+          "t": "토스는 6~7점에서 멈춘 통장을 슬라이더로 끌어올렸어요",
+          "p": "토스 비주얼 디자이너 권윤은 통장 개설을 권하는 화면에 들어갈 3D 통장을 AI와 함께 만들었어요. Claude로 WebGL 셰이더를 먼저 짜고 여러 모델로 구현 방식을 견준 뒤 GPT-6 Astra가 iOS Metal로 만든 결과를 이어 다듬었어요. 문제는 AI 초안이 6~7점에서 멈췄다는 점이에요. 어색한 부분을 프롬프트로 설명해도 좀처럼 나아지지 않았어요. 그래서 표지 그래픽의 변수를 슬라이더로 직접 조정하는 작은 에디터를 만들었고 통장이 X, Y, Z 축마다 어떤 각도로 착지할지도 각각 컨트롤로 꺼냈어요. 모델링은 참고 이미지 위에 고칠 부분을 직접 그려서 지시했어요. 마지막 3점은 말이 아니라 손으로 채운 셈이에요. 이 그래픽은 아직 제품에 출시되지 않았어요.",
+          "s": [
+            0
+          ]
+        },
+        {
+          "q": "AI의 초안은 6~7점에서 멈췄고 그 위로는 말로 설명해서는 좀처럼 올라가지 않았어요.",
+          "by": "권윤 · 토스 비주얼 디자이너"
+        },
+        {
+          "img": "https://arxiv.org/html/2610.04174v1/interface-b.png",
+          "alt": "DimSteer 화면 오른쪽에 격식, 열정, 어조 세 개의 슬라이더 카드가 있고 왼쪽에 격식 슬라이더를 올려 다시 쓴 팀 출시 축하 공지가 보이는 모습",
+          "credit": "arXiv · DimSteer"
+        },
+        {
+          "t": "슬라이더를 준 쪽이 2.5분 빨리 끝냈어요",
+          "p": "코넬 테크의 Ajit Mallavarapu와 하버드의 Ziwei Gu는 10월 글쓰기 도구 DimSteer를 공개했어요. 같은 요청으로 초안을 여러 개 뽑아 가장 크게 갈리는 방향을 찾고 '격식'이나 '열정' 같은 이름을 붙여 슬라이더로 보여 줘요. 16명에게 팀 출시 공지나 서비스 장애 긴급 메시지 같은 글을 다듬게 하자 프롬프트만 쓸 때는 과제당 평균 5.72분이 걸렸고 슬라이더를 쓸 때는 3.22분이 걸렸어요. 16명 모두 더 빨랐고 7점 척도로 잰 노력은 중앙값 6에서 2로 떨어졌어요. 더 눈에 띄는 건 16명 중 15명이 그런 방향을 프롬프트로 요청할 생각은 못 했을 거라고 답한 점이에요. 한 참가자는 어떻게 설명할지도 몰랐는데 그 슬라이더는 마음에 든다고 했어요. 토스가 그래픽에서 부딪힌 벽이 글에서도 똑같이 나타난 셈이에요. 원하는 걸 떠올려 말하기보다 눈앞의 보기에서 알아보는 게 훨씬 쉬워요.",
+          "s": [
+            1
+          ]
+        },
+        {
+          "img": "https://substackcdn.com/image/fetch/$s_!pw75!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F616f21fb-802a-4e06-bc91-88a9893e5e5c_1354x822.png",
+          "alt": "검은 배경에 파란 LEVA 글자 앞으로 슬라이더, 색상 선택, 좌표 입력 칸이 모인 어두운 조절 패널이 떠 있는 화면",
+          "credit": "AI x Design"
+        },
+        {
+          "t": "프롬프트 끝에 패널 한 줄을 더 적어요",
+          "p": "디자이너 Danny Stuart는 10월 글에서 AI가 만든 디자인은 프롬프트 한 번으로 바로 내보낼 수 있는 법이 없다고 말해요. 투명도를 낮춰 달라고 다시 말하면 원하는 지점을 지나쳐 버리기 일쑤예요. 그래서 처음 프롬프트에 Leva라는 슬라이더 패널을 붙이고 바꾼 값을 코드로 복사해 에이전트에게 돌려주는 방법까지 함께 요청하라고 권해요. 셰이더의 속도나 각도처럼 숫자가 많은 요소일수록 효과가 커요. 복잡한 3D 도형은 모양 프리셋, 재질, 조명을 슬라이더로 돌리는 전용 실험실을 따로 만들어요. 이럴 땐 첫 프롬프트를 대충 써도 괜찮다고 해요. 완성은 다듬기에서 나오기 때문이에요. 토스가 한 작업을 위해 만든 에디터를 누구나 매번 쓸 수 있는 습관으로 바꾼 셈이에요.",
+          "s": [
+            2
+          ]
+        },
+        {
+          "img": "https://motion.dev/images/magazine/motion-studio-header.png",
+          "alt": "붉은 물결 그래픽 위에 h1, 설명, 버튼 세 트랙이 0초부터 2초까지 놓인 타임라인과 느리게와 빠르게 버튼이 있는 수정 요청 창",
+          "credit": "Motion"
+        },
+        {
+          "t": "애니메이션은 타임라인에서 끌어서 고쳐요",
+          "p": "웹 애니메이션 라이브러리 Motion의 Matt Perry는 9월 Motion Studio를 내놨어요. 개발 중인 사이트의 애니메이션을 타임라인에 펼쳐 놓고 트랙을 끌거나 늘리고 키프레임을 더하거나 빼요. 스프링과 이징 값도 몇 번의 클릭으로 바꾸고 결과는 사이트에서 바로 미리 봐요. 말로 고치고 싶을 땐 Ultramotion이라는 에이전트가 맡아요. 이전 모델로는 12초쯤 걸리던 반영이 대개 1초 안에 끝나요. 다 고치면 코딩 에이전트에게 넘길 프롬프트를 복사하거나 에이전트를 연결해 코드에 바로 써요. 앞의 사례들이 조절판을 직접 만드는 쪽이었다면 이쪽은 도구가 처음부터 조절판을 갖고 나왔어요. 말은 큰 방향을 바꿀 때 쓰고 미세한 박자는 손으로 맞추는 구조예요.",
+          "s": [
+            3
+          ]
+        },
+        {
+          "img": "https://assets.claude.com/27d189475a69c8d847540d09821db517a2f7c66d.jpg?w=2560&q=70&fm=webp&fit=max",
+          "alt": "초록 선이 도시를 잇는 지구본 디자인 옆에 테마, 화면 크기, 선 굵기, 빛 번짐, 도시 크기 슬라이더가 모인 조정 패널이 열린 Claude Design 화면",
+          "credit": "Anthropic"
+        },
+        {
+          "t": "이제는 AI가 슬라이더까지 같이 만들어요",
+          "p": "Anthropic이 4월 내놓은 Claude Design은 초안을 만든 뒤 간격, 색, 레이아웃을 바로 조정하는 손잡이를 함께 띄워요. 프로젝트마다 Claude가 맞춤 슬라이더를 직접 만들어 주는 방식이에요. Brilliant의 시니어 프로덕트 디자이너 Olivia Xu는 다른 도구에서 20번 넘게 프롬프트를 써야 다시 만들 수 있던 복잡한 페이지가 2번이면 됐다고 말했어요. 회사가 고른 고객 후기라 그대로 믿긴 어렵지만 방향은 분명해요. 토스와 Danny Stuart가 손으로 만들던 조절판을 이제 AI가 결과물과 함께 내놓아요. 디자이너의 일은 어떤 값을 손잡이로 꺼낼지 고르는 쪽으로 옮겨 가고 있어요.",
+          "s": [
+            4
+          ]
+        },
+        {
+          "h": "AI 초안을 다듬는다면"
+        },
+        {
+          "p": "다섯 사례를 꿰는 건 AI가 초안을 만드는 속도는 빨라졌는데 마지막 손질은 여전히 말로 하기 어렵다는 점이에요. 블러 몇 픽셀이나 스프링이 튕기는 정도는 보면 알지만 미리 말로 정하긴 어려워요. 2024년 CHI에 발표된 DirectGPT 연구에서도 결과물을 직접 만지는 방식을 쓰자 글과 코드 그리고 벡터 그림을 고치는 속도가 50% 빨라졌어요. 프롬프트 수는 절반으로 줄었고 길이는 72% 짧아졌어요. 에이전트가 코드를 대신 쓰면서 조절판 하나 붙이는 비용이 거의 사라진 것도 지금 이 흐름이 퍼지는 이유일 가능성이 커요.",
+          "s": [
+            5,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "p": "내일 해 볼 만한 건 AI로 만든 시안에서 세 번 넘게 말로 다시 고친 값을 적어 보는 일이에요. 그림자 퍼짐, 애니메이션 길이, 그라디언트 각도처럼 숫자라면 다음 프롬프트 끝에 이 값들을 슬라이더 패널로 꺼내 달라는 한 줄을 붙여요. 패널에는 꼭 필요한 값 몇 개만 꺼내는 게 좋아 보여요. 마음에 드는 값을 찾으면 그 값을 복사해 에이전트에게 돌려주고 코드에 반영하게 해요. 말로 설명이 안 되는 부분은 토스처럼 참고 이미지 위에 직접 그려서 보여 줘요.",
+          "s": [
+            2,
+            0,
+            3
+          ]
+        },
+        {
+          "q": "AI가 코드를 더 많이 쓰게 됐다고 해서 우리가 디자인을 덜 해야 한다는 뜻은 아니에요.",
+          "by": "Danny Stuart · 디자이너"
+        },
+        {
+          "p": "슬라이더가 늘 정답은 아니에요. DimSteer 실험에서 결과에 대한 만족도는 두 방식 모두 중앙값 6으로 같았고 자기 글에 쓰고 싶은 도구를 묻자 8대 8로 갈렸어요. 참가자들은 슬라이더와 프롬프트를 오가고 싶다고 했어요. 처음 방향을 잡거나 아예 다른 걸 원할 땐 여전히 말이 빠를 가능성이 커요. 슬라이더는 말을 대신하는 도구가 아니라 말이 끝난 뒤의 손질을 맡는 도구로 보는 게 맞아요.",
+          "s": [
+            1
+          ]
+        }
+      ],
+      "takeaway": [
+        "세 번 넘게 말로 고친 값은 슬라이더로 꺼내 달라고 해요",
+        "큰 방향은 말로 정하고 마지막 손질은 손잡이로 맞춰요",
+        "말로 안 되는 부분은 참고 이미지 위에 직접 그려서 보여 줘요"
+      ],
+      "sources": [
+        {
+          "label": "토스테크 · 디자인 시스템 만들던 디자이너가 3D 그래픽을 그린다면",
+          "url": "https://toss.tech/article/bankbook_graphic"
+        },
+        {
+          "label": "arXiv · DimSteer: Steering LLM Authoring with Automatically Discovered Stylistic Controls",
+          "url": "https://arxiv.org/abs/2610.04174"
+        },
+        {
+          "label": "AI x Design · The forgotten UI control design engineers need",
+          "url": "https://dannystuart.substack.com/p/the-forgotten-ui-control-design-engineers"
+        },
+        {
+          "label": "Motion Magazine · Introducing Motion Studio",
+          "url": "https://motion.dev/magazine/introducing-motion-studio"
+        },
+        {
+          "label": "Anthropic · Introducing Claude Design by Anthropic Labs",
+          "url": "https://www.anthropic.com/news/claude-design-anthropic-labs"
+        },
+        {
+          "label": "arXiv · DirectGPT: A Direct Manipulation Interface to Interact with Large Language Models",
+          "url": "https://arxiv.org/abs/2310.03691"
+        }
+      ]
+    }
+  ]
+}
