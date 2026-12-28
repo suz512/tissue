@@ -106,12 +106,15 @@
       articles = scheduled.map((id) => BY_ID[id]).filter(Boolean);
     } else {
       const dayNo = Math.floor(new Date(today + "T00:00:00").getTime() / 86400000);
-      articles = window.CATEGORIES.map((c) => {
+      // 오늘 글이 없을 때: What's New 1장 + 날마다 돌아가는 인사이트 3장
+      const insight = window.CATEGORIES.filter((c) => c.key !== "launch");
+      const picks = [0, 1, 2].map((i) => insight[(dayNo + i) % insight.length]);
+      articles = window.CATEGORIES.filter((c) => c.key === "launch" || picks.includes(c)).map((c) => {
         const pool = window.ISSUES.filter((a) => a.cat === c.key);
         return pool.length ? pool[dayNo % pool.length] : null;
       }).filter(Boolean);
     }
-    // 하루 순서: 출시 소식(항상 첫 장) → 그래픽 → 마케팅 → 일상 트렌드 → AI → 프로덕트
+    // 하루 순서: What's New(항상 첫 장) → 인사이트 글 (CATEGORIES 순서)
     articles.sort((x, y) => (CAT[x.cat]?.order ?? 99) - (CAT[y.cat]?.order ?? 99));
   }
   const readIds = () => readOn(today);
@@ -147,7 +150,7 @@
       .map((x) => `<a class="cite" href="${x.url}" target="_blank" rel="noopener noreferrer" data-tip="${x.label.replace(/"/g, "&quot;")}" aria-label="출처: ${x.label.replace(/"/g, "&quot;")}">${icon}</a>`).join("");
     const fig = (b) => `<figure class="inline"><img src="${b.img}" alt="${b.alt || ""}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()" />${b.credit ? `<figcaption>${b.credit}</figcaption>` : ""}</figure>`;
     // 사례(t) 앞의 이미지는 사례와 한 덩어리로: 이미지 → 제목 → 설명
-    // 출시 소식만 소식 나열이라 제목 앞에 점을 찍어요
+    // What's New만 소식 나열이라 제목 앞에 점을 찍어요
     const list = a.cat === "launch";
     const src = mini ? a.body.slice(0, 5) : a.body;
     let blocks = "";

@@ -3,43 +3,43 @@ window.CATEGORIES = [
   {
     "key": "launch",
     "prefix": "l",
-    "ko": "출시 소식",
-    "en": "New releases",
+    "ko": "What’s New",
+    "en": "What’s New",
     "color": "#8b5cf6"
   },
   {
     "key": "graphic",
     "prefix": "g",
-    "ko": "그래픽 디자인",
-    "en": "Graphic design",
+    "ko": "Visual & Brand",
+    "en": "Visual & Brand",
     "color": "#ff5fa2"
   },
   {
     "key": "marketing",
     "prefix": "m",
-    "ko": "마케팅",
+    "ko": "Marketing",
     "en": "Marketing",
     "color": "#ff9d3c"
   },
   {
     "key": "trend",
     "prefix": "t",
-    "ko": "일상 트렌드",
-    "en": "Everyday trends",
+    "ko": "Culture & Lifestyle",
+    "en": "Culture & Lifestyle",
     "color": "#f2b705"
   },
   {
     "key": "ai",
     "prefix": "ai",
-    "ko": "AI",
-    "en": "Artificial intelligence",
+    "ko": "AI & Tech",
+    "en": "AI & Tech",
     "color": "#3d7bff"
   },
   {
     "key": "product",
     "prefix": "p",
-    "ko": "프로덕트 디자인",
-    "en": "Product · UX/UI",
+    "ko": "Product & UX",
+    "en": "Product & UX",
     "color": "#22c48a"
   }
 ];
