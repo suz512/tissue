@@ -40,7 +40,7 @@ const BANNED = [
   [/짚어요|짚었어요/, "'짚어요'"],
 ];
 // 콘텐츠 개편 기준 (CURATION.md "빌드가 하는 확인"). 이 날짜부터 쓴 글에만 적용해요.
-const GUIDE_FROM = "2026-12-29";
+const GUIDE_FROM = "2026-12-28";
 const len = (t) => [...String(t || "")].length;
 // 같은 어미("해요." 등)가 세 문장 넘게 이어지는지
 const sameEnding = (text) => {
