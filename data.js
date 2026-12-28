@@ -8647,6 +8647,205 @@ window.ISSUES = [
       }
     ],
     "date": "2026-12-28"
+  },
+  {
+    "minutes": 2,
+    "id": "m-1229-quitting",
+    "cat": "marketing",
+    "title": "새해 운동 광고가|시작보다|버티기를 말해요",
+    "lead": "1월은 헬스장 광고가 가장 바빠지는 달이죠. 그런데 올해 광고들은 등록하라고 외치기보다 그만두는 순간을 먼저 꺼내요. 새해 다짐 광고의 초점이 어디로 옮겨 갔는지 살펴봤어요.",
+    "image": "https://i.ytimg.com/vi/kybYw02Ik8o/maxresdefault.jpg",
+    "imageAlt": "베개가 흩어진 도시의 새벽길을 Apple Watch를 찬 남자가 달리고, 화면 가운데에 DON'T GIVE IN이라는 큰 글자와 Apple Watch 로고가 겹쳐 있어요",
+    "imageCredit": "Apple (YouTube)",
+    "body": [
+      {
+        "p": "Apple Watch의 새 광고에서는 운동하던 사람들 머리 위로 베개가 쏟아져요. 하나둘 베개에 맞아 잠들고, 워치를 찬 한 사람만 베개를 피해 달리기를 끝내죠. 마지막 문구는 '그만두는 건 편해요. 지지 마세요.'예요.",
+        "s": [
+          0
+        ]
+      },
+      {
+        "p": "미국 헬스장 체인 Crunch Fitness는 몸 대신 외로움을 꺼냈어요. Z세대 67%가 외롭다고 답한 조사를 들어 헬스장을 사람과 어울리는 '제3의 장소'로 그렸거든요. 운동을 이어 가게 하는 힘을 의지보다 사람들에게서 찾은 셈이죠.",
+        "s": [
+          1,
+          2
+        ]
+      },
+      {
+        "p": "Orangetheory는 유산소와 근력 운동 사이에서 고민하는 피로를 겨냥했어요. 자사 조사에서 Z세대 52%가 둘 중 하나를 골라야 한다는 압박을 자주 느낀다고 답했는데요. 한 수업에서 둘 다 하니 고를 필요가 없다는 메시지예요.",
+        "s": [
+          2
+        ]
+      },
+      {
+        "p": "미국에서는 1월 8일을 '그만두는 날'이라 부를 만큼 다짐이 빨리 무너지거든요. Crunch는 1월을 기다리지 않고 12월 26일부터 전국 광고를 틀었어요.",
+        "s": [
+          1,
+          2
+        ]
+      },
+      {
+        "h": "등록보다 남을 이유를 팔아요"
+      },
+      {
+        "p": "흔한 1월 운동 광고는 달라진 몸매나 새해 할인으로 등록을 재촉하는 쪽이었어요. 올해 세 광고는 등록 다음, 사람들이 왜 그만두는지에 더 가까이 가 있죠. 편안함의 유혹, 외로움, 고르는 피로처럼 포기의 이유를 꺼내고 그걸 덜어 주는 쪽으로 제품을 설명하는 것으로 보여요."
+      },
+      {
+        "p": "미국에서 회원권을 끊고 한 번도 안 간 사람의 비율이 10% 안팎에서 4.6%로 줄었다는 업계 조사가 있거든요. 등록 자체보다 꾸준히 오게 만드는 경험이 경쟁 지점이 됐을 가능성이 커요. 새해 광고를 볼 때 무엇을 약속하는지보다 언제의 나를 겨냥하는지 보면 흐름이 더 잘 보일 거예요.",
+        "s": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "MacRumors · Apple Watch ad: Quitting is comfortable",
+        "url": "https://www.macrumors.com/2026/12/24/apple-watch-ad-quitting-is-comfortable/"
+      },
+      {
+        "label": "Ads of the World · Crunch Fitness: The Feeling Is Everything",
+        "url": "https://www.adsoftheworld.com/campaigns/the-feeling-is-everything"
+      },
+      {
+        "label": "MediaPost (Yahoo Finance) · Crunch, Orangetheory, Anytime Fitness Unleash New Year's Campaigns",
+        "url": "https://finance.yahoo.com/media-advertising/articles/crunch-orangetheory-anytime-fitness-unleash-211053073.html"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "minutes": 2,
+    "id": "p-1229-photohistory",
+    "cat": "product",
+    "title": "AI가 손댄 사진,|갤러리가|이력으로 보여 줘요",
+    "lead": "AI로 고친 사진인지, 이제 휴대폰 갤러리가 직접 알려 주기 시작했어요. 그런데 보여 주는 방식이 'AI 사진'이라는 딱지가 아니라 언제 무엇을 했는지 적은 기록이에요. 왜 이런 모양이 됐을까요?",
+    "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/edited_10a5d26d-aebc-4e4f-9817-7f17488d17ce18217934763286690625.jpg?quality=82&strip=all",
+    "imageAlt": "연분홍 카드에 How this was made 제목 아래로 Media captured with a camera와 Edited with AI tools 두 항목이 있고, 각각 아래에 Info by Google LLC라고 적혀 있어요",
+    "imageCredit": "9to5Google (Google Photos)",
+    "body": [
+      {
+        "p": "먼저 딱지를 붙였다가 물러선 사례가 있어요. Meta는 2024년 봄 AI가 만든 이미지에 'Made with AI' 표시를 달기 시작했는데, 그해 7월 이름을 'AI info'로 바꿨어요. 9월에는 AI로 일부만 고친 사진의 표시를 게시물 메뉴 안으로 옮겼고요. 처음부터 AI로 만든 것과 조금 손본 것을 한 단어로 묶기 어려웠던 것으로 보여요.",
+        "s": [
+          0
+        ]
+      },
+      {
+        "p": "Google 포토는 사진 정보 안에 'How this was made'라는 칸을 따로 뒀어요. 카메라로 찍었는지, AI 도구로 고쳤는지, 자르기처럼 AI가 아닌 도구로 고쳤는지를 나눠 적죠. 항목마다 그 정보를 서명한 회사 이름도 붙어요. 이달 나온 Pixel 카메라 업데이트는 이 기록이 늘 켜져 있다는 사실을 설정 화면에 보여 주고요.",
+        "s": [
+          1,
+          2
+        ]
+      },
+      {
+        "img": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/image_bbe26e.png",
+        "alt": "Content credentials 화면 두 장이 나란히 있어요. 왼쪽에는 Shot on Galaxy S26 Ultra 아래로 편집 기록 두 개가 쌓여 있고, 오른쪽에는 맨 위에 AI tool used: Photo editor가 적힌 Created with Galaxy S26 Ultra 카드가 더해져 있어요",
+        "credit": "9to5Google (SamMobile)"
+      },
+      {
+        "p": "삼성도 비슷한 화면을 시험하고 있어요. One UI 9.5 베타의 갤러리에서는 촬영, 편집, AI 도구 사용이 시각과 함께 카드로 쌓이거든요. 한 장의 사진이 거쳐 온 단계를 시간 순서대로 읽게 하는 구성이에요.",
+        "s": [
+          3
+        ]
+      },
+      {
+        "h": "판정 대신 기록을 건네요"
+      },
+      {
+        "p": "세 화면의 차이는 질문을 바꾼 데 있어요. 'AI 사진인가?'에 예, 아니요로 답하면 조금 고친 사진도 가짜처럼 보이기 쉽죠. '무슨 일이 있었나?'에 답하면 판단은 보는 사람 몫으로 남고요. Google도 이 기록이 사진의 진짜, 가짜를 알려 주지는 않는다고 밝혀 두었어요.",
+        "s": [
+          1
+        ]
+      },
+      {
+        "p": "다만 기록은 이어질 때만 쓸모가 있어요. 이 형식을 지원하지 않는 기기나 앱을 거친 사진에는 칸이 비거든요. 앞으로는 표시를 얼마나 눈에 띄게 붙이느냐보다, 기록이 끊긴 사진을 화면이 어떻게 설명하느냐가 더 중요해질 것으로 보여요.",
+        "s": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Meta · Our Approach to Labeling AI-Generated Content and Manipulated Media",
+        "url": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/"
+      },
+      {
+        "label": "Google 포토 고객센터 · How Google Photos helps you identify how photos & videos were made",
+        "url": "https://support.google.com/photos/answer/16496549?hl=en"
+      },
+      {
+        "label": "9to5Google · Pixel Camera 11.3 rolling out",
+        "url": "https://9to5google.com/2026/12/09/pixel-camera-11-3/"
+      },
+      {
+        "label": "9to5Google · Samsung takes notes from Google Pixel with AI photo history in One UI 9.5",
+        "url": "https://9to5google.com/2026/12/28/samsung-galaxy-ai-photos-content-credentials-one-ui-9-5/"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  {
+    "minutes": 1,
+    "id": "l-1229-codexpreview",
+    "cat": "launch",
+    "title": "오늘의 신규 출시 뉴스",
+    "lead": "ChatGPT에서 말로 만든 iPhone 앱을 바로 눌러 볼 수 있게 됐어요. WhatsApp의 암호화 강화, KT의 업무용 앱 분리 서비스, Apple Music의 새해 전야 무료 방송도 오늘 소식이에요.",
+    "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/codex-cloud-iphone-app-previews.jpg?quality=82&strip=all&w=1600",
+    "imageAlt": "눈 덮인 슬로프를 내려오는 스노보드 게임 화면 위에 powderline-ios 환경이 선택된 입력창이 있고, Add backflips to my iOS game이라고 적혀 있어요",
+    "imageCredit": "9to5Mac (OpenAI)",
+    "body": [
+      {
+        "t": "Codex 앱 미리보기, 말로 만든 iPhone 앱을 바로 눌러 봐요",
+        "p": "ChatGPT iPhone 앱의 Codex에 만들고 싶은 앱을 설명하면 대화창 옆에 실제로 움직이는 미리보기가 떠요. 고칠 때마다 바로 눌러 볼 수 있어 Mac 없이도 시험해 볼 수 있죠. 다만 휴대폰에 설치하려면 여전히 Mac과 Xcode가 필요해요.",
+        "s": [
+          0
+        ]
+      },
+      {
+        "t": "WhatsApp, 양자 컴퓨터에도 버티는 암호화를 넣어요",
+        "p": "개인 채팅 메시지부터 양자 컴퓨터로도 풀기 어려운 방식의 암호화가 차례로 적용되고 있어요. 설정을 바꿀 필요 없이 자동으로 켜지고, 통화는 몇 달 안에 뒤따를 예정이에요.",
+        "s": [
+          1
+        ]
+      },
+      {
+        "img": "https://menu.sidae.com/cdn-cgi/image/fit=cover,f=auto,g=face,width=1200,height=800,dpr=1,quality=90/moneyweek/thumb/2026/12/28/05/2026122808480036828_1.jpg",
+        "alt": "사무실 책상 거치대에 놓인 갤럭시 휴대폰 화면 위쪽에 개인과 업무 탭이 있고, 업무 탭에 Teams, Slack, Zoom, Jira 같은 업무 앱이 모여 있어요. 뒤에서 직원이 다른 휴대폰을 보고 있어요",
+        "credit": "시대신문 (KT 제공)"
+      },
+      {
+        "t": "KT 앱슬라이싱, 개인 폰 하나로 회사 앱만 사내망에",
+        "p": "업무 앱은 회사 전용 5G망으로, 뉴스나 영상 앱은 일반 인터넷으로 알아서 나눠 보내요. 업무용 휴대폰을 따로 들고 다니지 않아도 되죠. 지금은 갤럭시 30종에서 쓸 수 있어요.",
+        "s": [
+          2
+        ]
+      },
+      {
+        "t": "Apple Music Club, 새해 전야 DJ 믹스 12개를 무료로 틀어요",
+        "p": "12월 31일 하루 동안 DJ 믹스 12개를 라이브 라디오로 내보내요. 구독하지 않아도 Apple 계정만 있으면 들을 수 있고, 구독자는 나중에 다시 골라 들을 수 있어요.",
+        "s": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "9to5Mac · ChatGPT now lets you prototype iPhone apps right on your iPhone",
+        "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/"
+      },
+      {
+        "label": "9to5Mac · WhatsApp is bringing post-quantum protection to iPhone users",
+        "url": "https://9to5mac.com/2026/12/28/whatsapp-is-bringing-post-quantum-protection-to-iphone-users/"
+      },
+      {
+        "label": "시대신문 · KT, 개인 휴대폰으로 사내망 접속하는 서비스 출시",
+        "url": "https://www.sidae.com/article/2026122808480036828"
+      },
+      {
+        "label": "9to5Mac · Apple Music Club will air 12 exclusive DJ mixes for free on New Year's Eve",
+        "url": "https://9to5mac.com/2026/12/27/apple-music-club-free-new-years-eve-dj-mixes/"
+      }
+    ],
+    "date": "2026-12-29"
   }
 ];
 window.SCHEDULE = {
@@ -8750,5 +8949,10 @@ window.SCHEDULE = {
     "g-1228-legibility",
     "t-1228-sunrise-hocance",
     "ai-1228-verify"
+  ],
+  "2026-12-29": [
+    "m-1229-quitting",
+    "p-1229-photohistory",
+    "l-1229-codexpreview"
   ]
 };
