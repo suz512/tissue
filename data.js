@@ -8846,6 +8846,186 @@ window.ISSUES = [
       }
     ],
     "date": "2026-12-29"
+  },
+  {
+    "minutes": 2,
+    "id": "ai-1230-whisper",
+    "cat": "ai",
+    "title": "받아쓰기 기기가|속삭임까지|알아들으려 해요",
+    "lead": "자판 대신 말로 글을 쓰는 사람이 늘면서 받아쓰기 전용 기기가 연달아 나오고 있어요. 그런데 이 기기들이 앞세우는 건 정확도보다 작은 목소리예요. 왜 다들 속삭임을 겨루는지 살펴봤어요.",
+    "image": "https://techcrunch.com/wp-content/uploads/2025/11/Sandbar_stream_ring-feat.jpg?w=1024",
+    "imageAlt": "모래처럼 고운 흰 바닥 위에 마이크 구멍과 납작한 버튼이 달린 은색 반지 Sandbar Stream이 세워져 있어요",
+    "imageCredit": "Sandbar (TechCrunch)",
+    "body": [
+      {
+        "p": "새해를 앞두고 나온 받아쓰기 기기 여섯 가지는 생김새가 다 달라요. 반지, 이어폰, 손에 쥐는 마이크, 책상 위 키패드까지 있죠. 그런데 내세우는 장점은 한곳으로 모여요. Subtle의 이어폰은 속삭임까지 받아 적는다고 하고, Relay Q도 속삭이는 말을 잡아낸다는 점을 앞에 두거든요.",
+        "s": [
+          0
+        ]
+      },
+      {
+        "img": "https://techcrunch.com/wp-content/uploads/2026/12/Subtle-voicebuds.jpg?w=680",
+        "alt": "VOICEBUDS라고 적힌 흰 상자 옆에 흰색과 검은색 이어폰 케이스가 하나씩 놓여 있어요",
+        "credit": "Subtle (TechCrunch)"
+      },
+      {
+        "p": "반지형이 유독 많은 것도 같은 맥락으로 보여요. Sandbar Stream, Aina, Oasis가 모두 손가락에 끼우는 반지인데요. 이런 기기의 마이크는 휴대폰이나 노트북 내장 마이크보다 조용한 말을 더 잘 잡아요. 남에게 안 들리게 말하려고 따로 기기를 사는 사람도 있을 정도예요.",
+        "s": [
+          0
+        ]
+      },
+      {
+        "p": "앱 쪽도 비슷해요. 받아쓰기 앱 Wispr Flow에는 속삭이기 모드가 있거든요. 온 팀이 한 방에서 일하다 보니 필요해서 만든 기능이라고 해요. 마이크를 입에서 1cm쯤 두고 말하면 60cm 옆 사람도 못 들을 만큼 낮춰도 된다는 설명이죠. Oasis 반지도 이 앱으로 말을 글로 바꿔요.",
+        "s": [
+          0,
+          1
+        ]
+      },
+      {
+        "h": "말로 쓰기를 막던 건 인식률이 아니었어요"
+      },
+      {
+        "p": "음성 인식은 이미 꽤 정확해졌어요. 그런데도 사무실이나 카페에서 말로 글을 쓰는 사람이 드문 건 옆 사람 눈치가 보여서일 가능성이 커요. 그래서 경쟁의 초점이 얼마나 잘 알아듣느냐에서 얼마나 작게 말해도 되느냐로 옮겨 가는 것으로 보여요."
+      },
+      {
+        "p": "Subtle, Sandbar, Relay는 기기값과 별도로 매달 15~17달러쯤의 구독료도 받아요. 말로 쓰기를 키보드 옆의 보조 수단이 아니라 돈을 내고 쓰는 작업 도구로 만들겠다는 계산이죠. 자리를 잡을지는 조용한 사무실에서 얼마나 티 안 나게 쓰느냐에 달렸을 거예요.",
+        "s": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "TechCrunch · Talk softly and carry a smart ring? Six dictation gadgets for the new year",
+        "url": "https://techcrunch.com/2026/12/28/talk-softly-and-carry-a-smart-ring-six-dictation-gadgets-for-the-new-year/"
+      },
+      {
+        "label": "Wispr Flow · Whispering in an open office",
+        "url": "https://wisprflow.ai/workflow/whispering-in-an-open-office"
+      }
+    ],
+    "date": "2026-12-30"
+  },
+  {
+    "minutes": 2,
+    "id": "p-1230-hidden-ai",
+    "cat": "product",
+    "title": "데이팅 앱은|AI를 앞세우지 않고|뒤에 숨겨요",
+    "lead": "AI가 안 들어간 앱을 찾기 어려운 요즘, 데이팅 앱은 오히려 AI를 감추는 쪽을 고르고 있어요. 같은 창업자에게서 나온 두 서비스가 정반대로 간 이야기로 그 이유를 들여다봤어요.",
+    "body": [
+      {
+        "p": "Hinge를 만든 Justin McLeod는 지난해 12월 CEO 자리를 내려놓고 AI 매칭 서비스 Overtone을 차렸어요. 끝없이 프로필을 넘기는 대신 AI가 관계 과학을 바탕으로 잘 맞을 만한 상대만 골라 소개하는 방식이에요. 고르는 일을 AI에게 통째로 맡기는 셈이죠.",
+        "s": [
+          0,
+          1
+        ]
+      },
+      {
+        "p": "남은 Hinge는 반대 길로 가요. 새 CEO Jackie Jantos는 AI를 조연에 두기로 했거든요. 추천, 불쾌할 수 있는 메시지를 보내기 전 멈칫하게 하는 장치처럼 눈에 덜 띄는 곳에만 써요.",
+        "s": [
+          0
+        ]
+      },
+      {
+        "p": "이유는 사용자 쪽에 있어요. Jantos는 젊은 층에게 AI를 향한 분노가 깔려 있고, 아주 사적인 정보를 건네는 데 대한 불신이 크다고 봤어요. Bloomberg Intelligence 조사에서도 Z세대는 다른 세대보다 데이팅 앱 속 AI를 더 조심스러워했죠.",
+        "s": [
+          0,
+          2
+        ]
+      },
+      {
+        "p": "숫자도 갈리고 있어요. Hinge의 월간 이용자는 1년 새 12% 늘었지만 Tinder와 Bumble은 줄었거든요. AI 기능을 들이던 Bumble은 최고점의 10%도 안 되는 값에 사모펀드에 팔리기로 했어요.",
+        "s": [
+          0,
+          2
+        ]
+      },
+      {
+        "h": "AI는 덜 보일 때 믿음을 얻어요"
+      },
+      {
+        "p": "새 AI 기능은 앞에 내세우는 게 공식처럼 여겨졌어요. 하지만 진짜 사람을 만나는 게 핵심인 서비스에선 AI가 보이는 순간 그 진짜가 의심받기 쉬운 것으로 보여요. Hinge는 AI를 안전과 추천처럼 사용자가 덜 의식하는 자리에 두고, 대화와 선택은 사람 몫으로 남겼어요."
+      },
+      {
+        "p": "Overtone과 Hinge 중 어느 쪽이 맞을지는 아직 몰라요. 다만 AI를 얼마나 쓰느냐보다 어디에 보이게 두느냐가 신뢰를 가르는 기준이 되는 건 분명해 보이죠."
+      }
+    ],
+    "sources": [
+      {
+        "label": "TechCrunch · How Hinge is courting an AI-wary Gen Z",
+        "url": "https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/"
+      },
+      {
+        "label": "Dazed · Is AI matchmaking the answer to the crisis of dating?",
+        "url": "https://www.dazeddigital.com/life-culture/article/70801/1/is-ai-match-making-the-answer-to-the-crisis-of-dating"
+      },
+      {
+        "label": "The Star (Bloomberg) · Gen Z is still sceptical of AI-infused dating apps, new survey finds",
+        "url": "https://www.thestar.com.my/tech/tech-news/2026/10/29/gen-z-is-still-sceptical-of-ai-infused-dating-apps-new-survey-finds"
+      }
+    ],
+    "date": "2026-12-30"
+  },
+  {
+    "minutes": 1,
+    "id": "l-1230-logins",
+    "cat": "launch",
+    "title": "오늘의 신규 출시 뉴스",
+    "lead": "AI가 대신 로그인해 주고, 휴대폰 안에서 말을 글로 바꾸는 도구가 나왔어요. 타자기 일기장과 WhatsApp의 새 기능도 함께 모았어요.",
+    "body": [
+      {
+        "t": "Claude 저장된 로그인, 사이트에 대신 들어가요",
+        "p": "Claude가 일하다 로그인이 필요한 사이트를 만나면 저장해 둔 아이디와 비밀번호로 들어가요. 매번 패스키로 승인하는 게 기본이고, 사이트별로 '항상 허용'을 고를 수도 있어요. 미국 유료 구독자 대상 베타예요.",
+        "s": [
+          0
+        ]
+      },
+      {
+        "t": "TinyASR, 인터넷 없이 75개 언어를 받아 적어요",
+        "p": "Telegram이 기기 안에서 돌아가는 음성 인식 도구를 공개했어요. 언어별 모델이 30MB 남짓이라 휴대폰, 데스크톱, 브라우저에서 가볍게 돌아가요. Apple, Google의 기기 내 인식과 비교한 자체 측정치도 함께 내놨어요.",
+        "s": [
+          1,
+          2
+        ]
+      },
+      {
+        "t": "Geulsoe, 타자기로 쓰는 2027년 일기장",
+        "p": "날짜가 미리 찍힌 타자기 종이 아래에 쓰면 글자가 한 자씩 찍혀요. 다 쓴 장은 스프링 공책으로 묶이고, 계정 없이 내 PC에만 저장되죠. 브라우저에서 세 장까지 무료로 써 볼 수 있어요.",
+        "s": [
+          3
+        ]
+      },
+      {
+        "t": "WhatsApp, 받은 사진과 링크를 한곳에 모아요",
+        "p": "여러 대화방에서 최근 받은 사진, 동영상, 링크를 설정 탭의 한 화면에 모아 보여 주는 기능을 iOS 베타에서 시험하고 있어요. 방마다 들어가 찾을 필요가 없어지죠. 사라지는 메시지는 빠져요.",
+        "s": [
+          4
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "9to5Mac · Claude can now sign in to websites for you with saved logins",
+        "url": "https://9to5mac.com/2026/12/22/claude-saved-logins-iphone-mac/"
+      },
+      {
+        "label": "Hugging Face · TelegramMessenger/TinyASR",
+        "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+      },
+      {
+        "label": "Product Hunt · TinyASR by Telegram",
+        "url": "https://www.producthunt.com/products/telegram-messenger"
+      },
+      {
+        "label": "Product Hunt · Geulsoe",
+        "url": "https://www.producthunt.com/products/geulsoe"
+      },
+      {
+        "label": "9to5Mac · WhatsApp testing easier way to find recent photos, videos and links on iPhone",
+        "url": "https://9to5mac.com/2026/12/29/whatsapp-testing-easier-way-to-find-recent-photos-videos-and-links-on-iphone/"
+      }
+    ],
+    "date": "2026-12-30"
   }
 ];
 window.SCHEDULE = {
@@ -8954,5 +9134,10 @@ window.SCHEDULE = {
     "m-1229-quitting",
     "p-1229-photohistory",
     "l-1229-codexpreview"
+  ],
+  "2026-12-30": [
+    "ai-1230-whisper",
+    "p-1230-hidden-ai",
+    "l-1230-logins"
   ]
 };
