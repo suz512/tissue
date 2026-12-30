@@ -9026,6 +9026,204 @@ window.ISSUES = [
       }
     ],
     "date": "2026-12-30"
+  },
+  {
+    "minutes": 2,
+    "id": "g-1231-community-sans",
+    "cat": "graphic",
+    "title": "5만 명 손글씨의|평균이|새 글꼴이 됐어요",
+    "lead": "AI가 몇 초 만에 매끈한 글꼴을 그려 주는 요즘, 5만 명이 휴대폰에 손가락으로 쓴 글자를 평균 내 만든 글꼴이 새해 첫날 공개돼요. 누구의 것도 아닌 글씨와 모두의 글씨는 무엇이 다를까요?",
+    "image": "https://cdn.mos.cms.futurecdn.net/adkCJRqnaiHXePPm2wEfuf.jpg",
+    "imageAlt": "여러 사람의 손글씨를 평균 내 만든 Community Sans 글자 견본",
+    "imageCredit": "Clément Rog · Creative Bloq",
+    "body": [
+      {
+        "p": "Community Sans는 프랑스의 마케터 Clément Rog가 X에 올린 제안에서 시작됐어요. 휴대폰 화면에 손가락으로 글자를 하나씩 그려 달라는 거였죠. 약 5만 1천 명이 참여해 180만 개가 넘는 그림이 모였고, 이 글자들의 평균이 그대로 글꼴이 됐어요.",
+        "s": [
+          0,
+          1
+        ]
+      },
+      {
+        "p": "만드는 방식은 단순한 평균과 조금 달라요. 획을 점으로 쪼개 서로 맞춰 보고, 낙서나 엉뚱한 글자는 걸러 내요. 대신 선을 일부러 다듬지 않아 손글씨의 떨림이 남아 있죠. 새 그림이 들어올 때마다 글자가 그 모양 쪽으로 20%씩 움직였기 때문에 글꼴은 마감 직전까지 계속 바뀌었어요.",
+        "s": [
+          1,
+          2
+        ]
+      },
+      {
+        "p": "글자 모양은 AI가 그리지 않았다는 점도 분명히 했어요. 마지막 버전은 참여자 투표로 정했고요. 1월 1일 누구나 무료로 쓸 수 있는 라이선스로 공개돼요.",
+        "s": [
+          0,
+          1
+        ]
+      },
+      {
+        "q": "이제 기계도 글꼴을 그려 줘요. 깔끔하겠지만 누구의 것도 아니죠.",
+        "by": "Clément Rog · Community Sans 제작자"
+      },
+      {
+        "p": "이 실험 뒤에는 손글씨 서체의 귀환이 있어요. 몇 년 동안 깔끔한 산세리프가 화면을 채웠고, 이제는 AI가 그런 글꼴을 순식간에 만들어 내거든요. 그 사이 Monotype은 손글씨 서체 Inkwell 가족을 넓혔고 Microsoft는 미켈란젤로의 필체에서 따온 서체를 내놨어요.",
+        "s": [
+          3
+        ]
+      },
+      {
+        "h": "완벽함보다 누가 썼는지가 보이는 글꼴"
+      },
+      {
+        "p": "AI가 만든 글꼴과 Community Sans를 가르는 건 완성도보다 손이 닿은 흔적으로 보여요. 한 사람의 몫은 희미하지만 5만 명의 습관이 겹쳐 글자 하나가 되니까요."
+      },
+      {
+        "p": "매끈한 글자를 얻는 비용이 거의 0이 되면서 사람의 손을 거쳤다는 사실 자체가 서체의 가치가 되고 있어요. 새해에는 이런 떨리는 선을 일부러 찾는 브랜드가 더 늘어날 가능성이 커요."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Creative Bloq · This free font is based on 50,000 people's handwriting",
+        "url": "https://www.creativebloq.com/news/50-000-people-helped-make-a-free-font-that-takes-the-average-of-their-handwriting"
+      },
+      {
+        "label": "GitHub · clementrog/community-sans",
+        "url": "https://github.com/clementrog/community-sans"
+      },
+      {
+        "label": "Lifehacker · Общий почерк человечества",
+        "url": "https://lifehacker.ru/obshhii-pocherk-chelovechestva/amp/"
+      },
+      {
+        "label": "Creative Bloq · How AI sparked an unlikely resurgence of handwriting fonts",
+        "url": "https://www.creativebloq.com/features/how-ai-sparked-an-unlikely-resurgence-of-handwriting-fonts"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "minutes": 2,
+    "id": "m-1231-caixa",
+    "cat": "marketing",
+    "title": "새 로고 악플을|브랜드가|광고로 받았어요",
+    "lead": "로고를 바꾸면 욕부터 먹는 게 요즘 리브랜딩의 공식이죠. 브라질 국책은행 Caixa는 쏟아진 비판에 해명하는 대신 그 말들을 연말 광고에 그대로 옮겼어요. 어떤 방식이었을까요?",
+    "image": "https://cdn.mos.cms.futurecdn.net/ejRfKMMFUvDPsGTU8QoTud.jpg",
+    "imageAlt": "파란색과 주황색으로 바뀐 Caixa의 새 브랜드 아이덴티티",
+    "imageCredit": "Tátil · Creative Bloq",
+    "body": [
+      {
+        "img": "https://cdn.mos.cms.futurecdn.net/5PFPEbEneEuFyL4nBGtrod.jpg",
+        "alt": "Caixa의 이전 로고와 새 로고 비교",
+        "credit": "Tátil · Creative Bloq"
+      },
+      {
+        "p": "Caixa는 165년 된 브라질 국책은행이에요. 지난 11월 디자인 회사 Tátil과 함께 거의 30년 만에 로고를 바꿨어요. 색을 밝게 하고, 상징인 X를 다듬어 반복하면 상자나 지붕처럼 보이게 했죠. caixa가 저금통 같은 '상자'를 뜻하고, 이 은행이 브라질 최대의 주택담보대출 은행이라는 점을 담은 거예요.",
+        "s": [
+          1
+        ]
+      },
+      {
+        "p": "하지만 SNS에선 비판이 쏟아졌어요. 요즘 로고는 이래야 한다며 화려한 시안을 직접 만들어 올리는 사람까지 나왔거든요.",
+        "s": [
+          0
+        ]
+      },
+      {
+        "p": "연말 광고는 이 반응을 정면으로 꺼내요. 머리 모양을 바꾼 여성은 전이 나았다는 말을, 늦깎이 학생은 무모하다는 말을 들어요. 화가는 AI가 더 잘 그리겠다는 소리를, 요리사는 창의력이 없다는 소리를 듣죠. 이어 Caixa도 새 로고로 같은 말을 들었다는 내레이션이 나오고, 인물들은 각자 선택을 밀고 나가요.",
+        "s": [
+          0,
+          2
+        ]
+      },
+      {
+        "q": "댓글에 답하는 대신 반대 의견과 찬성 의견을 모두 영상에 담았어요.",
+        "by": "Emerson Braga · Propeg 최고크리에이티브책임자"
+      },
+      {
+        "p": "광고는 '2027년, 믿기로 선택하고 이뤄 내세요'라는 문구로 끝나요. 1월 초까지 브라질 전역의 TV, 극장, 옥외 광고, 디지털 채널에 걸려요.",
+        "s": [
+          0,
+          2
+        ]
+      },
+      {
+        "h": "비판을 지우지 않고 이야기의 재료로 썼어요"
+      },
+      {
+        "p": "리브랜딩 반발에 브랜드가 내놓는 답은 보통 해명이나 침묵이었어요. Caixa는 비판을 반박하지도 감추지도 않고, 변화를 겪는 누구나 듣는 말로 바꿔 놓았어요. 로고 이야기가 새해 결심 이야기로 넓어진 셈이에요."
+      },
+      {
+        "p": "이 광고가 설득력을 얻는 건 비판한 사람을 놀리지 않았기 때문으로 보여요. 로고를 바꾸면 반발이 오는 게 당연해진 지금, 그 반발을 어떻게 받아 내느냐가 리브랜딩의 마지막 단계가 될 가능성이 커요."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Creative Bloq · This brand responded brilliantly after people roasted its new logo design",
+        "url": "https://www.creativebloq.com/news/this-brand-made-an-ingenious-comeback-after-people-roasted-its-new-logo-design"
+      },
+      {
+        "label": "Creative Bloq · This bank's vibrant new logo design ticks all the boxes",
+        "url": "https://www.creativebloq.com/news/this-banks-vibrant-new-logo-design-ticks-all-the-boxes"
+      },
+      {
+        "label": "Propmark · Propeg transforma comentários sobre nova marca da Caixa em campanha de fim de ano",
+        "url": "https://propmark.com.br/agencias/propeg-transforma-comentarios-sobre-nova-marca-da-caixa-em-campanha-de-fim-de-ano/"
+      }
+    ],
+    "date": "2026-12-31"
+  },
+  {
+    "minutes": 1,
+    "id": "l-1231-agents",
+    "cat": "launch",
+    "title": "오늘의 신규 출시 뉴스",
+    "lead": "내 서버의 AI 에이전트를 휴대폰으로 부리는 앱과 타투이스트를 위한 국내 앱이 나왔어요. Gmail 설정 개편과 Apple Wallet의 나이 확인 소식도 모았어요.",
+    "body": [
+      {
+        "t": "Hermes Mobile, 내 서버의 AI 에이전트를 폰으로 부려요",
+        "p": "Nous Research가 직접 띄운 서버에서 돌아가는 오픈소스 에이전트 Hermes Agent를 iPhone과 iPad로 조종하는 앱을 냈어요. 일을 맡기고, 끝나면 알림을 받고, 도구 사용을 승인할 수 있죠. 앱은 무료예요.",
+        "s": [
+          0
+        ]
+      },
+      {
+        "t": "T:ROOT, 타투 작업실 운영을 앱 하나로",
+        "p": "작품 소개, 상담, 예약을 한곳에서 하는 타투 플랫폼이 12월 30일 정식 출시됐어요. 채팅에 AI 다국어 번역이 무료로 들어가 외국인 손님과도 도안과 비용을 이야기할 수 있어요. 2027년 10월 문신사법 시행을 앞둔 출시예요.",
+        "s": [
+          1
+        ]
+      },
+      {
+        "t": "Gmail, 설정 화면을 여섯 묶음으로 정리했어요",
+        "p": "Android Gmail 설정이 계정, 알림, Gmail 속 앱, 받은편지함, 작성과 답장, 일반 여섯 묶음으로 바뀌었어요. 아이콘이 붙은 Material 3 Expressive 디자인이고 빠진 기능은 없어요. iOS에도 같은 변화가 들어갔죠.",
+        "s": [
+          2
+        ]
+      },
+      {
+        "t": "Apple Wallet 디지털 ID, 성인 인증에도 써요",
+        "p": "미국 여권으로 만든 Wallet 디지털 ID로 이제 캘리포니아와 텍사스에서 성인 인증을 할 수 있어요. 두 주는 법으로 Apple에 이용자 나이 확인을 요구하고 있거든요. 서류를 따로 내지 않고 앱 내려받기 제한 같은 것을 풀 수 있어요.",
+        "s": [
+          3
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "9to5Mac · You can now control your self-hosted Hermes Agent from your iPhone",
+        "url": "https://9to5mac.com/2026/12/29/you-can-now-control-your-self-hosted-hermes-agent-from-your-iphone/"
+      },
+      {
+        "label": "서울신문 · 타투 앱 T:ROOT, 문신사법 시행 앞두고 12월 30일 정식 출시",
+        "url": "https://www.seoul.co.kr/news/economy/2026/12/28/20261228500058"
+      },
+      {
+        "label": "9to5Google · Gmail for Android gets big M3 Expressive settings redesign",
+        "url": "https://9to5google.com/2026/12/30/gmail-settings-redesign-android/"
+      },
+      {
+        "label": "9to5Mac · Apple Wallet's Digital ID feature now more useful in these US states",
+        "url": "https://9to5mac.com/2026/12/30/apple-wallets-digital-id-feature-now-more-useful-in-these-us-states/"
+      }
+    ],
+    "date": "2026-12-31"
   }
 ];
 window.SCHEDULE = {
@@ -9139,5 +9337,10 @@ window.SCHEDULE = {
     "ai-1230-whisper",
     "p-1230-hidden-ai",
     "l-1230-logins"
+  ],
+  "2026-12-31": [
+    "g-1231-community-sans",
+    "m-1231-caixa",
+    "l-1231-agents"
   ]
 };
