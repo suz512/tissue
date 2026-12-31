@@ -1,0 +1,79 @@
+{
+  "date": "2027-01-01",
+  "articles": [
+    {
+      "id": "ai-0101-who-is-calling",
+      "cat": "ai",
+      "title": "전화 건 쪽이|AI인지부터|밝혀야 해요",
+      "lead": "새해 첫날부터 캘리포니아에선 고객센터 챗봇이 사람인 척하면 안 돼요. 한국 정부도 공공기관에 걸려 오는 AI 전화의 응대 기준을 정했고요. AI가 사람 대신 말하기 시작하자 생겨난 규칙들이에요.",
+      "minutes": 2,
+      "image": "https://cdn.abcotvs.com/dip/images/20171093_121626-kgo-consumer-laws-img.jpg",
+      "imageAlt": "휴대폰 통화 화면 위로 고객센터 챗봇의 첫 인사가 떠 있는 장면",
+      "imageCredit": "KGO-TV · ABC7 News",
+      "body": [
+        { "p": "행정안전부가 12월 30일 공공기관용 AI 에이전트 전화상담 긴급 가이드라인을 내놨어요. 사람 대신 전화를 걸어 문의나 예약을 처리하는 AI 에이전트의 주간 이용자가 10월 약 2만 3천 명에서 12월 약 117만 명으로 50배 늘었거든요. 가이드라인은 AI임을 밝히지 않거나 반복해서 전화하는 에이전트와는 상담사가 통화를 끝낼 수 있게 했어요. 에이전트와의 통화 결과는 상담사 평가에서도 빼고요.", "s": [0] },
+        { "p": "같은 문제를 반대쪽에서 푼 곳도 있어요. 오늘부터 시행되는 캘리포니아의 AB 1609는 연 매출 5억 달러가 넘는 기업의 고객센터 챗봇이 사람인 척하지 못하게 해요. 고객이 사람을 찾으면 영업시간 안에 15분 이내로 연결하려고 노력하거나 하루 안에 상담 약속을 잡아 줘야 하죠.", "s": [1, 2] },
+        { "p": "돈이 오가는 곳에선 책임부터 정리하고 있어요. JPMorgan Chase, Citi, Wells Fargo는 최근 약관을 고쳐 고객이 접근을 허락한 에이전트가 낸 손실은 고객 몫이라고 적었어요. Charles Schwab은 아예 에이전트의 접속을 막았고요.", "s": [3, 4] },
+        { "h": "AI가 누구를 대신하는지가 먼저예요" },
+        { "p": "세 사례는 방향이 제각각이지만 묻는 건 같아요. 지금 말하는 상대가 AI인지, 그 AI는 누구를 대신하는지, 일이 틀어지면 누가 책임지는지예요. 지난해 AI 경쟁의 초점이 얼마나 똑똑한가였다면 새해 첫 규칙들은 AI의 신분과 책임을 정하는 데서 출발하는 모습이에요." },
+        { "p": "Verizon CEO가 에이전트용 요금제도 필요해질 거라고 말한 것도 같은 흐름으로 보여요. 사람과 따로 세는 순간 AI는 기능이 아니라 하나의 이용자가 되거든요. 만드는 쪽에선 성능만큼 'AI이고, 누구의 부탁으로 왔다'를 상대에게 어떻게 밝힐지가 중요해질 가능성이 커요.", "s": [5] }
+      ],
+      "sources": [
+        { "label": "대한민국 정책브리핑 · 공공분야 AI에이전트 전화상담 긴급 가이드라인 마련", "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156796022&pWiseMinistry=ministryNews&repCode=A00031&repCodeType=%EC%A0%95%EB%B6%80%EB%B6%80%EC%B2%98" },
+        { "label": "California Lawyers Association · AB 1609 and Customer Service Chatbots", "url": "https://calawyers.org/privacy-law/ab-1609-and-customer-service-chatbots-californias-new-requirements-for-transparency-and-human-assistance/" },
+        { "label": "ABC7 News · New CA consumer laws for 2027", "url": "https://abc7news.com/post/ai-customer-service-private-data-social-media-harm-kids-here-are-new-ca-consumer-laws-going-effect-jan-1/20169089/" },
+        { "label": "AP · AI can help manage your finances. Banks have concerns", "url": "https://www.clickondetroit.com/business/2026/12/23/ai-can-help-manage-your-finances-banks-have-concerns/" },
+        { "label": "CNBC · What to know before giving personal AI agents access to your data or money", "url": "https://cnbc.com/2026/12/31/personal-ai-agents-privacy-financial-risks.html" },
+        { "label": "Business Insider · Verizon's CEO says AI agents will need their own plans", "url": "https://finance.yahoo.com/technology/ai/articles/verizon-ceo-says-ai-agents-050002018.html" }
+      ]
+    },
+    {
+      "id": "m-0101-zodiac-series",
+      "cat": "marketing",
+      "title": "띠 한정판이|해마다 모으는|시리즈가 됐어요",
+      "lead": "새해 띠 동물을 새긴 한정판은 매년 나오지만 요즘은 결이 조금 달라요. 같은 브랜드가 띠만 바꿔 해마다 이어 가는 시리즈가 늘었거든요. 붉은 양의 해를 맞은 유통가를 들여다봤어요.",
+      "minutes": 2,
+      "image": "https://news.nateimg.co.kr/orgImg/jo/2026/12/25/95431a18-0a09-40c7-9068-f23a27f32ecc.jpg",
+      "imageAlt": "디아블로 도깨비 에디션, 화요53 적양에디션, 조니워커 블루 양띠 에디션을 나란히 놓은 이미지",
+      "imageCredit": "각 사 · 중앙일보",
+      "body": [
+        { "p": "증류주 브랜드 화요는 2024년 청룡, 2025년 청사, 2026년 적마에 이어 네 번째 신년 한정판인 '화요53 적양에디션'을 내놨어요. 술병엔 광주요의 진사 색과 전통 문양을 입혔고, 옹기 숙성 기간도 적마 때의 180일에서 365일로 늘렸죠. GS25의 주류 스마트오더로만 약 1,000병이 팔렸어요.", "s": [0, 1] },
+        { "p": "와인 디아블로의 도깨비 에디션은 2021년부터 이어 온 한국 한정 시리즈예요. 청룡, 푸른 뱀, 붉은 말 에디션이 차례로 완판됐고 올해는 산양을 수묵화로 그린 라벨에 신년 운세 쪽지를 걸었어요.", "s": [0] },
+        { "img": "https://news.nateimg.co.kr/orgImg/ns/2026/12/30/NISI20261229_0002334489_web.jpg", "alt": "양 얼굴 모양으로 꾸민 크리스피크림 도넛 '복받을거양' 4종", "credit": "롯데GRS · 뉴시스" },
+        { "p": "먹거리도 비슷해요. 크리스피크림 도넛은 지난해 '복받으란말이야'에 이어 올해 양 모양의 '복받을거양' 4종을 내놨어요. 세븐일레븐은 양(羊)과 양(量)을 엮어 중량을 30% 늘린 '의기양양' 비빔밥을 만들었고요.", "s": [0, 1] },
+        { "p": "비싼 한정판에도 지갑이 열렸어요. 30만 원 중반대인 조니워커 블루 양띠 에디션 3,000개가 GS25에서 모두 소진됐고, 복분자주 브랜드 분자의 붉은양의 해 에디션 1,000병도 역대 가장 빨리 완판됐다고 해요.", "s": [1, 2] },
+        { "h": "띠는 12년마다 돌아오는 연재가 됐어요" },
+        { "p": "띠 한정판은 이미 잘 팔리는 상품에 그해의 의미만 더해 한 번 더 사게 하고, 파는 기간이 정해져 있어 결정을 앞당겨요. 여기에 시리즈가 붙으면 올해의 한 병은 작년과 내년 사이를 잇는 한 칸이 되죠.", "s": [1] },
+        { "p": "띠는 해마다 바뀌지만 열두 개로 정해져 있어요. 브랜드에겐 매년 새 주제를 고민하지 않아도 되는 틀이고, 소비자에겐 빈칸을 채우는 재미가 생기는 셈이에요. 한정판이 한 해의 기념품에서 해마다 기다리는 연재물로 바뀌고 있는 것으로 보여요." }
+      ],
+      "sources": [
+        { "label": "뉴시스 · 붉은 말 가고 붉은 양 온다…과자부터 술까지 '레드 열풍'", "url": "https://www.newsis.com/view/NISX20261229_0003928254" },
+        { "label": "뉴시스 · 27만원 양 키링부터 '의기양양' 비빔밥까지…유통가 '붉은 양' 열풍", "url": "https://news.nate.com/view/20261231n01793" },
+        { "label": "중앙일보 · 위스키·케이크·만년필에 새겨진 붉은 양…'정미년 마케팅' 치열", "url": "https://news.nate.com/view/20261225n08300" }
+      ]
+    },
+    {
+      "id": "l-0101-ladybird-windows",
+      "cat": "launch",
+      "title": "새 엔진 브라우저,|Windows에서도|써 볼 만할까요?",
+      "lead": "엔진부터 새로 만든 브라우저 Ladybird가 Windows 알파를 내놨어요. 공학 문제를 겨냥한 Grok 5 베타, 서로의 드라마를 나눠 건 HBO Max와 Paramount+ 소식도 함께 담았어요.",
+      "minutes": 2,
+      "image": "https://ladybird.org/assets/img/hero-screenshot-dark.webp",
+      "imageAlt": "어두운 테마의 Ladybird 브라우저로 위키백과 무당벌레 문서를 연 화면",
+      "imageCredit": "Ladybird Browser Initiative",
+      "body": [
+        { "img": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Wikipedia%27s_main_page_on_Ladybird_%282026%29.png", "alt": "Ladybird 브라우저로 연 위키백과 대문", "credit": "Wikimedia Commons" },
+        { "t": "Ladybird, Windows에서도 알파로 열렸어요", "p": "Ladybird는 Chrome이나 Safari, Firefox의 엔진을 빌리지 않고 처음부터 새로 만든 브라우저예요. macOS와 Linux에 이어 30일 Windows용 알파가 나왔어요. 원래 더 늦게 낼 계획이었지만 요청이 많아 앞당겼다고 해요. 같은 엔진을 쓰는 네이티브 빌드로 화면은 Direct3D로 그리고 영상은 GPU로 풀어요. 맞춤법 검사나 미디어 조작 같은 Windows 기능과도 이어지고 스스로 업데이트도 하죠. 아직 x64 PC만 지원하고 보안은 장담하지 않는 단계예요. 그래도 가장 많은 사람이 쓰는 PC 운영체제에서 새 엔진을 직접 눌러 볼 수 있게 된 셈이에요.", "s": [0] },
+        { "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/grok-5-manhattan.jpg", "alt": "Grok 5로 재현한 맨해튼 야경 데모 'The Manhattan Project'", "credit": "SpaceX · 9to5Mac" },
+        { "t": "Grok 5 베타, 공학 문제를 겨냥한 모델", "p": "SpaceX가 31일 Grok 5를 베타로 공개했어요. 공학, 수학, 과학의 어려운 문제를 풀도록 만들었다는 게 회사 설명이에요. 재사용 로켓의 유도 장치를 설계하며 엔지니어들이 부딪힌 문제를 내부 시험에 쓴다고 해요. Artificial Analysis 지수는 60점으로 Grok 4.7의 34점에서 크게 올랐지만 GPT-6.3 Astra보다 1점, Claude Opus 5.6보다 5점 낮아요. 지금은 월 200달러 Ultra 구독자와 초대받은 테스터만 쓸 수 있어요. 사진과 라이다, 도시 데이터로 맨해튼 건물 4만 5천여 채를 재현했다는 데모는 누구나 브라우저에서 볼 수 있어요.", "s": [1] },
+        { "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/03/hbo-max-paramount-plus-apps.jpg?quality=82&strip=all&w=1600", "alt": "나란히 놓인 HBO Max와 Paramount+ 앱", "credit": "9to5Mac" },
+        { "t": "HBO Max·Paramount+, 서로의 드라마를 나눠 걸었어요", "p": "Skydance가 Warner Bros. Discovery 인수를 마치면서 HBO Max와 Paramount+가 한 회사 아래 들어갔어요. 최근 몇 주 사이 CBS 드라마 'Cupertino'가 HBO Max에, HBO의 'The Righteous Gemstones'가 Paramount+에 올라왔어요. 한쪽만 구독해도 상대 서비스의 일부 작품을 볼 수 있게 된 거죠. CEO David Ellison은 두 서비스를 언젠가 합치겠다고 말해 왔어요. 회사의 공식 발표는 아직 없지만 통합에 앞서 대표작을 섞어 보는 첫 단계로 읽혀요.", "s": [2] }
+      ],
+      "sources": [
+        { "label": "Ladybird · Ladybird is now available for Windows", "url": "https://ladybird.org/posts/windows-alpha/" },
+        { "label": "9to5Mac · SpaceX launches Grok 5 beta, here's who can try it now", "url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/" },
+        { "label": "9to5Mac · HBO Max, Paramount+ subscribers can now access select shows from both streamers", "url": "https://9to5mac.com/2026/12/31/hbo-max-paramount-subscribers-can-now-access-select-shows-from-both-streamers/" }
+      ]
+    }
+  ]
+}
