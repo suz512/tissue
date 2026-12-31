@@ -41,13 +41,15 @@ const BANNED = [
 ];
 // 콘텐츠 개편 기준 (CURATION.md "빌드가 하는 확인"). 이 날짜부터 쓴 글에만 적용해요.
 const GUIDE_FROM = "2026-12-28";
+// What's New 기준 변경 (이미지 필수, 소식 2~4개를 더 길게). 이 날짜부터 쓴 글에만 적용해요.
+const NEWS_FROM = "2026-12-31";
 const len = (t) => [...String(t || "")].length;
 // 같은 어미("해요." 등)가 세 문장 넘게 이어지는지
 const sameEnding = (text) => {
   const ends = (String(text).match(/[^.?!]+[.?!]/g) || []).map((s) => s.trim().slice(-3));
   return ends.find((e, i) => i > 1 && e === ends[i - 1] && e === ends[i - 2]);
 };
-const checkGuide = (a, where) => {
+const checkGuide = (a, where, date) => {
   const body = a.body || [];
   const count = (k) => body.filter((b) => b[k]).length;
   const cited = (b) => Array.isArray(b.s) && b.s.length > 0 && b.s.every((i) => a.sources?.[i]?.url);
@@ -58,14 +60,22 @@ const checkGuide = (a, where) => {
 
   if (a.cat === "launch") {
     const items = body.filter((b) => b.t);
-    if (items.length < 3 || items.length > 5) errors.push(`${where}: What's New 소식이 ${items.length}개예요 (3~5개)`);
+    const news = date >= NEWS_FROM;
+    const [min, max] = news ? [2, 4] : [3, 5];
+    if (items.length < min || items.length > max) errors.push(`${where}: What's New 소식이 ${items.length}개예요 (${min}~${max}개)`);
+    if (news) {
+      if (!a.image) errors.push(`${where}: What's New에 대표 이미지(image)가 없어요`);
+      body.forEach((b, i) => { if (b.t && !body[i - 1]?.img) errors.push(`${where}: "${b.t}" 바로 앞에 이미지(img)가 없어요`); });
+      const pics = [a.image, ...body.map((b) => b.img)].filter(Boolean).map(norm);
+      if (new Set(pics).size !== pics.length) errors.push(`${where}: 같은 이미지를 두 번 썼어요`);
+    }
     if (body.some((b) => b.h || b.q || (b.p && !b.t))) errors.push(`${where}: What's New는 소식 항목(t+p)과 이미지로만 써요`);
     for (const b of items) {
       if (!b.p) errors.push(`${where}: "${b.t}"에 설명이 없어요`);
       if (!cited(b)) errors.push(`${where}: "${b.t}"에 원문 링크(s)가 없어요`);
-      if (len(b.p) > 200) errors.push(`${where}: "${b.t}" 설명이 ${len(b.p)}자예요 (2~3문장, 200자 이내)`);
+      if (news ? len(b.p) < 150 || len(b.p) > 450 : len(b.p) > 200) errors.push(`${where}: "${b.t}" 설명이 ${len(b.p)}자예요 (${news ? "200~400자" : "200자 이내"})`);
     }
-    if (a.minutes !== 1) errors.push(`${where}: What's New의 minutes는 1이에요`);
+    if (a.minutes !== 1 && !(news && a.minutes === 2)) errors.push(`${where}: What's New의 minutes는 ${news ? "1~2예요" : "1이에요"}`);
     return;
   }
 
@@ -130,7 +140,7 @@ for (const f of files) {
     const minDomains = guide || a.cat === "launch" ? 2 : 3;
     if (domains.size < minDomains) errors.push(`${where}: 출처 매체가 ${domains.size}곳뿐이에요. 서로 다른 매체 ${minDomains}곳 이상에서 사례를 모아요`);
     if (date >= STYLE_FROM) checkStyle(a, where, guide);
-    if (guide) checkGuide(a, where);
+    if (guide) checkGuide(a, where, date);
     const imgs = [a.image, ...(a.body || []).map((b) => b.img)].filter(Boolean);
     for (const u of imgs) checkSeen(seenImage, u, date, where, "이미지");
     // id: {g|m|t|ai|p|l}-{MMDD}-{영문키워드} (예: g-1216-eastar). 예전 글은 날짜-cat-순번 그대로 둬요.
