@@ -9173,7 +9173,7 @@ window.ISSUES = [
     "minutes": 2,
     "id": "l-1231-agents",
     "cat": "launch",
-    "title": "오늘의 신규 출시 뉴스",
+    "title": "이미지 AI,|잘 그리기 다음은|잘 고치기일까요?",
     "lead": "수백 번 고쳐도 원본을 지킨다는 이미지 AI, 게임마다 화면 성격을 바꾸는 삼성 모니터, 내 서버의 AI 비서를 부리는 앱까지. 오늘은 세 가지를 골랐어요.",
     "image": "https://image.fnnews.com/resource/media/image/2026/12/30/202612300857027060_l.jpg",
     "imageAlt": "게임 장면이 펼쳐진 57형 초광폭 모니터 오디세이 Neo G9",

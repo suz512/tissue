@@ -101,16 +101,18 @@ const checkDay = (list, f) => {
   if (total > 10) errors.push(`${f}: 하루 분량이 ${total}분이에요 (5~10분)`);
   else if (total < 5) warnings.push(`${f}: 하루 분량이 ${total}분이에요 (5~10분 목표)`);
 };
-const checkStyle = (a, where, guide) => {
+const checkStyle = (a, where, guide, date) => {
   const texts = [["title", a.title], ["lead", a.lead], ...(a.takeaway || []).map((t) => ["takeaway", t])];
   for (const b of a.body || []) for (const k of ["t", "p", "h", "q"]) if (b[k]) texts.push([`body.${k}`, b[k]]);
   for (const s of a.sources || []) texts.push(["sources.label", s.label]);
   for (const [field, text] of texts)
     for (const [re, name] of BANNED)
       if (re.test(String(text))) errors.push(`${where}: ${field}에 금지 표현 ${name}가 있어요 ("${String(text).slice(0, 40)}…")`);
-  if (a.cat === "launch" && a.title !== "오늘의 신규 출시 뉴스") errors.push(`${where}: launch 제목은 "오늘의 신규 출시 뉴스"예요`);
-  if (a.cat !== "launch" && !String(a.title).includes("|")) errors.push(`${where}: 제목에 줄바꿈 위치(|)가 없어요`);
-  if (String(a.title).replace(/\|/g, "").length > (guide ? 28 : 22)) errors.push(`${where}: 제목이 길어요 (${guide ? 20 : 15}자 안팎)`);
+  const news = a.cat === "launch" && date >= NEWS_FROM;
+  if (a.cat === "launch" && !news && a.title !== "오늘의 신규 출시 뉴스") errors.push(`${where}: launch 제목은 "오늘의 신규 출시 뉴스"예요`);
+  if (news && (/신규 출시 (뉴스|소식)/.test(a.title) || ISSUES.some((x) => x.title === a.title))) errors.push(`${where}: What's New 제목은 그날의 관점이나 질문을 담아 새로 써요`);
+  if ((a.cat !== "launch" || news) && !String(a.title).includes("|")) errors.push(`${where}: 제목에 줄바꿈 위치(|)가 없어요`);
+  if (String(a.title).replace(/\|/g, "").length > (news ? 36 : guide ? 28 : 22)) errors.push(`${where}: 제목이 길어요 (${news ? "20~32" : guide ? 20 : 15}자 안팎)`);
   if (!guide && a.cat !== "launch" && !(a.body || []).some((b) => b.q)) errors.push(`${where}: 인용구(q)가 없어요 (출시 소식 말고는 글마다 1~2개)`);
   if (String(a.lead).length > 130) errors.push(`${where}: 리드가 길어요 (${a.lead.length}자, 120자 안팎)`);
 };
@@ -139,7 +141,7 @@ for (const f of files) {
     const domains = new Set((a.sources || []).map((s) => { try { return new URL(s.url).hostname.replace(/^(www|old|m)\./, ""); } catch { return s.url; } }));
     const minDomains = guide || a.cat === "launch" ? 2 : 3;
     if (domains.size < minDomains) errors.push(`${where}: 출처 매체가 ${domains.size}곳뿐이에요. 서로 다른 매체 ${minDomains}곳 이상에서 사례를 모아요`);
-    if (date >= STYLE_FROM) checkStyle(a, where, guide);
+    if (date >= STYLE_FROM) checkStyle(a, where, guide, date);
     if (guide) checkGuide(a, where, date);
     const imgs = [a.image, ...(a.body || []).map((b) => b.img)].filter(Boolean);
     for (const u of imgs) checkSeen(seenImage, u, date, where, "이미지");
