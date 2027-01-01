@@ -49,6 +49,7 @@
   const SLOP = 10; // 제스처 방향을 정하기 전까지 무시하는 움직임(px)
   const tearDist = () => clamp(innerWidth * 0.2, 80, 130); // 칸을 이만큼 당기면 절취선이 끝까지 찢어짐
   const dragDist = () => clamp(innerWidth * 0.15, 56, 110); // 카드를 이만큼 끌면 버리기·보관 (가볍게)
+  const SIDE_SLOP = 24; // 끄는 방향(버리기↔보관)을 바꾸려면 시작점에서 반대쪽으로 넘어가야 하는 거리(px)
   const LIFT_MS = 380; // 이만큼 꾹 누르고 있으면 카드가 떠올라 자유롭게 옮겨짐
   const LIFT_K = 1.03; // 떠올랐을 때 카드 크기
   const ROLL_K = 0.5; // 구겨진 휴지가 바닥에서 굴러갈 때 도는 정도 (공=1)
@@ -142,6 +143,7 @@
     (t.includes("|") ? t.split("|").map((x) => x.trim()) : t.split(/(?<=,)\s+/))
       .map((x) => `<span class="tseg">${x}</span>`).join(" ");
 
+  const TRASH_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.8c0-.4.3-.8.8-.8h3.4c.5 0 .8.4.8.8V7M6.5 7l.9 12.2c.1.9.8 1.8 1.8 1.8h5.6c1 0 1.7-.9 1.8-1.8L17.5 7M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   function cardMarkup(a, m = "new", mini = false) {
     const c = CAT[a.cat];
     // 문단 옆 출처 아이콘 (b.s = sources 인덱스 배열)
@@ -193,7 +195,7 @@
         </div>
         ${mini ? "" : `<div class="finish">
           <div class="finish-btns">
-            <button class="toss-btn" data-act="toss" aria-label="구겨 버리기" title="구겨 버리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.8c0-.4.3-.8.8-.8h3.4c.5 0 .8.4.8.8V7M6.5 7l.9 12.2c.1.9.8 1.8 1.8 1.8h5.6c1 0 1.7-.9 1.8-1.8L17.5 7M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="toss-btn" data-act="toss" aria-label="구겨 버리기" title="구겨 버리기">${TRASH_ICON}</button>
             <button class="done-btn" data-act="done">${keepLabel} <span class="arrow">↓</span></button>
           </div>
           <p class="finish-hint">${hint}</p>
@@ -1551,6 +1553,7 @@
   }
   $("#fullPopGo").addEventListener("click", () => {
     closeFullPop();
+    closeDrawer();
     if (current && !busy) putBack();
   });
   // 버튼 밖을 누르면 팝업만 닫음
@@ -1772,7 +1775,9 @@
     function dragMove(dx, dy) {
       const prog = (Math.abs(dx) + 0.8 * Math.max(0, dy)) / dragDist();
       const ty = dy < 0 ? dy * 0.4 : dy;
-      if (dx < 0) {
+      // 처음 끈 방향을 유지하고, 반대쪽으로 뚜렷하게 넘어갔을 때만 바꿈 (내리다 손가락이 살짝 휘어도 버려지지 않게)
+      if (!s.side || dx * s.side < -SIDE_SLOP) s.side = dx < 0 ? -1 : 1;
+      if (s.side < 0) {
         let p = Math.min(1, prog);
         s.blocked = floorFull() && !(mode === "trash");
         if (s.blocked) {
@@ -1795,7 +1800,7 @@
     }
 
     /* 꾹 누르기: 움직이지 않고 잠깐 누르고 있으면 카드가 살짝 떠올라 방향 상관없이 손가락을 따라감.
-     * 보관함 위에 놓으면 보관, 바닥(화면 아래쪽)에 놓으면 구겨서 버림, 그 밖엔 제자리로 */
+     * 보관함 위나 오른쪽 아래에 놓으면 보관, 그 밖의 바닥(화면 아래쪽)에 놓으면 구겨서 버림, 나머지는 제자리로 */
     function startLift() {
       if (!s || s.decided || busy || !current) return;
       s.decided = "lift";
@@ -1812,8 +1817,10 @@
     function liftMove(x, y) {
       const dx = x - s.x0, dy = y - s.y0;
       const ar = archiveBtn.getBoundingClientRect(), PAD = 36;
-      const overKeep = x > ar.left - PAD && y > ar.top - PAD;
-      const overFloor = !overKeep && y > groundY() - 120;
+      const nearFloor = y > groundY() - 120;
+      // 오른쪽으로 끌어내렸으면 보관함에 정확히 닿지 않아도 보관
+      const overKeep = (x > ar.left - PAD && y > ar.top - PAD) || (nearFloor && dx > SIDE_SLOP);
+      const overFloor = !overKeep && nearFloor;
       const blocked = floorFull() && mode !== "trash";
       let target = LIFT_K - Math.min(0.4, Math.hypot(dx, dy) / 1000); // 멀리 옮길수록 조금씩 작아짐
       if (overKeep) {
@@ -1869,6 +1876,7 @@
         s.decided = mode === "reread" && reList.length > 1 && dy < Math.abs(dx) * 0.5 ? "swipe" : "drag";
         if (!s.decided) { s = null; return; }
         s.x0 += Math.sign(dx) * Math.min(Math.abs(dx), CLAIM); // 문턱만큼 튀지 않게
+        s.side = Math.sign(dx); // 처음 끈 방향
         dx = e.clientX - s.x0;
         try { cardWrap.setPointerCapture(e.pointerId); } catch {}
         cardWrap.style.transition = "none";
@@ -1997,6 +2005,7 @@
   function renderDrawer() {
     const list = store.archive.filter((x) => BY_ID[x.id]).slice().reverse();
     const box = $("#drawerList");
+    openRow = null;
     if (!list.length) {
       box.innerHTML = `<p class="drawer-empty">아직 보관한 티슈가 없어요<br />한 칸씩 뜯어 읽고 오른쪽 아래로 끌어 보관해 보세요</p>`;
       return;
@@ -2009,11 +2018,13 @@
         html += `<div class="drawer-date">${formatDot(x.date)}</div>`;
         lastDate = x.date;
       }
-      html += `<button class="drawer-item" data-id="${a.id}" data-date="${x.date}" style="--c:${c.color}">
-        <span class="c">${c.ko}</span>
-        <span class="t">${titleHTML(a.title)}</span>
-        <span class="m">${a.minutes}분</span>
-      </button>`;
+      html += `<div class="drawer-row">
+        <button class="drawer-del" tabindex="-1" aria-label="구겨 버리기: ${plain(a.title)}">${TRASH_ICON}</button>
+        <button class="drawer-item" data-id="${a.id}" data-date="${x.date}" style="--c:${c.color}">
+          <span class="c">${c.ko}</span>
+          <span class="t">${titleHTML(a.title)}</span>
+        </button>
+      </div>`;
     }
     box.innerHTML = html;
   }
@@ -2052,8 +2063,12 @@
   $("#drawerClose").addEventListener("click", closeDrawer);
   drawerVeil.addEventListener("click", closeDrawer);
   $("#drawerList").addEventListener("click", (e) => {
+    if (rowDragged) return; // 밀고 난 직후의 클릭은 무시
+    const del = e.target.closest(".drawer-del");
+    if (del) return tossRow(del.parentNode);
     const item = e.target.closest(".drawer-item");
     if (!item || busy) return;
+    if (openRow) return slideRow(null); // 휴지통이 나와 있으면 열지 않고 닫기만
     const from = $("#archiveStack").getBoundingClientRect();
     closeDrawer();
     busy = true;
@@ -2065,6 +2080,154 @@
     openReader(BY_ID[item.dataset.id], "reread", from);
     buildPeeks(0, true);
   });
+
+  /* ───────── 보관함 목록: 왼쪽으로 밀어 버리기 ─────────
+   *  · 살짝 밀면 휴지통이 나오고, 누르면 버려짐
+   *  · 끝까지 길게 밀었다 놓으면 바로 버려짐
+   * 버리면 그 줄이 구겨져 바닥으로 떨어짐 (읽기 화면에서 구겨 버린 것과 같은 상태) */
+  const DEL_W = 76; // 휴지통이 나오는 폭(px)
+  const DEL_FULL = 0.55; // 줄 너비의 이만큼 밀면 놓는 순간 바로 버림
+  let openRow = null, rowDragged = false;
+  // row만 열고 나머지는 닫음 (null이면 모두 닫기)
+  function slideRow(row) {
+    if (openRow && openRow !== row) openRow.lastElementChild.style.transform = "";
+    openRow = row;
+    if (row) row.lastElementChild.style.transform = `translateX(${-DEL_W}px)`;
+  }
+  (() => {
+    const list = $("#drawerList");
+    let g = null;
+    list.addEventListener("pointerdown", (e) => {
+      const item = e.target.closest(".drawer-item");
+      if (g || !item || e.button > 0) return;
+      const row = item.parentNode;
+      g = { id: e.pointerId, item, row, x0: e.clientX, y0: e.clientY, base: openRow === row ? -DEL_W : 0, x: 0, on: false, lx: e.clientX, lt: performance.now(), v: 0 };
+      if (openRow && openRow !== row) slideRow(null);
+    });
+    list.addEventListener("pointermove", (e) => {
+      if (!g || e.pointerId !== g.id) return;
+      const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+      if (!g.on) {
+        if (Math.hypot(dx, dy) < SLOP) return;
+        if (Math.abs(dx) <= Math.abs(dy)) { g = null; return; } // 세로는 목록 스크롤
+        g.on = true;
+        g.x0 += Math.sign(dx) * SLOP;
+        try { g.item.setPointerCapture(e.pointerId); } catch {}
+        g.item.style.transition = "none";
+      }
+      const now = performance.now(), dt = now - g.lt;
+      if (dt > 0) g.v = 0.7 * ((e.clientX - g.lx) / dt) + 0.3 * g.v;
+      g.lx = e.clientX; g.lt = now;
+      g.x = Math.min(0, g.base + e.clientX - g.x0);
+      g.item.style.transform = `translateX(${g.x.toFixed(1)}px)`;
+      const ready = -g.x > g.row.offsetWidth * DEL_FULL;
+      if (ready !== g.row.classList.contains("ready")) {
+        g.row.classList.toggle("ready", ready);
+        if (ready) navigator.vibrate?.(8);
+      }
+    });
+    const end = (e, cancel) => {
+      if (!g || e.pointerId !== g.id) return;
+      const st = g;
+      g = null;
+      if (!st.on) return;
+      rowDragged = true;
+      setTimeout(() => (rowDragged = false), 60);
+      st.item.style.transition = "";
+      const ready = st.row.classList.contains("ready");
+      st.row.classList.remove("ready");
+      if (ready && !cancel) return tossRow(st.row);
+      const v = performance.now() - st.lt < 100 ? st.v : 0;
+      const open = cancel ? st.base < 0 : Math.abs(v) > 0.3 ? v < 0 : -st.x > DEL_W / 2;
+      st.item.style.transform = "";
+      if (open) slideRow(st.row);
+      else if (openRow === st.row) openRow = null;
+    };
+    list.addEventListener("pointerup", (e) => end(e, false));
+    list.addEventListener("pointercancel", (e) => end(e, true));
+    list.addEventListener("keydown", (e) => {
+      const item = e.target.closest(".drawer-item");
+      if (!item || (e.key !== "Delete" && e.key !== "Backspace")) return;
+      e.preventDefault();
+      tossRow(item.parentNode);
+    });
+  })();
+
+  async function tossRow(row) {
+    if (!row || row.classList.contains("gone") || busy) return;
+    const item = row.lastElementChild, a = BY_ID[item.dataset.id], day = item.dataset.date;
+    if (floorFull()) { slideRow(null); item.style.transform = ""; callBalls(); return; }
+    hideToast();
+    if (openRow === row) openRow = null;
+    row.classList.add("gone");
+
+    // 상태: 보관함에서 빠지고 바닥으로
+    const entry = { id: a.id, date: day, seed: newSeed(), rot: 0 };
+    archiveRemove(a.id, day);
+    store.tossed.push(entry);
+    entry.fx = dropSpot(entry);
+    save();
+    renderArchive();
+
+    // 줄과 똑같은 종이를 화면 위에 띄워 구김
+    const box = item.getBoundingClientRect(), view = row.getBoundingClientRect();
+    const W = view.width, Hr = view.height, geo = blobGeo(entry.seed), R = ballD(entry) / BALL_VB;
+    const paper = document.createElement("div");
+    paper.className = "row-paper";
+    Object.assign(paper.style, { left: `${view.left}px`, top: `${view.top}px`, width: `${W}px`, height: `${Hr}px` });
+    const face = item.cloneNode(true);
+    face.style.transform = "";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${Hr}`);
+    svg.innerHTML = geo.F.map((_, i) => `<polygon fill="${i === geo.ink ? `color-mix(in srgb, ${CAT[a.cat].color} 22%, transparent)` : toneFill(geo.T[i])}"/>`).join("");
+    const sheet = document.createElement("div");
+    sheet.append(face, svg);
+    paper.append(sheet);
+    document.body.appendChild(paper);
+    const polys = [...svg.children];
+
+    // 빈 줄은 접혀 사라짐. 그 날짜의 마지막 글이면 날짜도 함께
+    const head = row.previousElementSibling, after = row.nextElementSibling;
+    const lone = head?.classList.contains("drawer-date") && !after?.classList.contains("drawer-row") ? head : null;
+    item.style.visibility = "hidden";
+    const rowH = row.offsetHeight;
+    if (lone) lone.style.opacity = "0";
+    play(row, [{ height: `${rowH}px` }, { height: "0px" }], { duration: dur(300), delay: dur(120), easing: "cubic-bezier(.4,0,.2,1)", fill: "both" }).then(() => {
+      lone?.remove();
+      row.remove();
+      if (!$("#drawerList .drawer-item")) renderDrawer();
+    });
+
+    const x0 = box.left - view.left, cx1 = W * 0.5 + x0 * 0.5;
+    await tween(380, (t) => {
+      const e = easeInOut(t), wob = 0.16 * Hr * Math.sin(Math.PI * e);
+      const X = [], Y = [];
+      geo.V.forEach((v, i) => {
+        X[i] = lerp(x0 + W / 2 + (v.rx * W) / 2, cx1 + v.bx * R, e) + v.wx * wob;
+        Y[i] = lerp(Hr / 2 + (v.ry * Hr) / 2, Hr / 2 + v.by * R, e) + v.wy * wob;
+      });
+      sheet.style.clipPath = `polygon(${geo.outer.map((i) => `${X[i].toFixed(1)}px ${Y[i].toFixed(1)}px`).join(",")})`;
+      polys.forEach((el, i) => el.setAttribute("points", geo.F[i].map((j) => `${X[j].toFixed(1)},${Y[j].toFixed(1)}`).join(" ")));
+      svg.style.opacity = smooth(0, 0.6, t).toFixed(3);
+      face.style.transform = `translateX(${lerp(x0, cx1 - W / 2, e).toFixed(1)}px)`;
+      [...face.children].forEach((el) => (el.style.opacity = (1 - smooth(0.25, 0.85, t)).toFixed(3)));
+    });
+
+    // 같은 모양의 바닥 휴지로 바꿔 끼워 떨어뜨림 (서랍 위로 보이게, 내려앉으면 서랍 뒤로)
+    const b = makeBall(entry);
+    b.x = view.left + cx1;
+    b.y = view.top + Hr / 2;
+    b.el.classList.add("over");
+    paintBall(b);
+    paper.remove();
+    await dropBall(b, floorPos(entry), -320);
+    entry.rot = Math.round(b.rot % 360);
+    save();
+    resettle();
+    teaseBalls();
+    if (drawer.classList.contains("on")) await play(b.el, [{ opacity: 1 }, { opacity: 0 }], { duration: dur(260), delay: dur(350) });
+    b.el.classList.remove("over");
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.target.closest?.("input, textarea")) return;
