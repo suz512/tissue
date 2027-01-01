@@ -1,0 +1,80 @@
+{
+  "date": "2027-01-02",
+  "articles": [
+    {
+      "id": "g-0102-heritage-crest",
+      "cat": "graphic",
+      "title": "축구 구단들이|옛 엠블럼으로|돌아가요",
+      "lead": "AS Roma가 새해부터 구단 곳곳의 엠블럼을 옛 ASR 문양으로 바꿔요. 지난해엔 Wolfsburg도 성벽 문장을 되찾았죠. 세련되게 다듬었던 로고를 구단들이 왜 되돌리는지 살펴봤어요.",
+      "minutes": 2,
+      "image": "https://data2.nssmag.com/images/galleries/43797/roma-nuovo-logo-nss-1.webp",
+      "imageAlt": "ROMA 1927 글씨가 들어간 2013년 엠블럼 옆에 ASR 머리글자를 되살린 새 엠블럼을 나란히 둔 이미지",
+      "imageCredit": "AS Roma · nss sports",
+      "body": [
+        { "p": "창단 100주년을 맞은 Roma는 1월부터 홈페이지와 SNS까지 ASR 문양으로 바꾸며 교체 작업을 마무리할 예정이에요. ASR은 정식 이름 Associazione Sportiva Roma의 머리글자예요. 2013년 당시 구단주가 이 글자를 빼고 'ROMA 1927'을 넣자 팬들의 불만이 이어졌고, 2025년 6월 지금의 구단주가 단계적인 복귀를 발표했어요.", "s": [0, 1, 2] },
+        { "img": "https://www.insideworldfootball.com/app/uploads/2026/05/IMG_1656.jpeg", "alt": "초록 바탕 위 원 안에 성벽 모양으로 W를 그린 Wolfsburg의 옛 문장", "credit": "VfL Wolfsburg · Inside World Football" },
+        { "p": "독일 Wolfsburg도 지난해 5월 성벽 모양의 옛 문장을 곧바로 되살렸죠. 이전 로고가 너무 기업 같고 역사와 동떨어졌다는 팬들의 요구가 오래 이어진 끝이었어요. 구단은 이를 디자인 교체가 아니라 문화를 다시 세우는 일로 설명했죠.", "s": [3] },
+        { "p": "되돌리는 데는 비용도 들어요. Atlético Madrid는 마케팅에 맞춰 단순하게 다듬은 2017년 엠블럼에 반발이 계속되자 회원 투표를 열었어요. 참여자의 88.7%가 예전 엠블럼을 골랐고, 구단은 모든 엠블럼을 바꾸는 데 큰 비용이 든다면서도 2024년 7월 되돌렸어요.", "s": [4] },
+        { "h": "새로 만들기보다 가진 걸 고쳐 써요" },
+        { "p": "2010년대 리브랜딩은 화면에서 잘 보이고 상품에 찍기 쉬운 로고를 목표로 했어요. 그런데 축구 엠블럼은 팬이 몸에 걸치고 깃발로 흔드는 상징이라, 단순해진 만큼 잃은 것도 컸던 것으로 보여요. 세 구단 모두 팬과의 관계를 다시 다져야 하는 순간에 옛 문양을 꺼냈고요." },
+        { "p": "다만 옛것을 그대로 가져오진 않아요. Roma는 늑대 그림을 새로 그리고 테두리 색을 더 선명하게 바꿨고, Wolfsburg도 전통 문장을 현대식으로 다듬었어요. 지난해 Sporting CP는 120주년을 맞아 1940년대 사자 엠블럼에서 영감을 얻었죠. 새 상징보다 이미 가진 상징을 손봐 쓰는 쪽으로 무게가 옮겨 가는 흐름이에요.", "s": [1, 5] }
+      ],
+      "sources": [
+        { "label": "Footy Headlines · AS Roma 'ASR' Crest Rebrand to Be Completed in January 2027", "url": "https://www.footyheadlines.com/6486947065/as-roma-asr-crest-rebrand-to-be-completed-in-january-2027.html" },
+        { "label": "nss sports · AS Roma, new logo unveiled: ASR acronym returns", "url": "https://www.nss-sports.com/en/lifestyle/41457/roma-new-crest" },
+        { "label": "Calcio e Finanza · La Roma ritrova il suo storico stemma", "url": "https://www.calcioefinanza.it/2026/12/20/roma-nuovo-stemma-asr-2027/" },
+        { "label": "Inside World Football · VfL Wolfsburg and their fans get behind the old badge", "url": "https://www.insideworldfootball.com/2026/05/11/vfl-wolfsburg-fans-get-behind-old-badge-club-resets/" },
+        { "label": "Football España · Atletico Madrid officially change badge as fan fervour wins out", "url": "https://www.football-espana.net/2024/07/01/atletico-madrid-officially-change-badge-as-fan-fervour-wins-out" },
+        { "label": "Footy Headlines · The Biggest Football Logo Rebrands of 2026", "url": "https://footyheadlines.com/9555912043/the-biggest-football-logo-rebrands-of-2026.html" }
+      ]
+    },
+    {
+      "id": "p-0102-feed-request",
+      "cat": "product",
+      "title": "피드 취향을|이제는 말로|주문해요",
+      "lead": "싫어요를 눌러도 비슷한 영상이 또 뜨던 피드가 달라지고 있어요. Instagram과 Threads, TikTok이 추천 주제를 직접 고르거나 문장으로 적게 하는 설정을 내놨거든요. 알고리즘과 대화하는 방식이 어떻게 바뀌었는지 봤어요.",
+      "minutes": 2,
+      "image": "https://techcrunch.com/wp-content/uploads/2025/12/16x9_Black.png",
+      "imageAlt": "Instagram 릴스 화면과 요즘 관심 주제를 보여 주며 더 보고 덜 볼 주제를 고르게 하는 Your algorithm 화면",
+      "imageCredit": "Instagram · TechCrunch",
+      "body": [
+        { "p": "추천을 고치는 방법은 오랫동안 버튼 하나였어요. 2022년 Mozilla가 2만여 명의 YouTube 사용 기록을 분석해 보니 '관심 없음'은 원치 않는 추천의 11%, '싫어요'는 12%만 막았어요. 가장 나았던 '채널 추천 안 함'도 43%였죠. 누르는 사람은 '이런 건 싫다'는 뜻이었지만, YouTube는 버튼이 주제 전체를 거르지는 않는다고 설명했어요.", "s": [0] },
+        { "p": "요즘 설정은 단위가 주제예요. TikTok은 스포츠, 여행, 음식 같은 주제를 슬라이더로 얼마나 볼지 정하게 했어요. Instagram의 'Your Algorithm'은 플랫폼이 짐작한 내 관심 주제를 먼저 보여 주고, 더 볼 것과 덜 볼 것을 고르게 하죠. 2025년 12월 릴스에서 시작해 지난해 6월 피드와 탐색 탭까지 넓어졌어요.", "s": [1] },
+        { "img": "https://techcrunch.com/wp-content/uploads/2026/06/image.jpeg", "alt": "Threads에서 보고 싶은 주제를 문장으로 적고 기간을 7일로 정하는 화면과 요청 목록", "credit": "Threads · TechCrunch" },
+        { "p": "Threads는 아예 문장으로 받아요. 지난해 2월 공개 게시물로 피드를 주문하는 'Dear Algo'를 내놓더니, 6월엔 나만 보는 'Your Algo'를 더했어요. 더 보거나 덜 보고 싶은 주제를 적고, 그 요청을 1일, 3일, 7일 중 얼마 동안 유지할지 고르는 방식이에요.", "s": [1, 2] },
+        { "h": "알고리즘이 먼저 짐작을 보여 주고 물어요" },
+        { "p": "달라진 건 대화의 방향이에요. 예전엔 사용자가 버튼으로 남긴 흔적을 시스템이 알아서 해석했어요. 이제는 플랫폼이 '요즘 이걸 좋아하는 것 같아요'라고 먼저 꺼내 놓고 사용자가 고치죠. 추천이 틀렸을 때 어디를 만질지가 화면에 드러난 셈이에요." },
+        { "p": "Threads의 요청에 기한이 붙는다는 점도 눈여겨볼 만해요. 스트레스받는 뉴스를 며칠만 줄이는 식으로, 취향을 고정된 프로필이 아니라 그때그때의 기분으로 다루거든요. 다만 기한이 끝나면 다시 플랫폼의 판단으로 돌아가요. 주도권을 얼마나 나눠 줄지는 여전히 플랫폼이 정하는 것으로 보여요.", "s": [1] }
+      ],
+      "sources": [
+        { "label": "Android Central · Your YouTube dislikes don't really change anything, study finds", "url": "https://www.androidcentral.com/apps-software/youtube-dislike-and-not-interested-buttons-are-useless" },
+        { "label": "TechCrunch · How to regain control of your feed if you're sticking with social media", "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/" },
+        { "label": "Meta · New Features to Celebrate 500 Million Monthly Users on Threads", "url": "https://about.fb.com/news/2026/06/meta-launching-new-features-500-million-monthly-threads-users/" }
+      ]
+    },
+    {
+      "id": "l-0102-trellis3",
+      "cat": "launch",
+      "title": "3D 생성 AI,|이제 부분만|고쳐 쓸 수 있을까요?",
+      "lead": "3D 형태 생성과 부분 수정을 한 모델로 묶은 TRELLIS.3가 나왔어요. 홈 카메라 녹화를 말로 찾는 iCloud+, SUV로 넓어진 Apple Wallet 차 키도 담았어요.",
+      "minutes": 2,
+      "image": "https://microsoft.github.io/TRELLIS.3/assets/paper/hero_fg_edit.webp?v=1",
+      "imageAlt": "TRELLIS.3로 같은 마법사 캐릭터의 지팡이, 모자, 날개를 차례로 바꾼 3D 모델",
+      "imageCredit": "Microsoft Research",
+      "body": [
+        { "img": "https://microsoft.github.io/TRELLIS.3/assets/paper/hero_fg_part.webp?v=1", "alt": "TRELLIS.3로 만든 3D 모델을 부품별로 나눈 예시", "credit": "Microsoft Research" },
+        { "t": "TRELLIS.3, 만들기와 고치기를 한 모델로", "p": "TRELLIS.3는 사진 한 장으로 3D 형태를 만드는 Microsoft Research의 생성 모델이에요. 이번 버전은 전체를 새로 만드는 일, 특정 부위만 고치는 일, 세부를 다듬고 부품을 따로 만드는 일을 한 모델로 해요. 바꿀 영역을 3D 공간에서 지정하고 조건을 주면 되고, 사람이나 에이전트가 결과를 확인하며 다음 단계를 이어 갈 수 있죠. 코드는 MIT 라이선스로 공개됐지만 학습된 가중치는 승인을 거쳐 공개할 예정이고, 아직 연구용이에요.", "s": [0, 1] },
+        { "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/08/icloud-ios-27-blue.jpg?quality=82&strip=all&w=1600", "alt": "파란 바탕 위 iCloud 로고와 iOS 27 표시", "credit": "9to5Mac" },
+        { "t": "iCloud+, 용량 대신 홈 카메라 AI를 얹었어요", "p": "iOS 27에서 iCloud+ 상위 요금제에 홈 카메라용 AI 기능이 붙었어요. HomeKit Secure Video를 지원하는 카메라의 녹화 영상에 설명을 자동으로 달고, 일상 언어로 녹화를 검색할 수 있어요. 2TB 요금제는 카메라 1대, 6TB는 2대, 12TB는 5대까지예요. 처리에 Apple의 비공개 클라우드 연산을 쓰기 때문에 큰 요금제로 묶었다는 설명이에요. 저장 공간을 팔던 구독이 AI 기능을 함께 파는 쪽으로 넓어지는 모습으로 보여요.", "s": [2] },
+        { "img": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/apple-wallet-27.jpg?quality=82&strip=all&w=1600", "alt": "iPhone의 Apple Wallet 화면", "credit": "9to5Mac" },
+        { "t": "Apple Wallet 차 키, 대형 SUV까지 왔어요", "p": "Apple Wallet에 차 키를 넣는 기능이 Cadillac에 이어 Chevrolet Tahoe와 Suburban, GMC Yukon과 Yukon XL의 2026~2027년형으로 넓어졌어요. 지금은 베타라 같은 차를 가진 사람 모두가 바로 쓸 수 있는 건 아니고, 차량 앱에서 켜졌는지 확인해야 해요. GM이 지난가을 Cadillac, Chevrolet, GMC 지원을 예고한 뒤 고급 브랜드를 넘어 대중 브랜드의 대표 SUV까지 온 셈이에요. 디지털 차 키가 일부 고급 모델의 기능을 넘어 넓어지는 신호로 볼 만해요.", "s": [3] }
+      ],
+      "sources": [
+        { "label": "Microsoft Research · TRELLIS.3", "url": "https://microsoft.github.io/TRELLIS.3/" },
+        { "label": "GitHub · microsoft/TRELLIS.3", "url": "https://github.com/microsoft/TRELLIS.3" },
+        { "label": "9to5Mac · iCloud+ has new perk in iOS 27 if you pay for more storage", "url": "https://9to5mac.com/2026/12/31/icloud-has-new-perk-in-ios-27-if-you-pay-for-more-storage/" },
+        { "label": "9to5Mac · Car Keys in Apple Wallet rolling out for two major new vehicle brands", "url": "https://9to5mac.com/2026/12/31/car-keys-in-apple-wallet-rolling-out-for-two-major-new-vehicle-brands/" }
+      ]
+    }
+  ]
+}
